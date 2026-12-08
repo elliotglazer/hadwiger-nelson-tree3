@@ -37,7 +37,7 @@ Under Framework Edition 2 (`Protocol B` / `Protocol C`) reporting discipline, th
 
 | Path | Description |
 | --- | --- |
-| [manuscript/main.pdf](manuscript/main.pdf) · [manuscript/manuscript.md](manuscript/manuscript.md) | 91-page Edition 2 Protocol B manuscript (`sha256: 7537479c...`, `0` `[?]`, `0` `??`; Sections 1–8 unchanged from audited tag `v1.0-protocol-b-accept`), LaTeX sources (`manuscript/main.tex`, `manuscript/sections/`), and frozen [RELEASE_MANIFEST.json](manuscript/RELEASE_MANIFEST.json) (`21/21` exact digests). |
+| [manuscript/main.pdf](manuscript/main.pdf) · [manuscript/manuscript.md](manuscript/manuscript.md) | 91-page Edition 2 Protocol B manuscript (`sha256: 9c1b3083...`, `0` `[?]`, `0` `??`; Sections 1–8 unchanged from audited tag `v1.0-protocol-b-accept`), LaTeX sources (`manuscript/main.tex`, `manuscript/sections/`), and frozen [RELEASE_MANIFEST.json](manuscript/RELEASE_MANIFEST.json) (`21/21` exact digests). |
 | [closure/protocol_c_lean/](closure/protocol_c_lean/) | Lean 4 (`v4.30.0-rc2`) + Mathlib Stage 1 extraction bridge (`187` `.lean` files, `0` `sorry`/`native_decide`/`+native`/custom axioms). |
 | [closure/protocol_b_release/reviews/](closure/protocol_b_release/reviews/) | Complete public archive of Fable's Stage 1 (`ACCEPT`) and Edition 2 Protocol B (`ACCEPT`) review reports, verdict JSONs, provenance metadata, and round-by-round history (`fable_history/`). |
 | [closure/protocol_b_release/verify_theorem_8_3_inventory.py](closure/protocol_b_release/verify_theorem_8_3_inventory.py) | Executable DAG & arithmetic checker for the schematic 54-definition / 76-lemma Theorem 8.3 size model. |

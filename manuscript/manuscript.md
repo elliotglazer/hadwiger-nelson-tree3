@@ -1,7 +1,7 @@
 # A Hadwiger–Nelson subgraph with chromatic number 6 and <TREE(3) vertices
 
 **Hadwiger–Nelson Quantitative Extraction Collaboration**  
-December 2026
+December 8, 2026
 
 ## Abstract
 
