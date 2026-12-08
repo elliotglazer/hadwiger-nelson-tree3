@@ -43,18 +43,18 @@
     },
     {
       "path": "manuscript/main.pdf",
-      "bytes": 1537745,
-      "sha256": "91d546efc7346c23026e751d6e25ab121ecdc9b8c35a1d0ac3a8cec9dfc49051"
+      "bytes": 1513575,
+      "sha256": "7537479c7056008567fbb2a4c68d579fc7fca8c963a97f8a679bec1d81f2dc28"
     },
     {
       "path": "manuscript/main.tex",
-      "bytes": 13365,
-      "sha256": "22700d0fccb5c199425f3deca33c3ef81a558d4e5d24093b29ffe9f1efc4eb5d"
+      "bytes": 7627,
+      "sha256": "da8e16f005ac762d72874ce251b0134aa0d79812955d08d6e0587066ea09c061"
     },
     {
       "path": "manuscript/manuscript.md",
-      "bytes": 338705,
-      "sha256": "9f63c6cff683e205751324f96500af254ea1773f6144524c3c4cb60a7ab08d3a"
+      "bytes": 333415,
+      "sha256": "a72aba077107ac17cf68e430369e2a44d51383663691ec6dd33535266f47cdf5"
     },
     {
       "path": "manuscript/preamble.tex",
@@ -152,7 +152,7 @@
     "E11-05"
   ],
   "legacy_99_obligation_subtotal_level": "e_27",
-  "pdf_pages": 92,
+  "pdf_pages": 91,
   "last_outside_review_verdict": "REJECT (Fable Retest 3 at cb85f5a9, relay 1bed3c1, sha256 5c6dcbf01a1db4739c1d5b8ddcb2c78181dbcbef83aed0df806773c80b53502e)",
   "pending_retest4_verification": [
     "FABLE-017",
