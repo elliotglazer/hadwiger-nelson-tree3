@@ -1,0 +1,21 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Lean 4 / Lake build artifacts
+.lake/
+build/
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

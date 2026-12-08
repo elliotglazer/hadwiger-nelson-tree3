@@ -1,0 +1,192 @@
+{
+  "schema": "astra_c9fe_8bd0_cross_review_v1",
+  "audited_commits": {
+    "c9fe9cf8": {
+      "full_sha": "c9fe9cf8bbe58badcab187bcd661a19e71cbea64",
+      "subject": "Verify signed physical readback and exact original calculus components",
+      "files_changed": 88,
+      "lean_files_changed": 40
+    },
+    "8bd03b30": {
+      "full_sha": "8bd03b30b181599eca9c1c1f08a0809e536fe950",
+      "subject": "Cross-check Neon extraction and certify original physical tent decisions",
+      "files_changed": 32,
+      "lean_files_changed": 7
+    }
+  },
+  "primary_sha256_verification": {
+    "tree3_d4_r2_physical_readback_json": {
+      "path": "unit-distance-cutoff/tree3-d4-r2-physical-readback.json",
+      "expected_sha256": "64978ae7814b0b4dcaf3fce3057c132cb221824abe3fed9652347afa83f6c838",
+      "verified_sha256": "64978ae7814b0b4dcaf3fce3057c132cb221824abe3fed9652347afa83f6c838",
+      "bytes": 2479,
+      "match": true,
+      "internal_module_hashes_matched": "4/4"
+    },
+    "tree3_d4_universal_discrepancy_rw_replay_json": {
+      "path": "unit-distance-cutoff/tree3-d4-universal-discrepancy-rw-replay.json",
+      "expected_sha256": "c4f5d6f28fbb87d46cbe4c6c1cf8faa243e761870d4020a61917a299738b0613",
+      "verified_sha256": "c4f5d6f28fbb87d46cbe4c6c1cf8faa243e761870d4020a61917a299738b0613",
+      "bytes": 5137,
+      "match": true,
+      "formula_root_digest": "333f84db3be4fc81fd4b52d8ee90cb2adac3f8c3780e4488c7792e271f024e62",
+      "formula_root_digest_recomputed_match": true,
+      "exact_rwLen": 25740674785,
+      "rwLen_lt_2_pow_35": true,
+      "rwLen_ge_2_pow_34": true,
+      "focused_rwLen": {
+        "Tree3D4UniversalUnderflow": 12001925,
+        "Tree3D4CanonicalMultiply": 15255986,
+        "Tree3D4Rank50Total": 1822855
+      },
+      "final_specialized_rwLen": {
+        "numerator_p216": 1986222206,
+        "denominator_p248": 360631763,
+        "underflow_p259": 28358275
+      },
+      "literal_theorem_axiom_free": true
+    },
+    "original_increment_zip": {
+      "path": "unit-distance-cutoff/tree3-stage-seed-literal-rw/Compiler/original-increment.zip",
+      "expected_sha256": "03ec7293944b3f77cebcd98f0106f213588adc73940ba9302b2c396ea3511bd5",
+      "verified_sha256": "03ec7293944b3f77cebcd98f0106f213588adc73940ba9302b2c396ea3511bd5",
+      "bytes": 133718,
+      "match": true,
+      "zip_lean_files": 28,
+      "zip_total_lines": 31737,
+      "zip_member_hashes_matched": "28/28",
+      "native_inferences": 1175,
+      "unfolded_natded_nodes": 650138,
+      "compiler_exact_max_width": 35575881,
+      "compiler_rwLen_upper": "34125553442359477517846934505939960397824",
+      "official_compiler_context_width": 37754435,
+      "official_compiler_rwLen_upper": "43284146650347911373536154317678152843264",
+      "rwLen_lt_2_pow_135": true
+    }
+  },
+  "additional_8bd03b30_verification": {
+    "tree3_neon_extraction_cross_review_json": {
+      "path": "unit-distance-cutoff/tree3-neon-extraction-cross-review.json",
+      "sha256": "bf35125caed62ffc1cedbf0b8e0dbab6bb7c9006874847dc1f5fe4212df8075a",
+      "bytes": 6468,
+      "commit_84ab2ec2_sources_matched_vs_local": "15/15",
+      "commit_8410b39f_sources_matched_vs_local": "27/27",
+      "official_compiler_sources_sha256_matched_vs_local": "9/9",
+      "confirmed_roots": [
+        "ProtocolC.A2Discharged.a2BoundedRankDescentContract_discharged",
+        "ProtocolC.A2Discharged.unconditional_rwProof_to_I_sat_lt_TREE3",
+        "ProtocolC.UnconditionalCutDAGToTree3.unconditional_verifiedCutDAG_to_non5Colorable_graph_lt_TREE3"
+      ]
+    },
+    "official_compiler_scratch_increment_site": {
+      "path": "unit-distance-cutoff/tree3-stage-seed-literal-rw/OfficialCompiler/ScratchIncrementSite.json",
+      "sha256": "d41b0858ad833ed61309b73308b2cc25a56f42bde417d9b8a9de84ad5e1cd769",
+      "native_inferences": 1209,
+      "unfolded_natded_nodes": 650172,
+      "official_context_width": 42466380,
+      "official_rwLen_upper": "69288390444416978355043038905231480979456",
+      "rwLen_lt_2_pow_136": true,
+      "stream_gz_sha256_match": true,
+      "source_files_matched": "2/2"
+    },
+    "physical_tent_decisions": {
+      "doc_path": "unit-distance-cutoff/cutoff-e11-phase10-physical-tent-decisions.md",
+      "doc_sha256": "9fc51e7b0e07700bc73fdc8b917e41f5ceac8950a80b77e8a1c179392828a3d1",
+      "head_digest": "77d06a7ad3c4855cd93fe03b34160d8b23fcbf369a9dfefefb613c0c51771ba1",
+      "head_digest_recomputed_match": true,
+      "price_json_sha256": "c31acb5a08e2a633f2dca6f715b555471f3b92062bf9c2a143f1eb0325e33b8d",
+      "local_nd_gz_sha256": "4eb32544b5a75fb4c0003c57a2b2b782130f3b24e5b7387680f43f66d21a7b78",
+      "local_nd_gz_match_replay_log": true,
+      "local_lk_gz_sha256": "1157dc1bf2d9c5890d926e8c17c985d54d32fdfcbd9cd0df4626567f124fd9e6",
+      "local_lk_gz_match_replay_log": true,
+      "lean_modules": [
+        "Tree3E11PositiveBoxSplit",
+        "Tree3E11PositiveScheduledChart",
+        "Tree3E11FiniteBoxTentTruth",
+        "Tree3E11FiniteTentSelectedChart",
+        "Tree3E11WeightedMeanTentQueries"
+      ],
+      "lean_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "graph_clauses_on_v3": 55,
+      "verbatim_in_08ae60bf_pack_hyps": 55,
+      "inner_universal_binders": 56,
+      "stage_guards": 11,
+      "noShadowingNNF": {
+        "noShadowingNNF": true,
+        "shadowed_count": 0,
+        "bound_num_count": 546,
+        "bound_set_count": 8,
+        "max_bound_num": 72809
+      },
+      "local_nd_rows": 325,
+      "local_lk_rows": 579,
+      "unfolded_two_sided_nodes": 1205514067,
+      "provisional_one_sided_rw_lt_power": 721,
+      "has_end_to_end_literal_rw_price": false
+    }
+  },
+  "lean_source_hygiene_audit": {
+    "changed_lean_files_total": 47,
+    "changed_lean_lines_total": 24900,
+    "changed_lean_theorems_total": 2317,
+    "zip_lean_files_total": 28,
+    "zip_lean_lines_total": 31737,
+    "sorry_count": 0,
+    "admit_tactic_count": 0,
+    "admit_identifier_note": "Tree3D4R2PhysicalRetention.lean lines 41, 44, 45 use `admit` solely as a bound parameter variable `(admit keep : Nat -> Nat -> Prop)` for optimizer admission, not the Lean tactic `admit`.",
+    "custom_axiom_count": 0,
+    "unsafe_or_extern_count": 0,
+    "native_decide_total": 24,
+    "native_decide_files_count": 9,
+    "native_decide_files": {
+      "unit-distance-cutoff/Tree3JoinedFillDigitsBody.lean": 1,
+      "unit-distance-cutoff/Tree3JoinedFillDigitsCold.lean": 8,
+      "unit-distance-cutoff/Tree3JoinedFillDigitsColdBody.lean": 1,
+      "unit-distance-cutoff/Tree3JoinedFillDigitsColumns.lean": 2,
+      "unit-distance-cutoff/Tree3JoinedFillDigitsCompare.lean": 2,
+      "unit-distance-cutoff/Tree3JoinedFillDigitsLT.lean": 7,
+      "unit-distance-cutoff/Tree3JoinedFillDigitsRadix.lean": 1,
+      "unit-distance-cutoff/Tree3JoinedFillDigitsStreams.lean": 1,
+      "unit-distance-cutoff/Tree3JoinedFillDigitsWidth.lean": 1
+    },
+    "critical_path_and_8bd03b30_native_decide_count": 0
+  },
+  "clause_overlap_333f84db_vs_08ae60bf": {
+    "target_08ae60bf_digest": "08ae60bf7760d474f32ebc2c446459f99440447f45fa5b1aa22facfc9934f486",
+    "target_08ae60bf_raster_hyps_count": 789,
+    "target_08ae60bf_pack_hyps_count": 578,
+    "universal_discrepancy_digest": "333f84db3be4fc81fd4b52d8ee90cb2adac3f8c3780e4488c7792e271f024e62",
+    "conclusion_sha256": "3d5fab9bbed448fbc636bf97ee864874a6b4e0d7ee0f4b973b74a379ba8ea94a",
+    "clauses_total": 706,
+    "exact_706_prefix_match_with_25f704fb": true,
+    "all_706_verbatim_in_08ae60bf_raster_hyps": 656,
+    "all_706_missing_unused_from_raster_hyps": 50,
+    "all_706_verbatim_in_08ae60bf_pack_hyps": 275,
+    "used_clauses_count": 37,
+    "used_clause_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 242, 244, 245, 246, 471, 579, 592, 694, 700, 701, 702, 703, 704, 705],
+    "used_clauses_verbatim_in_08ae60bf_raster_hyps": 37,
+    "used_clauses_verbatim_in_08ae60bf_pack_hyps": 37,
+    "subproof_overlap": {
+      "Tree3D4UniversalUnderflow": {"used": 15, "in_raster_hyps": 15, "in_pack_hyps": 15},
+      "Tree3D4CanonicalMultiply": {"used": 11, "in_raster_hyps": 11, "in_pack_hyps": 11},
+      "Tree3D4Rank50Total": {"used": 6, "in_raster_hyps": 6, "in_pack_hyps": 6}
+    },
+    "noShadowingNNF": {
+      "noShadowingNNF": true,
+      "shadowed_count": 0,
+      "bound_num_count": 24,
+      "bound_set_count": 1,
+      "max_bound_num": 24927
+    }
+  },
+  "remaining_open_blockers": [
+    "No closed end-to-end target certificate for the exact target sentence I has been supplied to the verified Neon extraction implications.",
+    "Simultaneous signed-optimizer admission and retention and bounded target-calculus deduction for the full physical R2/D4 path remain open.",
+    "Universal discrepancy implication 333f84db leaves existence and physical interpretation of prefix G504, power G99, and change-count G546 readings as separate obligations.",
+    "Physical tent packet 77d06a7a requires separate numerical realization of V34 encoding the E3 mask computation with error <= 2^-p and currently carries only a provisional one-sided estimate (< 2^721), not a literal RWProof price.",
+    "Certified local seed/frontend packets (ScratchIncrement < 2^135, ScratchIncrementSite < 2^136, FrontendZero < 2^132 direct / < 2^136 DP) still require packed-row and scope linkage to the complete signed seed receiver.",
+    "24 native_decide occurrences in 9 Tree3JoinedFillDigits*.lean modules rely on compiler trust if brought onto the critical chain.",
+    "Finite-arithmetic counted PA and literal RWProof for E8BareSquareObstruction.no_path remain on the primary critical path.",
+    "Independent outside review and final standard Euclidean statement closure remain open in the release ledger."
+  ]
+}

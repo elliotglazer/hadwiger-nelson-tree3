@@ -1,0 +1,73 @@
+{
+  "verdict": "REJECT",
+  "summary": "Stage 1 outside review by Fable (Anthropic) of elliotglazer/hadwiger at 983465d2, rechecked at a10cdfa7 where the report says so. Reproduced: release gate exit 2 (Gates A1/A2/B/C PASS, manifest=21/21, Gate D OPEN, 6 blockers) and 25/25 regression tests. Kernel checks, run on the coordinator's machine from a fresh clone at 983465d2 and read by the reviewer from the log (SHA-256 e6315b24...): lake build of the 14 Stage 1 targets and then of all 124 modules exits 0 under Lean 4.30.0-rc2 with Mathlib 5450b53e; #print axioms on 776 declarations returns 776 results; all 188 in the five headline modules are within {propext, Classical.choice, Quot.sound, kruskal_tree_theorem_1960, friedman_2001_n3_lower_bound}; sorryAx, Lean.ofReduceBool and Lean.trustCompiler do not occur; 20 theorems in five legacy modules outside the Stage 1 targets use the n(4) axiom. Source review found no defect in the conditional bridge: the headline theorems have exactly the hypotheses p, checkDomain p, rwLen p <= tower 1000; euclideanUnitDistGraph, TREE3, IsAlgebraicCoordBound and both published axioms are faithful; an independent Python port and Lean's own #eval reproduce SHA-256 628023bb... and 3d7ade98... (22,991 chars each), and the port reproduces 6f73d38e... (12,934 chars); an independent lexer finds 3 axiom declarations and no sorry, admit, native_decide, +native, unsafe, implemented_by, extern, macro, elab or non-Mathlib import in 126 Lean files. Gate D is exposed as OPEN in every document read and no claim of unconditional closure was found. Not verified: the reviewer's own sweep over every project constant failed to compile (reviewer script error), so the project's claim of 10,288 audited kernel theorems is unchecked; the object-level mathematics of R2 and E11 and the codex/transfer-20261206 branch were not reviewed. REJECT rests on one BLOCKING attribution defect in the manuscript (FABLE-001) and on unresolved citation and reporting defects (FABLE-002 to FABLE-011). None of them is a defect in the Lean bridge.",
+  "findings": [
+    {
+      "id": "FABLE-001",
+      "severity": "BLOCKING",
+      "location": "manuscript/main.tex:27",
+      "summary": "The manuscript never cites OpenAI, 'The Euclidean plane is not five-colorable' (23 September 2026), the proof this project extracts from (unit_distance_extraction_handoff_2026-11-28.zip README.md and sources/openai/build_snapshot/main.tex; unit-distance-cutoff/paper-six-proof.md:7). 'OpenAI' occurs 0 times in manuscript/ and in main.pdf. sec_b1_b6_law_and_spectral.tex:8 presents only the chi >= 5 papers as prior work. MANUSCRIPT_ERRATA_PATCH_PLAN.md:21 shows F-LIT-03 deleted the earlier citation as a 'nonexistent title'; REVIEW_LEDGER.md:64 records that as RESOLVED. Restore the citation, state the dependence in the abstract and Section 4, add it to the SRC inventory, and correct the F-LIT-03 disposition."
+    },
+    {
+      "id": "FABLE-002",
+      "severity": "NON_BLOCKING",
+      "location": "manuscript/main.tex:46",
+      "summary": "Five bibliography titles do not match their sources. fom271, fom272, fom273 and fom273reply (main.tex:46-68) carry invented titles; the postings are '271:Clarification of Smith Article', '272:Sigma01/optimal', '273:Sigma01/optimal/size' and a 29 March 2006 reply in the 271 thread. ar2012 (main.tex:86) gives 'Note on the Ordinal Analysis of ATR_0 / Cut Elimination' for LNCS 7318 pp. 1-10, which is 'Ordinal analysis and the infinite Ramsey theorem'. REVIEW_LEDGER.md:35 and :65 mark these entries as verified."
+    },
+    {
+      "id": "FABLE-003",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_b_release/release_docs/PROJECT.md:5",
+      "summary": "Release documents describe commit 93859860, not the reviewed commit. They state 764 text files, 123 modules, 144,211 Lean lines, manifest 16/21 (Gate C failing) and a 66-page PDF; the gate at 983465d2 reports 771, 124, 149,827 and 21/21, and main.pdf has 67 pages. CompiledR2HistoryAndGuardsRW.lean (341,397 bytes, added in 0a461dd8) has its own module report but is absent from PB_GATE21_LIVE_AUDIT_REPORT.md, closure_ARTIFACT-INDEX.md and PROTOCOL_C_GATE_SNAPSHOT.md, yet the reviewed commit title says '100% audited'. PROTOCOL_C_GATE_SNAPSHOT.md:3 still reads RED (FAIL) and REVIEW_LEDGER.md:87 still lists F-MANIFEST-21 as OPEN. At a10cdfa7 the gate reports 792 files, 125 modules and 153,475 lines, and these documents are unchanged."
+    },
+    {
+      "id": "FABLE-004",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_b_release/verify_protocol_c_release_gate.py:148",
+      "summary": "Gate D is a hard-coded constant (OPEN_RELEASE_GATES) and --strict-release returns 2 unconditionally at line 1045, so exit code 2 measures nothing about Gate D and the Stage 2 criterion 'exits 0' is unreachable without editing the script. The constant lists OPEN-A2-WIRING and OPEN-F-COST, PROJECT.md:27 says A2 and the Mathlib wiring are closed, main.tex:12 says A2 wiring remains, and AGENTS.md:12 still names the n(4) axiom and two contracts. The stale accounts are conservative but mutually inconsistent."
+    },
+    {
+      "id": "FABLE-005",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_b_release/verify_protocol_c_release_gate.py:126",
+      "summary": "Gate B is bypassable. On a scratch copy it still passes with axioms=3, unexpected_axioms=0 after: replacing the statement of kruskal_tree_theorem_1960 by False; adding '@[simp] axiom', 'axiom' with a newline before the name, an axiom with a quoted name, an axiom with a Unicode-initial name, 'by decide +native', and a plain axiom in ProtocolC/Sub/Evil.lean. Causes: name-only allowlist (line 137, which also admits the undeclared PublishedAssumptions.friedman_2001_n3_lower_bound), line-anchored ASCII-only AXIOM_DECL_RE, non-recursive glob (line 431), and no '+native' token (line 118). The reviewed sources contain none of these patterns. Pin the axiom statements by hash and run the kernel audit inside the gate."
+    },
+    {
+      "id": "FABLE-006",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_b_release/release_docs/PROJECT.md:54",
+      "summary": "PROJECT.md:54 says two model families 'run automatically on every non-editorial PR' and REVIEW_LEDGER.md:22 says 'non-bypassable cross-family PR review', but no branch of the repository has a .github directory; the only workflow file is under closure/protocol_b_release/ci_workflows/. The 35 commits from 06:07 to 07:57 Pacific time on 7 December include no merge commit and no pull-request number."
+    },
+    {
+      "id": "FABLE-007",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:86",
+      "summary": "REVIEW_LEDGER.md cites 26 files that are not on main, including both cross-review receipts (tree3-neon-euclidean-cross-review.json, tree3-neon-extraction-cross-review.json), Tree3ThreeLetterStartup.lean and the counterexample files behind F-COST-01, F-COST-02 and F-SHADOW-01; sec_f1_f4_assembly_and_tree3.tex:125 cites FrontendAllMachinePriced.lean, also not on main. All are under unit-distance-cutoff/ on branch codex/transfer-20261206, as are the cited Astra commits 0066b0c3, 8bd03b30, c9fe9cf8 and 3ccc1052, and the two receipts there match the SHA-256 values recorded on main (0774cd65..., bf35125c...). The ledger rows give bare file names and short hashes, and PB_GATE21_LIVE_AUDIT_REPORT.md:4 calls the source an 'external transfer repository', so a reader of main cannot find the evidence. Name the branch, commit and path. The reviewer checked existence and the two digests, not the content."
+    },
+    {
+      "id": "FABLE-008",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_c_lean/ProtocolC/UnconditionalMathlibEndToEnd.lean:157",
+      "summary": "Theorems named unconditional_* and docstrings such as 'UNCONDITIONAL ZERO-CONTRACT' (A2Discharged.lean:5687) are conditional on a proof object p that does not exist yet; the module header at UnconditionalMathlibEndToEnd.lean:7 reads '(chi(R^2) >= 6 & < TREE(3))'. Rename to zeroContract_* or state the condition in each docstring."
+    },
+    {
+      "id": "FABLE-009",
+      "severity": "NON_BLOCKING",
+      "location": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:3",
+      "summary": "Lines 3, 8 and 88 describe the open items as 'only two open target-calculus serialization interfaces', while lines 127-128, PROJECT.md:24 and RESEARCH_STATUS.md:3 list unproved analytic and geometric premises under the same names. The conditions are disclosed, but the label understates them."
+    },
+    {
+      "id": "FABLE-010",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:13",
+      "summary": "HadwigerNelsonClassicalBounds (the 7-colouring behind 'chi <= 7' and the 6-or-7 corollary), SemanticGlue and TargetFormulaSHA256Full each carry a conjunct of the headline theorem and appear in no LB-01..LB-10 row."
+    },
+    {
+      "id": "FABLE-011",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_c_lean/ProtocolC/ThreeLetterCombBridge.lean:37",
+      "summary": "The n(3) axiom's statement matches Friedman's definitions of n(k) and A_k, and the bound is Theorem 6.8 in the author's preprint of 8 October 1998. The reviewer could not open the typeset JCT-A article, so the theorem number in the final version is unchecked. Friedman's later notes say the bound was proved with computer investigations by R. Dougherty, which PROTOCOL_C_ASSUMPTIONS.md:18 discloses. Check the number against the journal PDF and remove the '6.8 / 6.9' flag."
+    }
+  ],
+  "prior_finding_dispositions": []
+}

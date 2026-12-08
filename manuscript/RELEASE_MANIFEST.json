@@ -1,0 +1,161 @@
+{
+  "snapshot": "pb-protocol-b-paper-proof-retest4-20261208",
+  "status": "protocol_b_unconditional_paper_proof_argued_retest3_reject_retest4_submitted_stage1_protocol_c_accepted_gate_d_open",
+  "weakest_review_state": "Argued",
+  "r1_status": "CLOSED_20261206_1913_PR_RANK_87",
+  "r3_status": "CLOSED_ASTRA_20261206_1507",
+  "open_protocol_c_findings": [
+    "F-COST-01",
+    "F-COST-02",
+    "F-SHADOW-01"
+  ],
+  "remediated_errata": [
+    "F-LIT-01",
+    "F-LIT-02",
+    "F-LIT-03",
+    "F-LIT-04",
+    "PB-M2-B01",
+    "PB-M2-B03",
+    "PB-M2-m03",
+    "F-CONV-01(a)",
+    "F-CONV-01(b)",
+    "F-CONV-01(c)",
+    "FABLE-015",
+    "FABLE-016",
+    "FABLE-018",
+    "FABLE-019",
+    "FABLE-020",
+    "FABLE-021",
+    "FABLE-022",
+    "FABLE-023",
+    "FABLE-024",
+    "FABLE-025",
+    "FABLE-026"
+  ],
+  "gate1_prior_snapshot_verdict": "PASS",
+  "line_ending_policy": "binary_exact_via_manuscript_.gitattributes",
+  "generated_utc": "2026-12-08T05:52:32Z",
+  "files": [
+    {
+      "path": "manuscript/GATE_RESULT.md",
+      "bytes": 9317,
+      "sha256": "43d3652dab4ccebbf7f26d460618d725b1ca85990040f8de54221ff883fbf0c0"
+    },
+    {
+      "path": "manuscript/main.pdf",
+      "bytes": 1537745,
+      "sha256": "91d546efc7346c23026e751d6e25ab121ecdc9b8c35a1d0ac3a8cec9dfc49051"
+    },
+    {
+      "path": "manuscript/main.tex",
+      "bytes": 13365,
+      "sha256": "22700d0fccb5c199425f3deca33c3ef81a558d4e5d24093b29ffe9f1efc4eb5d"
+    },
+    {
+      "path": "manuscript/manuscript.md",
+      "bytes": 338705,
+      "sha256": "9f63c6cff683e205751324f96500af254ea1773f6144524c3c4cb60a7ab08d3a"
+    },
+    {
+      "path": "manuscript/preamble.tex",
+      "bytes": 770,
+      "sha256": "da66844932224c506930893a3e376b80a2165708bb56d65c9a74380384df8e75"
+    },
+    {
+      "path": "manuscript/sections/sec_a1_a4_foundations_and_calculi.md",
+      "bytes": 22864,
+      "sha256": "aabd24cb498a81cc471f67de1c8148139f7f46630fc57ddc0eda4d7329752f21"
+    },
+    {
+      "path": "manuscript/sections/sec_a1_a4_foundations_and_calculi.tex",
+      "bytes": 24836,
+      "sha256": "33080776e4bac608c78d35b9d394816294c8d81a7cf1fd7118a8bc588bdfe1b3"
+    },
+    {
+      "path": "manuscript/sections/sec_b1_b6_law_and_spectral.md",
+      "bytes": 35358,
+      "sha256": "57cec90c1b8b87f2a474af8ba872de41f6c99ac995e54eef1b07b1ec7fa9627b"
+    },
+    {
+      "path": "manuscript/sections/sec_b1_b6_law_and_spectral.tex",
+      "bytes": 42901,
+      "sha256": "24add084c3e0f65eb39c92f63c56f3d2777e401e704cf87b34d96a15ad10ea70"
+    },
+    {
+      "path": "manuscript/sections/sec_c1_c9_rotation_and_rigidity.md",
+      "bytes": 54442,
+      "sha256": "60056e9316b77d5aae57ef146e6dd7bcf5926904ac96d818d7728a09c31583fa"
+    },
+    {
+      "path": "manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex",
+      "bytes": 73151,
+      "sha256": "944cd8abe5398581f78604c82d08ef0ff57d8b6296aa293d7c5e873ccda127d2"
+    },
+    {
+      "path": "manuscript/sections/sec_d1_d4_modulus_and_masks.md",
+      "bytes": 17029,
+      "sha256": "173195319ba5c568014579678996e8af1e60e5e360c194868a504dffe681af3c"
+    },
+    {
+      "path": "manuscript/sections/sec_d1_d4_modulus_and_masks.tex",
+      "bytes": 20732,
+      "sha256": "6cd603c30ba32f1ed0844ccfcb54058b4961ef5f1923e1569ff3334decf891ab"
+    },
+    {
+      "path": "manuscript/sections/sec_e1_e11_geometry_and_spindle.md",
+      "bytes": 49346,
+      "sha256": "4131a93ea3b1f491c3a89b36985ba1091231b53c8b08f10b4afbc0d0d1363667"
+    },
+    {
+      "path": "manuscript/sections/sec_e1_e11_geometry_and_spindle.tex",
+      "bytes": 87733,
+      "sha256": "0ab07ca367a09c62fec88a7788de6f97c5d6f13aa5bf4a13d20dc48eac3f5e9a"
+    },
+    {
+      "path": "manuscript/sections/sec_f1_f4_assembly_and_tree3.md",
+      "bytes": 58159,
+      "sha256": "0d7882c3034404c5982414c0990e64ad425586fb2dd21fbe9dbf77b07c4eebb9"
+    },
+    {
+      "path": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex",
+      "bytes": 67353,
+      "sha256": "cdba728af4a7a0fa983770aaac4a008913cb07c18900b0bb18b376da19053aa9"
+    },
+    {
+      "path": "manuscript/sections/sec_r1_a2_local_correctness.md",
+      "bytes": 56373,
+      "sha256": "32a12469e8548517e2736132785772a9821cb605b11b373c2aa717fa0f354323"
+    },
+    {
+      "path": "manuscript/sections/sec_r1_a2_local_correctness.tex",
+      "bytes": 67223,
+      "sha256": "70af802c343ef0c73eaece43723ee35796c87c8baf5d08bf570fb37f05cafcc7"
+    },
+    {
+      "path": "manuscript/sections/sec_r2_a2_size_control_and_startup.md",
+      "bytes": 38382,
+      "sha256": "c0bf0c224d10c76b9c887180354486e7e46bc864145db12d4687abd1785b59c5"
+    },
+    {
+      "path": "manuscript/sections/sec_r2_a2_size_control_and_startup.tex",
+      "bytes": 42897,
+      "sha256": "d1320db3a322b319181e9db9a64bbe687228ce3cb64d2320d515f55b183d41ca"
+    }
+  ],
+  "protocol_c_stage1_verdict": "ACCEPT (c406de11 / 88ab11a8, 51-module digest 1ade7b3753b723a789c2ee5ce6cda8c626d97792d8cd697d51f38469643a6e71)",
+  "protocol_b_paper_length_bound": "rwLen(p) <= tower(1000) = e_1000 (conservative schematic size-model estimates: baseline < 2^70, 16x-per-layer envelope < 2^107 << e_5 << e_1000, full legacy R1 fallback < 2^982 < 2^1000; model arithmetic checked by verify_theorem_8_3_inventory.py)",
+  "gate_d_literal_rwproof_status": "OPEN_PROTOCOL_C_GATE_D (see closure/FORMALIZATION_ROADMAP_MM0.md)",
+  "protocol_b_paper_premises": "discharged_on_paper_argued",
+  "protocol_c_gate_d_status": "OPEN_PROTOCOL_C_GATE_D",
+  "open_protocol_c_gate_d_object_bridges": [
+    "R2",
+    "E11-05"
+  ],
+  "legacy_99_obligation_subtotal_level": "e_27",
+  "pdf_pages": 92,
+  "last_outside_review_verdict": "REJECT (Fable Retest 3 at cb85f5a9, relay 1bed3c1, sha256 5c6dcbf01a1db4739c1d5b8ddcb2c78181dbcbef83aed0df806773c80b53502e)",
+  "pending_retest4_verification": [
+    "FABLE-017",
+    "FABLE-027"
+  ]
+}

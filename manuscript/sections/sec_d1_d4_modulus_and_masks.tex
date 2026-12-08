@@ -1,0 +1,114 @@
+\section{Modulus of Continuity and Compatible Dyadic Masks (\texttt{D1--D4})}\label{sec:d1_d4}
+
+Workstreams \texttt{D1--D4} bridge the off-zero rational wild-vanishing theorem of Section~\ref{sec:c1_c9} (Theorem~\ref{thm:c5_c9}) and the finite invariant-law cylinder marginals of Section~\ref{sec:b1_b6} to a single infinite compatible sequence of proper rational grid masks $(M_n)_{n \ge 1}$ on $Q_n = [-(n+2), n+2)^2$. Every step of \texttt{D1--D4} operates strictly inside pure $\mathsf{ACA}_0$ (requiring zero $\Pi^1_2$-bar induction and zero $\mathsf{ATR}_0$): \texttt{D1} extracts a uniform arithmetic regularity modulus via monotone convergence on bounded continuous-character balls, \texttt{D2--D3} construct a finite-horizon proper mask at every depth $N \ge 1$ by coupled $[1/10, 1/5]$ threshold transfer, and \texttt{D4} crops those finite-horizon masks into a finitely branching tree and applies Weak K\"onig's Lemma ($\mathsf{WKL}_0 \subset \mathsf{ACA}_0$~\cite[Theorem~IV.1.2]{simpson2009}) to extract an infinite adjacent mask path.
+
+\subsection{Workstream \texttt{D1}: Arithmetic Continuity Modulus from Rational Vanishing}\label{subsec:d1}
+
+Let $\mu_s$ ($0 \le s < 5$) be the scalar translation spectral subprobability of the origin colour-$s$ indicator $1_{\{c_0 = s\}}$ of the invariant colouring law from Section~\ref{sec:b1_b6} (Theorem~\ref{thm:b4_b6}), with Fourier moments $K_s(z) = \widehat{\mu_s}(z) = \Pr[c_0(0)=c_0(z)=s]$ on $\mathbb{Q}^2$. Theorem~\ref{thm:c5_c9} provides off-zero rational wild vanishing:
+\begin{equation}\label{eq:d1_d4_c9_input}
+\int_{C^c} \chi(z)\,d\mu_s(\chi) = 0 \qquad \text{for every } z \in \mathbb{Q}^2 \setminus \{0\},
+\end{equation}
+where $C \subset \widehat{(\mathbb{R}_{\mathrm{alg}})^2_{\mathrm{disc}}}$ is the Borel subgroup of continuous characters. Crucially, \eqref{eq:d1_d4_c9_input} tolerates wild mass $\mu_s(C^c) > 0$ at $z=0$; no continuity at the origin is assumed or required.
+
+\begin{lemma}[Continuous-Character Tail and $\mathrm{Reg}(k,t)$ Modulus]\label{lem:d1_d4_reg_modulus}
+Assume~\eqref{eq:d1_d4_c9_input} and properness $K_s(\nu)=0$ for rational unit vectors $\nu$. Write $C = \bigcup_{b \ge 1} C_b$ with $C_b = \{\chi \in C : |\chi(z)-1| \le (b+1)|z|\ \forall z \in \mathbb{Q}^2\}$. Then inside $\mathsf{ACA}_0$, for every $k \in \mathbb{N}$ there exists $t \ge 1$ such that for all $0 \le s < 5$:
+\begin{enumerate}[label=(\roman*)]
+\item for all nonzero $z, v \in \mathbb{Q}^2$ with $\|z-v\|_1 \le \frac{1}{2t}$, $|K_s(z) - K_s(v)| \le 2^{-k}$;
+\item for every rational unit vector $\nu$ and nonzero shift $h \in \mathbb{Q}^2$ with $\|h\|_1 \le \frac{1}{2t}$, $K_s(\nu + h) \le 2^{-k}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For nonzero $z, v \in \mathbb{Q}^2$,~\eqref{eq:d1_d4_c9_input} yields $K_s(z) - K_s(v) = \int_C (\chi(z) - \chi(v))\,d\mu_s(\chi)$. Splitting the integral over $C_b$ and $C \setminus C_b$ gives
+\[
+|K_s(z) - K_s(v)| \le \int_{C_b} |\chi(z-v) - 1|\,d\mu_s + 2\mu_s(C \setminus C_b) \le (b+1)|z-v| + 2\mu_s(C \setminus C_b).
+\]
+Because $C = \bigcup_{b \ge 1} C_b$ is an increasing union of closed sets in the coded compact character space, monotone convergence in $\mathsf{ACA}_0$ provides $b \ge 1$ with $2\mu_s(C \setminus C_b) \le 2^{-k-1}$ simultaneously for $0 \le s < 5$. Taking $t \ge 2^{k+1}(b+1)$ forces $(b+1)\|z-v\|_1 \le 2^{-k-1}$ whenever $\|z-v\|_1 \le \frac{1}{2t}$, proving~(i). Taking $v = \nu$ and using $K_s(\nu)=0$ (properness on rational unit pairs) proves~(ii).
+\end{proof}
+
+As an independent Lean~4 + Mathlib semantic check (verifying the Euclidean statement under standard classical axioms, separate from $\mathsf{ACA}_0$ provability), the passage from~\eqref{eq:d1_d4_c9_input} to the uniform regularity modulus on rational correlation readings is verified without \texttt{sorry} in \texttt{Tree3D4ProjectedWild.\allowbreak encloses\_of\_vanish}, \texttt{Tree3D4ProjectedWild.\allowbreak cofinal}, \texttt{Tree3D4OrdinarySpectrum.\allowbreak cofinal}, and \texttt{Tree3D4OriginalLocalRadius.\allowbreak global} on \texttt{codex/transfer-20261206} at commit \texttt{5dbd6ad4}. For completeness, we also record the elementary finitary Gram and polynomial routes into the same arithmetic modulus $\mathrm{Reg}(k,t)$, each avoiding origin continuity.
+
+\begin{proposition}[Finitary Cayley Rotation Gram and Persistent Gap]\label{prop:d1_d4_route3a}
+Fix $k \ge 0$, $A = 2^k$, $N = 8A^2$, $J = 2N = 16A^2$, and any $t \ge 1$. For nonzero $z, v \in \mathbb{Q}^2$ with $\|z-v\|_1 \le \frac{1}{2t}$, define $N$ Cayley rational rotations $s_i = \frac{i}{16Nt(1+\|z\|_1+\|v\|_1)}$ ($0 \le i < N$) and $p_i = R(s_i)z$, $q_i = R(s_i)v$ where $R(s) = \frac{1}{1+s^2}\begin{psmallmatrix}1-s^2 & -2s\\ 2s & 1-s^2\end{psmallmatrix}$. If the correlation function $K$ is positive-definite on $\mathbb{Q}^2$ with $K(0) \le 1$ and oscillates by at most $1/N$ across pairs $(p_i - p_j)$, $(q_i - q_j)$ on the $1/t$-ball, then the Gram form
+\[
+G_L := L^2 K(0) + 2LN(K(z)-K(v)) + \sum_{i,j=0}^{N-1}\bigl(K(p_i-p_j) + K(q_i-q_j) - K(p_i-q_j) - K(q_i-p_j)\bigr) \ge 0
+\]
+for $L \in \{\pm 8A\}$ satisfies $|K(z)-K(v)| \le \frac{13}{16A} + \frac{1}{16N} = \frac{104A+1}{128A^2} \le \frac{105}{128A} < \frac{2}{A}$. Furthermore, under the component-cell identification $D = 64J$ and $9$-unit Lipschitz margin $|c - g| \le 9$, consecutive levels $y = x+2$ satisfy $W - w = 64y - C_{\mathrm{lo}} - 2 - (64(x+1) - c_{\mathrm{lo}}) \ge 44$ and $(w+1 < -16) \lor (W > 16)$, discharging the \texttt{B6} persistent-gap contrapositive.
+\end{proposition}
+
+\begin{proof}
+Because $R(s_i)^T R(s_i) = I_2$ over $\mathbb{Q}$, $R(s_i)$ is an exact rational isometry, and the Cayley drift estimate gives $\|R(s_i)w - w\|_1 \le 4s_i \|w\|_1 \le \frac{1}{4t}$. Thus each difference $(p_i - p_j) - (z - z) = (p_i - z) - (p_j - z)$ has $\ell_1$-norm at most $\frac{1}{2t}$, and similarly $\|(p_i - q_j) - (z-v)\|_1 \le \frac{1}{2t}$. Off-diagonal pairs in the double sum cancel within $4/N$ up to $4N$ total variance, while the $N$ diagonal terms contribute at most $4K(0) \le 4$, yielding $V \le 4N$ (plus the $N$-term rounding slack). Substituting $L = \pm 8A$ into $G_L \ge 0$ (which holds for every positive-definite kernel $K$ via the squared GNS norm of $L\mathbf{1}_0 + \sum_{i<N}(\mathbf{1}_{p_i} - \mathbf{1}_{q_i})$) gives $16AN|K(z)-K(v)| \le 64A^2 + V \le 64A^2 + 32A^2 + 8A^2 = 104A^2$ upon incorporating the $1/(16A)$ grid-rounding slack, and adding the $1/(16N)$ term gives $|K(z)-K(v)| \le \frac{13}{16A} + \frac{1}{16N} = \frac{104A+1}{128A^2} \le \frac{105}{128A} < \frac{2}{A}$. For the persistent gap, $c_{\mathrm{lo}} - C_{\mathrm{lo}} \le 18$ and $y = x+2$ give $W - w = 64(y-x-1) + (c_{\mathrm{lo}} - C_{\mathrm{lo}}) - 2 \ge 64 - 18 - 2 = 44$. If $w+1 \ge -16$, then $W \ge w + 44 \ge -17 + 44 = 27 > 16$.
+\end{proof}
+
+\begin{proposition}[Alternative Elementary Continuity Bounds for \texttt{D1}]\label{prop:d1_d4_other_routes}
+Each of the following elementary inequalities also recovers the uniform continuity modulus $\mathrm{Reg}(k,t)$ from~\eqref{eq:d1_d4_c9_input} inside $\mathsf{ACA}_0$:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Two-Reading \& Square-Average}: Setting $a = 2^{-k-1}$ and $\eta = 2^{-2k-4}$, the complex-unit identity $2a|1-w| \le a^2 + 2(1-\operatorname{Re} w)$ yields $|K_s(z) - K_s(v)| \le \frac{a^2 + 2\eta}{2a} = \frac{3}{4}a = \frac{3}{2^{k+3}} \le 2^{1-k}$, and the symmetric difference of translated $q \times q$ grids satisfies $|P \triangle (P + (d_1,d_2))| = 2(q^2 - (q-|d_1|)_+(q-|d_2|)_+) \le 2q(|d_1|+|d_2|)$.
+\item \emph{Scalar Box-Cut}: For $d = p^4$, $\tau = 1/4$, and $x = (2 - Z - Z^{-1})/4$, the binomial Chebyshev polynomial $\sum_{h/d \le \tau + 1/p} \binom{d}{h} x^h(1-x)^{d-h} = 4^{-d}\sum_{\ell=0}^{2d} c_\ell Z^{\ell-d}$ has $\ell_1$ norm $4^{-d}\sum_\ell |c_\ell| \le 2^d$, giving strip tail $2^{2d}/J \le 2^{-2p-4}$ at $j = 2d+2p+3$ and variance tail $\frac{1}{4d}/(1/p)^2 = \frac{1}{4p^2}$.
+\item \emph{Projected-Vector $2^M$}: For $\|z-v\|_1 \ge 2^{-M}$, the exterior penalty $8\cdot 2^M \|z-v\|_1 + 2^{1-k} > 8 > 1$ enforces $\mathrm{Local}(k,M) \to \mathrm{Reg}(k,2^M)$ directly.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(a), for $|w| \le 1$, $|1-w|^2 = (1-\operatorname{Re} w)^2 + \operatorname{Im}(w)^2 \le (1-\operatorname{Re} w)^2 + (1-(\operatorname{Re} w)^2) = 2(1-\operatorname{Re} w)$, so $2a|1-w| \le a^2 + |1-w|^2 \le a^2 + 2(1-\operatorname{Re} w)$; integrating against $\mu_s$ yields the bound. In~(b), expanding $(2-Z-Z^{-1})^h (2+Z+Z^{-1})^{d-h}$ bounds the absolute coefficient sum by $4^d \cdot 2^d = 8^d$ by evaluating at $Z=1$ after taking absolute values in each factor. In~(c), since $0 \le K_s \le 1$, $|K_s(z) - K_s(v)| \le 1 < 8\cdot 2^M\|z-v\|_1$ automatically whenever $\|z-v\|_1 \ge 2^{-M}$.
+\end{proof}
+
+\subsection{Workstreams \texttt{D2--D3}: Coupled Threshold Transfer and Finite-Horizon Existence}\label{subsec:d2_d3}
+
+On each finite square $Q_n = [-(n+2), n+2)^2$ (area $V_n = 4(n+2)^2$), set $r_n = \frac{2^{-2n-8}}{50 V_n}$ and $a_n = r_n^2 / 8$. Using Lemma~\ref{lem:d1_d4_reg_modulus} in $\mathsf{ACA}_0$, pick the canonical sequence of least regularity radii $t_n \ge 1$ and define nested mesh denominators $L_n \ge 1$ recursively with $n! \mid L_n$ and $L_n \mid L_{n+1}$ so that all five correlations $K_s$ oscillate by at most $a_n$ across nonzero displacements of $\ell_1$-norm $\le 8/L_n$.
+
+Now fix any finite horizon $N \ge 1$. Let $h = 2^{8N+36}$ and $m = 10h$ (so $m > 8/r_n^2$ for all $1 \le n \le N$), and let $d_n = \frac{2^{-n-7}}{500(P_n+1)}$ where $P_n$ counts aligned ordered rational unit pairs in $Q_n$ at denominator $L_n$. By Lemma~\ref{lem:d1_d4_reg_modulus}(ii), choose a dyadic step $\eta > 0$ with $m\eta < 1/(2L_N)$ and $K_s(\nu + (a\eta,0)) < d_n$ for all $|a| < m$, all $1 \le n \le N$, and all aligned rational unit vectors $\nu$ at denominator $L_n$. At each grid root $q$ of the finest lattice $L_N^{-1}\mathbb{Z}^2 \cap Q_N$ (and each coarser root $q \in L_n^{-1}\mathbb{Z}^2 \cap Q_n$), sample the $m$ cloud points $q + (k\eta,0)$ ($1 \le k \le m$) jointly from the finite cylinder law of Section~\ref{sec:b1_b6}, yielding empirical colour frequencies $A_{q,s} = b_{q,s}/m$ with integer counts $\sum_{s=0}^4 b_{q,s} = m$.
+
+\begin{lemma}[Coupled {$[1/10,1/5]$} Threshold Transfer (\texttt{D2})]\label{lem:d1_d4_d2}
+Let $\theta \sim \mathrm{Unif}[1/10, 1/5]$ (or discretely, let $t \in \{0,\dots,h-1\}$ uniformly and set $H = h+t+1$ with integer counts $\sum_{s=0}^4 b_{q,s} = m = 10h$). Define $\mathrm{col}(q)$ to be the least $s \in \{0,1,2,3,4\}$ with $A_{q,s} \ge \theta$ (resp.\ $b_{q,s} \ge H$). Then:
+\begin{enumerate}[label=(\roman*)]
+\item $\max_s A_{q,s} \ge 1/5 \ge \theta$ (resp.\ $\max_s b_{q,s} \ge 2h \ge H$), so $\mathrm{col}(q)$ is well-defined;
+\item $\Pr[\mathrm{col}(q) = \mathrm{col}(q')] \le 100\sum_{s=0}^4 A_{q,s} A_{q',s}$;
+\item $\Pr[\mathrm{col}(q) \neq \mathrm{col}(q')] \le 10\sum_{s=0}^4 |A_{q,s} - A_{q',s}|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{s=0}^4 A_{q,s} = 1$, at least one $s$ satisfies $A_{q,s} \ge 1/5 \ge \theta$ (in integers, $5\max_s b_{q,s} \ge 10h \implies \max_s b_{q,s} \ge 2h \ge h+(h-1)+1$). If $\mathrm{col}(q) = \mathrm{col}(q') = s$, then $A_{q,s} \ge 1/10$ and $A_{q',s} \ge 1/10$, so $1 \le 100 A_{q,s} A_{q',s}$; taking expectations over $\theta$ gives~(ii). If $\mathrm{col}(q) \neq \mathrm{col}(q')$, let $s = \min(\mathrm{col}(q), \mathrm{col}(q'))$. Then $\theta$ lies in the half-open interval between $A_{q,s}$ and $A_{q',s}$, which has $[1/10,1/5]$-normalized measure at most $10|A_{q,s} - A_{q',s}|$ (discretely, at most $|b_{q,s} - b_{q',s}|$ integers $t \in \{0,\dots,h-1\}$ satisfy $\min(b_{q,s},b_{q',s}) < h+t+1 \le \max(b_{q,s},b_{q',s})$, giving probability $\le |b_{q,s}-b_{q',s}|/h = 10|A_{q,s}-A_{q',s}|$). Summing over $0 \le s < 5$ yields~(iii).
+\end{proof}
+
+\begin{lemma}[Square-Root-Free Refinement Tail and Finite-Horizon Mask Existence (\texttt{D3})]\label{lem:d1_d4_d3}
+Fix any finite horizon $N \ge 1$ and a fine cell root $q'$ inside its coarse parent root $q$ at level $n \in \{1,\dots,N-1\}$:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathbb{E}[(A_{q,s} - A_{q',s})^2] \le 2a_n + 2/m \le r_n^2/2$, and hence by $2r_n|u| \le r_n^2 + u^2$, $\mathbb{E}[|A_{q,s} - A_{q',s}|] \le \frac{3}{4}r_n < r_n$.
+\item The expected refinement disagreement area $e_n = \mathrm{area}\{M_n \neq M_{n+1} \text{ on } Q_n\}$ satisfies $\mathbb{E}[e_n] \le 50 V_n r_n = 2^{-2n-8}$, so $\Pr[e_n \ge 2^{-n-1}] \le 2^{-n-7}$ by Markov's inequality. The expected aligned unit-pair failure count at level $n$ is at most $500 P_n d_n < 2^{-n-7}$. Consequently, the total failure probability across all levels $1 \le n \le N$ is strictly less than
+\[
+\sum_{n=1}^{N}\bigl(2^{-n-7} + 2^{-n-7}\bigr) < \sum_{n \ge 1} 2^{-n-6} = \frac{1}{64} < 1.
+\]
+\item Therefore, for every finite horizon $N \ge 1$, there exists a deterministic proper mask tuple $(M_1^{(N)}, \dots, M_N^{(N)})$ on $(Q_1, \dots, Q_N)$ with denominator schedule $(L_1, \dots, L_N)$ (equivalently realized by cropping a single finest-level word $W_N$ of denominator $L_N$) such that every aligned rational unit pair in $Q_n$ is properly coloured by $M_n^{(N)}$ ($1 \le n \le N$) and $2^{n+1}\mathrm{area}\{M_n^{(N)} \neq M_{n+1}^{(N)} \text{ on } Q_n\} \le 1$ for every $1 \le n < N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Expanding $(A_{q,s} - A_{q',s})^2 = \frac{1}{m^2}\sum_{k,k'=1}^m (1_{q,k} - 1_{q',k})(1_{q,k'} - 1_{q',k'})$, the $m$ diagonal terms contribute at most $2/m$. Among off-diagonal terms, let $\ell$ be the minimum of $K_s$ over nonzero cross-cloud differences (all of $\ell_1$-norm $\le 4/L_n$). Every within-cloud off-diagonal pair has correlation $\le \ell + a_n$ and every cross-cloud pair has correlation $\ge \ell$ (even on coincidence, since $K_s(0) \ge K_s(z)$), so each off-diagonal term contributes $\le 2a_n$. Hence $\mathbb{E}[(A_{q,s}-A_{q',s})^2] \le 2a_n + 2/m \le r_n^2/4 + r_n^2/4 = r_n^2/2$. Dividing $2r_n|A_{q,s}-A_{q',s}| \le r_n^2 + (A_{q,s}-A_{q',s})^2$ by $2r_n$ and taking expectations gives $\mathbb{E}[|A_{q,s}-A_{q',s}|] \le \frac{3}{4}r_n$. By Lemma~\ref{lem:d1_d4_d2}(ii)--(iii), summing over $5$ colours and $V_n$ unit area gives $\mathbb{E}[e_n] \le 50 V_n r_n = 2^{-2n-8}$ and Markov probability $\Pr[e_n \ge 2^{-n-1}] \le 2^{n+1}\cdot 2^{-2n-8} = 2^{-n-7}$, while aligned unit-pair failures have expectation $\le 500 P_n d_n < 2^{-n-7}$. Because the union bound across $1 \le n \le N$ is $< 1/64 < 1$, a realization with zero unit-pair failures and $e_n < 2^{-n-1}$ for all $1 \le n < N$ must exist on the finite sample space, proving~(iii).
+\end{proof}
+
+\subsection{Workstream \texttt{D4}: Finite-Horizon Cropping and Weak K\"onig's Lemma Path Extraction}\label{subsec:d4}
+
+Lemma~\ref{lem:d1_d4_d3}(iii) guarantees a valid finite-horizon chain $(M_1^{(N)}, \dots, M_N^{(N)})$ at every depth $N \ge 1$ along the single canonical denominator schedule $(L_n)_{n \ge 1}$, without requiring any joint infinite-horizon probability coupling or exponentially rescaled conditional branching thresholds. Extracting a single infinite adjacent mask path inside $\mathsf{ACA}_0$ is now immediate by compactness (Weak K\"onig's Lemma):
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Finite branching and cropping onto canonical denominators}: For each $n \ge 1$, the denominator $L_n$ is uniquely determined by the least regularity radii from Lemma~\ref{lem:d1_d4_reg_modulus}. A mask $M_n : Q_n \to \{0,1,2,3,4\}$ constant on $L_n^{-1}$-grid squares of $Q_n = [-(n+2), n+2)^2$ is completely specified by $W_n = (2(n+2)L_n)^2$ base-$5$ digits, so at level $n$ there are at most $5^{W_n}$ distinct masks. Given a single finest-level proper word $W_N$ at horizon $N$ with $L_n \mid L_N$, cropping $W_N$ to each level $1 \le n \le N$ via the exact coordinate embedding $x \mapsto (N-n)L_N + x(L_N / L_n)$ injects every coarse-to-fine pixel disagreement into the finest-level score, yielding a valid adjacent chain $(M_1^{(N)}, \dots, M_N^{(N)})$ of length $N$.
+\item \emph{Infinite adjacent path via $\mathsf{WKL}_0 \subset \mathsf{ACA}_0$}: Define the tree $\mathcal{T}$ of finite sequences $(M_1, \dots, M_k)$ such that for every $1 \le n \le k$, $M_n$ is a $5$-colouring on the $L_n^{-1}$-grid of $Q_n$ with zero monochromatic aligned rational unit pairs, and for every $1 \le n < k$, $2^{n+1}\mathrm{area}\{M_n \neq M_{n+1} \text{ on } Q_n\} \le 1$. Then $\mathcal{T}$ is an arithmetically defined, finitely branching tree ($\le 5^{W_n}$ children at level $n$) that is infinite by Lemma~\ref{lem:d1_d4_d3}(iii). By Weak K\"onig's Lemma ($\mathsf{WKL}_0 \subset \mathsf{ACA}_0$~\cite[Theorem~IV.1.2]{simpson2009}), $\mathcal{T}$ has an infinite path $(M_n)_{n \ge 1}$.
+\item \emph{Lean~4 + Mathlib semantic verification}: The Euclidean finite-horizon transfer, cropping, truncation, and compactness statements are independently checked in Lean~4 + Mathlib without \texttt{sorry} and using only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) in \texttt{Tree3D4AvailableRegularLevels.\allowbreak under\_modulus}, \texttt{D4FinestAdjacent.\allowbreak from\_good}, \texttt{D4WordTruncation.\allowbreak adjacency}, \texttt{D4FiniteAdjacentObstruction.\allowbreak finite}, and \texttt{D4FiniteScheduledObstruction.\allowbreak scheduled} (on \texttt{codex/transfer-20261206} at \texttt{5dbd6ad4}). Contrapositively, combining these with the no-path theorem of Section~\ref{sec:e1_e11} (\texttt{E8BareSquareObstruction.\allowbreak no\_path}) yields \texttt{D4FiniteLevelObstruction.\allowbreak finite\_obstruction} ($\exists N_0 \ge 2,\,\forall N \ge N_0,\,\neg\mathrm{level}(N)$), \texttt{availability\_fails\_modulus}, \texttt{modulus\_fails\_fine\_box}, and \texttt{Tree3D4ForcedWild.\allowbreak original\_obstruction} (directly negating~\eqref{eq:d1_d4_c9_input}) across $487$ clean local Lean~4 modules; these Mathlib checks corroborate Euclidean truth and do not by themselves establish $\mathsf{ACA}_0$ provability, which is supplied by items~(1)--(2) above.
+\end{enumerate}
+
+\subsection{\texorpdfstring{$\mathsf{ACA}_0$}{ACA0} Closure and Formalization Module \texttt{M4} for \texttt{D1--D4}}\label{subsec:d1_d4_bounds}
+
+\begin{theorem}[$\mathsf{ACA}_0$ Extraction of an Infinite Compatible Mask Path (\texttt{D1--D4})]\label{thm:d1_d4}
+Assuming off-zero rational wild vanishing (Theorem~\ref{thm:c5_c9}) and the finite invariant-law marginals of Section~\ref{sec:b1_b6}, pure $\mathsf{ACA}_0$ (with zero $\Pi^1_2$-bar induction) proves the existence of a sequence of nested mesh denominators $(L_n)_{n \ge 1}$ with $n! \mid L_n$, $L_n \mid L_{n+1}$, and proper grid $5$-colourings $M_n : Q_n \to \{0,1,2,3,4\}$ on $Q_n = [-(n+2), n+2)^2$ such that:
+\begin{enumerate}[label=(\roman*)]
+\item for every $n \ge 1$ and every aligned rational unit vector $g \in L_n^{-1}\mathbb{Z}^2$ with $\|g\|_2 = 1$, $M_n(x) \neq M_n(x+g)$ whenever $x, x+g \in Q_n$;
+\item for every $n \ge 1$, $2^{n+1}\mathrm{area}\{x \in Q_n : M_n(x) \neq M_{n+1}(x)\} \le 1$.
+\end{enumerate}
+Moreover, the complete $\mathsf{ACA}_0$ derivation of \texttt{D1--D4} forms the finite module \texttt{M4}, whose explicit definitional-abbreviation count, lemma count, unfolded formula width, and \texttt{TargetCalculus.RWProof} step count are accounted for in the unified length bound of Section~\ref{sec:f1_f4} (Theorem~\ref{thm:f2_tower}).
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:d1_d4_reg_modulus} supplies the regularity modulus in $\mathsf{ACA}_0$ and defines the canonical least-radius denominator schedule $(L_n)_{n \ge 1}$. Lemmas~\ref{lem:d1_d4_d2} and~\ref{lem:d1_d4_d3} establish nonemptiness of every finite level $N \ge 1$ of the finitely branching adjacent-mask tree $\mathcal{T}$ via coupled $[1/10, 1/5]$ threshold transfer and the unconditional $< 1/64 < 1$ Markov union bound. Weak K\"onig's Lemma ($\mathsf{WKL}_0 \subset \mathsf{ACA}_0$) extracts an infinite path $(M_n)_{n \ge 1}$ through $\mathcal{T}$, establishing~(i)--(ii). Because \texttt{D1--D4} consists of a fixed finite number of elementary $\mathsf{ACA}_0$ lemmas (monotone convergence on $C_b$, finite-sum variance and Markov bounds, pixel-crop indexing, and one $\mathsf{WKL}_0$ call) with bounded formula widths and zero large external parameters, its proof-length contribution is subsumed directly in the unified module-\texttt{M4} accounting of Section~\ref{sec:f1_f4} (Theorem~\ref{thm:f2_tower}). (Literal machine-checked Gate~D serialization of this segment into a standalone \texttt{TargetCalculus.RWProof} term inside Lean~4 is kept cleanly separate as future work in Section~\ref{sec:f1_f4}.)
+\end{proof}

@@ -1,0 +1,423 @@
+# =============================================================================
+# Protocol B (Edition 2) + Protocol C Verification & CI Gate (`PB-GATE-08`)
+# =============================================================================
+# Staged template path:
+#   closure/protocol_b_release/ci_workflows/protocol_c_ci.yml
+#
+# Activation instructions (coordinator):
+#   1. Copy this file to `.github/workflows/protocol_c_ci.yml` on the default branch.
+#   2. Configure repository secrets for the Protocol B cross-family review gate:
+#        - GEMINI_API_KEY  (Google Gemini API key)
+#        - OPENAI_API_KEY  (OpenAI API key)
+#   3. Optionally pin/update reviewer model IDs via repository variables:
+#        - GEMINI_REVIEW_MODEL (default: gemini-2.5-pro)
+#        - OPENAI_REVIEW_MODEL (default: gpt-5.4)
+#   4. Trusted default-branch CI scripts & instructions live at:
+#        - closure/protocol_b_release/verify_protocol_c_release_gate.py
+#        - closure/protocol_b_release/test_a2_getter_ast_portability.py
+#        - closure/protocol_b_release/test_gate_b_and_d_hardening.py
+#        - closure/protocol_c_lean/verify_lean_suite.py
+#        - closure/protocol_b_release/ci_workflows/protocol_b_classify.py
+#        - closure/protocol_b_release/ci_workflows/protocol_b_review_runner.py
+#        - closure/protocol_b_release/ci_workflows/prompts/protocol_b_reviewer.md
+#        - closure/protocol_b_release/ci_workflows/test_protocol_b_ci_scripts.py
+#   5. Mark the following jobs as Required Status Checks on branch protection:
+#        - closure_hygiene_and_lean_audit
+#        - lean_protocol_c_build_and_axioms
+#        - protocol_b_unanimity_gate
+#
+# Security boundary (Edition 2 Protocol_B.md):
+#   - Jobs 1 & 2 run on `pull_request` / `push` with ZERO API secrets in scope,
+#     safely executing PR Python scripts and compiling PR Lean code.
+#   - Jobs 3, 4 & 5 run on `pull_request_target` with secrets scoped strictly to
+#     Job 4, checking out ONLY the trusted default branch (`ref: default_branch`)
+#     and reading the PR diff strictly as UNTRUSTED DATA via GitHub API. PR code
+#     is NEVER checked out or executed while secrets are in scope.
+# =============================================================================
+
+name: Protocol B & C Verification CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+concurrency:
+  group: protocol-b-c-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Job 1: Full 3-Tree Release-Gate Audit, Topological Lean Check & CI Tests
+  # Runs unprivileged on pull_request / push / workflow_dispatch (NO secrets).
+  # ---------------------------------------------------------------------------
+  closure_hygiene_and_lean_audit:
+    if: github.event_name != 'pull_request_target'
+    name: Release Hygiene, Static Lean Audit & Protocol B CI Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run full 3-tree Protocol C release-gate auditor (Gates A1/A2/B/C)
+        run: |
+          python3 -B closure/protocol_b_release/verify_protocol_c_release_gate.py \
+            --repo-root . \
+            --audit-only \
+            --full-neon-trees
+
+      - name: Verify Lean 4 ProtocolC topological DAG & TB-A/TB-B partition (zero cycles)
+        run: |
+          python3 -B closure/protocol_c_lean/verify_lean_suite.py --list-topo
+
+      - name: Run A2 16-getter CPython-portable AST regression tests
+        run: |
+          python3 -B closure/protocol_b_release/test_a2_getter_ast_portability.py --repo-root . -v
+
+      - name: Run hardened Gate B (7 bypasses) & dynamic Gate D regression tests
+        run: |
+          python3 -B closure/protocol_b_release/test_gate_b_and_d_hardening.py -v
+
+      - name: Run Protocol B CI classifier & review-runner unit test suite
+        run: |
+          python3 -B closure/protocol_b_release/ci_workflows/test_protocol_b_ci_scripts.py -v
+
+      - name: Run closure hygiene verifier (zero leaks, pycache, BOM, Lean forbidden tokens)
+        run: |
+          python3 -B closure/protocol_b_release/verify_all_closure_hygiene.py \
+            --closure-dir closure
+
+  # ---------------------------------------------------------------------------
+  # Job 2: Lean 4 Build (`lake build ProtocolC`) + Sequential TB-A `#print axioms`
+  # Runs unprivileged on pull_request / push / workflow_dispatch (NO secrets).
+  # ---------------------------------------------------------------------------
+  lean_protocol_c_build_and_axioms:
+    if: github.event_name != 'pull_request_target'
+    name: Lean 4 Build (ProtocolC) & Strict Axiom Allowlist
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: closure/protocol_c_lean
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan & pinned Lean toolchain (leanprover/lean4:v4.30.0-rc2)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Cache .lake packages and Mathlib build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            closure/protocol_c_lean/.lake/packages
+            closure/protocol_c_lean/.lake/build
+          key: >-
+            lean-${{ runner.os }}-${{ hashFiles('closure/protocol_c_lean/lean-toolchain', 'closure/protocol_c_lean/lakefile.toml', 'closure/protocol_c_lean/lake-manifest.json') }}
+          restore-keys: |
+            lean-${{ runner.os }}-${{ hashFiles('closure/protocol_c_lean/lean-toolchain', 'closure/protocol_c_lean/lakefile.toml') }}-
+
+      - name: Fetch Mathlib prebuilt oleans cache
+        run: |
+          lake exe cache get
+
+      - name: Build ProtocolC & StandardMathlibStatement (zero sorry / zero native_decide)
+        run: |
+          lake build ProtocolC ProtocolC.StandardMathlibStatement
+
+      - name: Audit ALL Trust Boundary A (pure Init) modules sequentially via verify_lean_suite.py
+        run: |
+          python3 -B verify_lean_suite.py --verify-tb-a --allow-legacy-n4
+
+      - name: Enforce 3-tier `#print axioms` allowlist across root ProtocolC exports
+        run: |
+          cat << 'EOF' > /tmp/ci_protocol_c_axioms.lean
+          import ProtocolC
+          import ProtocolC.StandardMathlibStatement
+
+          -- Tier 0: Strictly standard Lean kernel axioms ONLY (ZERO custom axioms)
+          #print axioms ProtocolC.Tree3Def.tree1_exact
+          #print axioms ProtocolC.Tree3Def.tree2_exact
+          #print axioms ProtocolC.Tree3Def.tree3_has_len_6
+          #print axioms ProtocolC.A1Decoder.a1_decoder_sound
+          #print axioms ProtocolC.ReceiptComposition.r1_concrete_headroom
+          #print axioms ProtocolC.MainTheorem.hadwiger_nelson_unconditional_from_verified_cut_dag
+
+          -- Tier 1: Friedman 2001 only (ZERO Kruskal axiom)
+          #print axioms ProtocolC.MainTheorem.hadwiger_nelson_valid_tree3_seq_from_tc_rw_proof
+          #print axioms ProtocolC.MainTheorem.hadwiger_nelson_valid_tree3_seq_from_verified_cut_dag
+
+          -- Tier 2: Full TREE3 master theorems (standard + PA-01 Kruskal + PA-02a n(3) / PA-02 legacy n(4))
+          #print axioms ProtocolC.MainTheorem.hadwiger_nelson_tree3_from_tc_rw_proof
+          #print axioms ProtocolC.MainTheorem.hadwiger_nelson_tree3_from_verified_cut_dag
+          #print axioms ProtocolC.MainTheorem.hadwiger_nelson_tree3_from_receipt_and_cut_dag
+          EOF
+
+          lake env lean /tmp/ci_protocol_c_axioms.lean | tee /tmp/ci_protocol_c_axioms.out
+
+          python3 -B - << 'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          text = Path("/tmp/ci_protocol_c_axioms.out").read_text(encoding="utf-8")
+
+          std_only = {"propext", "Classical.choice", "Quot.sound"}
+          pa01 = "ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960"
+          pa02a = "ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound"
+          pa02 = "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound"
+          never_allowed = {"sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"}
+
+          expected_tiers = {
+              "ProtocolC.Tree3Def.tree1_exact": std_only,
+              "ProtocolC.Tree3Def.tree2_exact": std_only,
+              "ProtocolC.Tree3Def.tree3_has_len_6": std_only,
+              "ProtocolC.A1Decoder.a1_decoder_sound": std_only,
+              "ProtocolC.ReceiptComposition.r1_concrete_headroom": std_only,
+              "ProtocolC.MainTheorem.hadwiger_nelson_unconditional_from_verified_cut_dag": std_only,
+              "ProtocolC.MainTheorem.hadwiger_nelson_valid_tree3_seq_from_tc_rw_proof": std_only | {pa02, pa02a},
+              "ProtocolC.MainTheorem.hadwiger_nelson_valid_tree3_seq_from_verified_cut_dag": std_only | {pa02, pa02a},
+              "ProtocolC.MainTheorem.hadwiger_nelson_tree3_from_tc_rw_proof": std_only | {pa01, pa02, pa02a},
+              "ProtocolC.MainTheorem.hadwiger_nelson_tree3_from_verified_cut_dag": std_only | {pa01, pa02, pa02a},
+              "ProtocolC.MainTheorem.hadwiger_nelson_tree3_from_receipt_and_cut_dag": std_only | {pa01, pa02, pa02a},
+          }
+
+          found_map = {}
+          for m in re.finditer(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", text, re.S):
+              thm = m.group(1).strip()
+              axs = {x.strip() for x in m.group(2).split(",") if x.strip()}
+              found_map[thm] = axs
+          for m in re.finditer(r"'([^']+)'\s+does not depend on any axioms", text):
+              found_map[m.group(1).strip()] = set()
+
+          errors = []
+          for thm, allowed in expected_tiers.items():
+              if thm not in found_map:
+                  errors.append(f"MISSING #print axioms output for {thm}")
+                  continue
+              actual = found_map[thm]
+              bad = actual & never_allowed
+              if bad:
+                  errors.append(f"FORBIDDEN KERNEL AXIOM in {thm}: {sorted(bad)}")
+              extra = actual - allowed
+              if extra:
+                  errors.append(f"UNEXPECTED AXIOM(S) in {thm}: {sorted(extra)} (allowed: {sorted(allowed)})")
+
+          if errors:
+              for err in errors:
+                  print("FAIL:", err)
+              sys.exit(1)
+
+          print(f"PASS: All {len(expected_tiers)} root ProtocolC theorems satisfied strict 3-tier axiom allowlist.")
+          PY
+
+  # ---------------------------------------------------------------------------
+  # Job 3: Protocol B Edition 2 — Deterministic Change Classification
+  # Runs on pull_request_target using DEFAULT BRANCH code ONLY (NO PR execution).
+  # ---------------------------------------------------------------------------
+  protocol_b_classify_change:
+    if: github.event_name == 'pull_request_target'
+    name: Protocol B Change Classification (Trusted Default Branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      change_class: ${{ steps.classify.outputs.change_class }}
+      head_sha: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout DEFAULT branch only (never PR code)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch PR file list & diff strictly as untrusted data and classify
+        id: classify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir -p /tmp/pr_classify_untrusted
+          gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" > /tmp/pr_classify_untrusted/files.json
+          gh pr diff "$PR_NUMBER" --repo "$REPO" > /tmp/pr_classify_untrusted/pr.diff
+          chmod 444 /tmp/pr_classify_untrusted/*
+          python3 -B closure/protocol_b_release/ci_workflows/protocol_b_classify.py \
+            --files-json /tmp/pr_classify_untrusted/files.json \
+            --diff-file /tmp/pr_classify_untrusted/pr.diff \
+            --github-output "$GITHUB_OUTPUT"
+
+  # ---------------------------------------------------------------------------
+  # Job 4: Protocol B Edition 2 — Cross-Family Automated PR Review Gate
+  # TWO independent pinned model families (Google Gemini + OpenAI).
+  # - Runs strictly on pull_request_target from DEFAULT BRANCH checkout ONLY.
+  # - NEVER checks out or executes PR code while API secrets are in scope.
+  # - Reads PR diff strictly as UNTRUSTED DATA via GitHub API.
+  # - Deterministic prompt-injection scanner blocks reviewer-directed PR text.
+  # - Persists prior findings across reruns (cannot silently drop objections).
+  # - Disagreement stays red (`fail-fast: false` + unanimity gate below).
+  # ---------------------------------------------------------------------------
+  protocol_b_cross_family_review:
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      needs.protocol_b_classify_change.outputs.change_class != 'editorial'
+    name: Protocol B Cross-Family Review (${{ matrix.reviewer.id }})
+    needs: [protocol_b_classify_change]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        reviewer:
+          - id: gemini_family
+            family: google-gemini
+            default_model: "gemini-2.5-pro"
+          - id: openai_family
+            family: openai
+            default_model: "gpt-5.4"
+    steps:
+      - name: Checkout DEFAULT branch ONLY (trusted reviewer runner & prompt)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch PR diff & metadata strictly as untrusted data (never executed)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir -p /tmp/pr_untrusted_data
+          gh pr diff "$PR_NUMBER" --repo "$REPO" > /tmp/pr_untrusted_data/pr.diff
+          gh api "repos/$REPO/pulls/$PR_NUMBER" > /tmp/pr_untrusted_data/pr_meta.json
+          gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" > /tmp/pr_untrusted_data/prior_comments.json
+          chmod 444 /tmp/pr_untrusted_data/*
+
+      - name: Execute pinned reviewer (prompt-injection check + prior-finding persistence)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_REVIEW_MODEL: ${{ vars.GEMINI_REVIEW_MODEL }}
+          OPENAI_REVIEW_MODEL: ${{ vars.OPENAI_REVIEW_MODEL }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ needs.protocol_b_classify_change.outputs.head_sha }}
+          CHANGE_CLASS: ${{ needs.protocol_b_classify_change.outputs.change_class }}
+          REVIEWER_ID: ${{ matrix.reviewer.id }}
+          REVIEWER_FAMILY: ${{ matrix.reviewer.family }}
+          DEFAULT_MODEL: ${{ matrix.reviewer.default_model }}
+        run: |
+          if [ "$REVIEWER_ID" = "gemini_family" ]; then
+            MODEL_PIN="${GEMINI_REVIEW_MODEL:-$DEFAULT_MODEL}"
+          else
+            MODEL_PIN="${OPENAI_REVIEW_MODEL:-$DEFAULT_MODEL}"
+          fi
+          RUNNER="closure/protocol_b_release/ci_workflows/protocol_b_review_runner.py"
+          PROMPT="closure/protocol_b_release/ci_workflows/prompts/protocol_b_reviewer.md"
+          python3 -B "$RUNNER" \
+            --repo "$REPO" \
+            --pr "$PR_NUMBER" \
+            --head-sha "$HEAD_SHA" \
+            --change-class "$CHANGE_CLASS" \
+            --reviewer-id "$REVIEWER_ID" \
+            --family "$REVIEWER_FAMILY" \
+            --model "$MODEL_PIN" \
+            --instructions "$PROMPT" \
+            --untrusted-diff /tmp/pr_untrusted_data/pr.diff \
+            --untrusted-meta /tmp/pr_untrusted_data/pr_meta.json \
+            --prior-comments /tmp/pr_untrusted_data/prior_comments.json \
+            --output-json "/tmp/review_${REVIEWER_ID}_${HEAD_SHA}.json"
+
+      - name: Archive full reviewer report (model, version, instructions, inputs, verdict)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protocol-b-${{ matrix.reviewer.id }}-${{ needs.protocol_b_classify_change.outputs.head_sha }}
+          path: /tmp/review_${{ matrix.reviewer.id }}_${{ needs.protocol_b_classify_change.outputs.head_sha }}.json
+          retention-days: 90
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------------------
+  # Job 5: Protocol B Unanimity Gate (Disagreement Stays Red)
+  # Required status check: passes ONLY if PR is verified `editorial` OR BOTH
+  # independent reviewer families (Gemini + OpenAI) independently returned ACCEPT.
+  # ---------------------------------------------------------------------------
+  protocol_b_unanimity_gate:
+    if: always() && github.event_name == 'pull_request_target'
+    name: Protocol B Unanimity Gate (Gemini + OpenAI)
+    needs: [protocol_b_classify_change, protocol_b_cross_family_review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Enforce cross-family unanimity (disagreement stays red)
+        env:
+          CLASS_RESULT: ${{ needs.protocol_b_classify_change.result }}
+          CHANGE_CLASS: ${{ needs.protocol_b_classify_change.outputs.change_class }}
+          REVIEW_RESULT: ${{ needs.protocol_b_cross_family_review.result }}
+        run: |
+          echo "Classification result : $CLASS_RESULT"
+          echo "Change class          : $CHANGE_CLASS"
+          echo "Cross-family result   : $REVIEW_RESULT"
+          if [ "$CLASS_RESULT" != "success" ]; then
+            echo "FAIL: Change classification did not succeed."
+            exit 1
+          fi
+          if [ "$CHANGE_CLASS" = "editorial" ]; then
+            echo "PASS: Verified editorial-only PR."
+            exit 0
+          fi
+          if [ "$REVIEW_RESULT" != "success" ]; then
+            echo "FAIL: Protocol B cross-family review did NOT reach unanimous ACCEPT (disagreement stays red)."
+            exit 1
+          fi
+          echo "PASS: Both pinned model families (Google Gemini + OpenAI) independently returned ACCEPT."

@@ -1,0 +1,92 @@
+{
+  "verdict": "REJECT",
+  "summary": "Second Stage 1 retest by Fable (Anthropic) of elliotglazer/hadwiger at the pin 398c95cbe6a1ea1ad66799fff0b5f169385e3d13. All twelve prior findings (FABLE-001 to FABLE-012) are RESOLVED. REJECT rests on one new citation and reporting defect: the rebuilt, manifest-pinned manuscript/main.pdf has unresolved citations and cross-references (FABLE-013). A second new non-blocking finding concerns the gate (FABLE-014). Checks run by the reviewer at the pin: release gate exits 2 (Gates A1/A2/B/C PASS, files=825, lean_files=135, lines=178297, manifest=21/21, Gate D OPEN with 4 computed blockers including OPEN-KERNEL-AUDIT); 49/49 tests pass (24+6+19); the 51-module import closure of the 14 Stage 1 targets differs from 983465d2 in comments only (5 files; comment-stripped digest 1ade7b3753b723a789c2ee5ce6cda8c626d97792d8cd697d51f38469643a6e71 at both commits; toolchain files unchanged), so the kernel results of the 983465d2 run carry over and Lean was not rerun; all 13 earlier Gate B mutations now fail the gate and a 14th passes; the injection cases against the Gate D parser are rejected; document counts equal live gate output and the committed snapshot equals a regenerated one; an independent lexer scan of all 135 Lean files finds 3 axiom declarations, only the option names maxRecDepth, maxHeartbeats and Elab.async, and no sorry, native_decide, unsafe, macro, elab, syntax or Lean import. Not run by the reviewer: any Lean build at this pin, the project's kernel audit, and Astra's sweeps, whose two tables agree with the reviewer's 776 results. The modules added since 983465d2 are outside the Stage 1 closure and were not reviewed. No blocking finding, no defect in the Lean bridge, and no overclaim was found; the documents keep the state Argued and Gate D open.",
+  "findings": [
+    {
+      "id": "FABLE-013",
+      "severity": "NON_BLOCKING",
+      "location": "manuscript/main.pdf:1",
+      "summary": "The PDF rebuilt in 398c95cb (SHA-256 e2b3df9b..., 1,068,741 bytes, 67 pages, pinned by RELEASE_MANIFEST.json) was produced without resolving references. Its text layer has 28 '[?]' citations, 5 more inside multi-citations, 232 '??' cross-references and no table-of-contents entries. The PDF at f666d78c had none of these and 68 pages. In the abstract the OpenAI citation now prints as '[?]'; the bibliography entry [13] is still present and the .tex sources are correct. Rebuild with enough LaTeX passes, refresh the manifest, and update the page count where it is quoted (PROJECT.md:5; REVIEW_LEDGER.md:24, :61, :98, :104, :108; PB_GATE23_FABLE_STAGE1_CLOSURE_REPORT.md:5, :47; closure_ARTIFACT-INDEX.md:25, :301; closure_CORRECTIONS.md:402). A gate check that the PDF text contains no '??' or '[?]' would prevent a repeat."
+    },
+    {
+      "id": "FABLE-014",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_b_release/verify_protocol_c_release_gate.py:121",
+      "summary": "Gate B does not look at option names or custom elaborators. A file that sets 'set_option debug.skipKernelTC true', defines a tactic with 'elab' that assigns an ill-typed term, and uses it to prove False passes Gate B at the pin (mutation 14, exit 0). The kernel audit would re-elaborate the same file with the kernel check switched off, so it is not expected to catch this either; the reviewer could not run Lean to confirm. This mechanism was not part of FABLE-005. No file at the pin uses it: the only option names in the 135 Lean files are maxRecDepth, maxHeartbeats and Elab.async, and there is no elab, macro or syntax declaration. To close: fail Gate B on any set_option name outside an allowlist and on elab, macro, syntax, declare_syntax_cat, 'open Lean' and 'import Lean' in project sources, and add mutation 14 to the tests. Recommended, not required: record the Stage 1 closure digest in verdict_provenance.json and have the gate recompute it, so that a code change on the reviewed path reopens Stage 1."
+    }
+  ],
+  "prior_finding_dispositions": [
+    {
+      "id": "FABLE-001",
+      "status": "RESOLVED",
+      "diff_citation": "manuscript/main.tex:102",
+      "rationale": "Unchanged from the first retest in the sources: bibitem at main.tex:102, abstract at main.tex:12, Section 4 at sec_b1_b6_law_and_spectral.tex:3, SRC-11 at REVIEW_LEDGER.md:47. The loose end is closed: blind_dependency_inventory.json now has EXT-14 for the OpenAI source (line 219). The PDF at this pin prints the citation as '[?]'; that regression is FABLE-013."
+    },
+    {
+      "id": "FABLE-002",
+      "status": "RESOLVED",
+      "diff_citation": "manuscript/main.tex:48",
+      "rationale": "Unchanged: titles corrected at main.tex:48, :54, :60, :66 and :86, and the bibliography of the PDF lists them correctly."
+    },
+    {
+      "id": "FABLE-003",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/release_docs/PROJECT.md:5",
+      "rationale": "PROJECT.md:5 and REVIEW_LEDGER.md:98 now state 825 files, 822 checked, 244 JSON files, 135 Lean files, 178,297 lines, 7,275 declarations, 21/21 manifest and 49 tests (24+6+19); each equals live output at the pin. closure_ARTIFACT-INDEX.md lists all 134 modules with matching hash prefixes. The committed gate snapshot equals a regenerated one on Linux. The figures hold at the pin only: main is already one commit ahead. The 67-page count is that of the faulty PDF (FABLE-013). The audit figure of 11,202 filtered theorems was not checked by the reviewer."
+    },
+    {
+      "id": "FABLE-004",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/verify_protocol_c_release_gate.py:1222",
+      "rationale": "Unchanged in substance: evaluate_gate_d at line 1222 computes the blockers and --strict-release returns 0 only when none is open (line 1665). At the pin it returns 2 with four blockers."
+    },
+    {
+      "id": "FABLE-005",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/verify_protocol_c_release_gate.py:334",
+      "rationale": "All 13 mutations now fail Gate B (reviewer's own harness). _extract_statement_slice (line 334) continues past blank and comment lines to the next top-level command; quoted names are read before comments; FORBIDDEN_LEAN_RE (line 121) adds 'native := true', bv_decide, addDecl, run_cmd, run_meta, elab_rules, initialize and builtin_initialize; --strict-release reports OPEN-KERNEL-AUDIT (line 1270) unless the kernel audit ran and passed. These were the closing conditions stated in the first retest. A different mechanism that still passes is filed as FABLE-014."
+    },
+    {
+      "id": "FABLE-006",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/release_docs/PROJECT.md:54",
+      "rationale": "Unchanged: PROJECT.md:54 describes the workflows as staged templates and the relay branches as the review channel."
+    },
+    {
+      "id": "FABLE-007",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:11",
+      "rationale": "Unchanged: REVIEW_LEDGER.md:11 names branch, index commit and evidence commit; the index verified 31 of 31."
+    },
+    {
+      "id": "FABLE-008",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_c_lean/ProtocolC/UnconditionalCutDAGToTree3.lean:2",
+      "rationale": "Scope notes or reworded titles now stand at A2Discharged.lean:5668, UnconditionalCutDAGToTree3.lean:2, :6, :512, :540, :595, :681 and :686, and UnconditionalAlphaCutDAGMathlib.lean:7-12. Every hunk is inside a comment or docstring, and the comment-stripped closure digest is unchanged."
+    },
+    {
+      "id": "FABLE-009",
+      "status": "RESOLVED",
+      "diff_citation": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:10",
+      "rationale": "Lines 10, 38 and 63 now say 'open premises', as do sec_f1_f4_assembly_and_tree3.md and manuscript.md:912, :924, :933. The phrase 'serialization interfaces' no longer occurs in the manuscript sources or in the text of the PDF. These three sentences are the only source changes to the manuscript since f666d78c."
+    },
+    {
+      "id": "FABLE-010",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:25",
+      "rationale": "Unchanged: rows LB-11 to LB-14 at REVIEW_LEDGER.md:25-28."
+    },
+    {
+      "id": "FABLE-011",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_c_lean/ProtocolC/ThreeLetterCombBridge.lean:37",
+      "rationale": "Unchanged: the docstring records the preprint number, the secondary citation and that the journal text has not been read."
+    },
+    {
+      "id": "FABLE-012",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/verify_protocol_c_release_gate.py:954",
+      "rationale": "parse_print_axioms_output (line 954) now requires exactly one result line; the reviewer's injection cases are rejected in both orders. The check file (line 927) destructures the endpoint and applies unconditional_rwProof_to_hadwiger_nelson_ge_six_and_tree3 in _gate_d_bridge_application, whose axioms are checked against TERMINAL_BRIDGE_ALLOWED_AXIOMS (line 1081). _check_outside_review_verdicts (line 1122) requires reviews/verdict_provenance.json with the SHA-256 of each verdict file and its relay branch, commit and path. The check file has never been compiled against a real endpoint; if it fails to compile the gate stays open."
+    }
+  ]
+}

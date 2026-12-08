@@ -1,0 +1,5541 @@
+{
+  "audit_id": "PC-AUDIT-ND",
+  "ram_ws_mb": 24.6,
+  "ram_peak_mb": 34.3,
+  "suite_summaries": {
+    "protocol_c_lean": {
+      "total_lean_files": 22,
+      "total_lines": 29998,
+      "direct_files_with": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 1,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "direct_occurrences": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitively_tainted_files": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 8,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "clean_of_native_decide_files": 22
+    },
+    "unit-distance-cutoff": {
+      "total_lean_files": 1078,
+      "total_lines": 134607,
+      "direct_files_with": {
+        "native_decide": 101,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "direct_occurrences": {
+        "native_decide": 971,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitively_tainted_files": {
+        "native_decide": 173,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 1,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "clean_of_native_decide_files": 905
+    }
+  },
+  "protocol_c_cross_imports_from_unit_distance_cutoff": [],
+  "protocol_c_modules": [
+    {
+      "module": "ProtocolC",
+      "rel_path": "protocol_c_lean/ProtocolC.lean",
+      "lines": 13,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.A1Decoder",
+      "rel_path": "protocol_c_lean/ProtocolC/A1Decoder.lean",
+      "lines": 1622,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.A2ControlledDescent",
+      "rel_path": "protocol_c_lean/ProtocolC/A2ControlledDescent.lean",
+      "lines": 3806,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.A2LifetimeRank28",
+      "rel_path": "protocol_c_lean/ProtocolC/A2LifetimeRank28.lean",
+      "lines": 2997,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.A4LemmaPool",
+      "rel_path": "protocol_c_lean/ProtocolC/A4LemmaPool.lean",
+      "lines": 422,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.BlockBadTreeEncoding",
+      "rel_path": "protocol_c_lean/ProtocolC/BlockBadTreeEncoding.lean",
+      "lines": 1685,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.CalculusConversion",
+      "rel_path": "protocol_c_lean/ProtocolC/CalculusConversion.lean",
+      "lines": 1270,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.CombStartup",
+      "rel_path": "protocol_c_lean/ProtocolC/CombStartup.lean",
+      "lines": 2073,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.FriedmanBridge",
+      "rel_path": "protocol_c_lean/ProtocolC/FriedmanBridge.lean",
+      "lines": 819,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.LiveShardChecks",
+      "rel_path": "protocol_c_lean/ProtocolC/LiveShardChecks.lean",
+      "lines": 806,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.M1FactoredHalt",
+      "rel_path": "protocol_c_lean/ProtocolC/M1FactoredHalt.lean",
+      "lines": 1052,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.MainTheorem",
+      "rel_path": "protocol_c_lean/ProtocolC/MainTheorem.lean",
+      "lines": 265,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.PRInterpretation",
+      "rel_path": "protocol_c_lean/ProtocolC/PRInterpretation.lean",
+      "lines": 1202,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.PublishedAssumptions",
+      "rel_path": "protocol_c_lean/ProtocolC/PublishedAssumptions.lean",
+      "lines": 368,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": [
+        "kruskal_tree_theorem_1960",
+        "friedman_2001_n4_lower_bound"
+      ]
+    },
+    {
+      "module": "ProtocolC.PureIntegration",
+      "rel_path": "protocol_c_lean/ProtocolC/PureIntegration.lean",
+      "lines": 784,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.RealShardReplay",
+      "rel_path": "protocol_c_lean/ProtocolC/RealShardReplay.lean",
+      "lines": 2580,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.ReceiptComposition",
+      "rel_path": "protocol_c_lean/ProtocolC/ReceiptComposition.lean",
+      "lines": 1172,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.SemanticGlue",
+      "rel_path": "protocol_c_lean/ProtocolC/SemanticGlue.lean",
+      "lines": 69,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.TargetCalculus",
+      "rel_path": "protocol_c_lean/ProtocolC/TargetCalculus.lean",
+      "lines": 2531,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.TargetIFormula",
+      "rel_path": "protocol_c_lean/ProtocolC/TargetIFormula.lean",
+      "lines": 1044,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.Tree3Def",
+      "rel_path": "protocol_c_lean/ProtocolC/Tree3Def.lean",
+      "lines": 772,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    },
+    {
+      "module": "ProtocolC.VerifiedReplay",
+      "rel_path": "protocol_c_lean/ProtocolC/VerifiedReplay.lean",
+      "lines": 2646,
+      "direct_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "transitive_counts": {
+        "native_decide": 0,
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "ofReduceBool": 0,
+        "trustCompiler": 0
+      },
+      "axiom_names": []
+    }
+  ],
+  "native_decide_islands": {
+    "Tree3Seed_island": {
+      "direct_modules": 50,
+      "direct_occurrences": 653,
+      "total_transitively_tainted_modules": 173,
+      "role": "Compiled seed-machine row/register/flag certificates (`Tree3SeedTagFourOriginal` is a root of all 173 tainted modules); NOT imported by ProtocolC, would taint ProtocolC if imported."
+    },
+    "Tree3Joined_island": {
+      "direct_modules": 51,
+      "direct_occurrences": 318,
+      "total_transitively_tainted_modules": 65,
+      "role": "Joined word/polynomial/arithmetic instruction certificates (subset of the 173 tainted modules, also transitively importing `Tree3Seed*`); NOT imported by ProtocolC."
+    }
+  },
+  "family_breakdown": {
+    "Other": {
+      "direct_modules": 0,
+      "direct_occurrences": 0,
+      "transitively_tainted_modules": 5
+    },
+    "Tree3Gram": {
+      "direct_modules": 0,
+      "direct_occurrences": 0,
+      "transitively_tainted_modules": 12
+    },
+    "Tree3Incoming": {
+      "direct_modules": 0,
+      "direct_occurrences": 0,
+      "transitively_tainted_modules": 3
+    },
+    "Tree3Joined": {
+      "direct_modules": 51,
+      "direct_occurrences": 318,
+      "transitively_tainted_modules": 69
+    },
+    "Tree3Projection": {
+      "direct_modules": 0,
+      "direct_occurrences": 0,
+      "transitively_tainted_modules": 13
+    },
+    "Tree3Seed": {
+      "direct_modules": 50,
+      "direct_occurrences": 653,
+      "transitively_tainted_modules": 58
+    },
+    "Tree3Selected": {
+      "direct_modules": 0,
+      "direct_occurrences": 0,
+      "transitively_tainted_modules": 13
+    }
+  },
+  "idiom_breakdown": {
+    "other_finite_arithmetic_or_table_check": 478,
+    "finite_register_or_flag_list_membership_subset": 238,
+    "instruction_row_or_block_checker": 141,
+    "program_row_or_address_lookup": 61,
+    "finite_case_split_or_bool_exhaustion": 47,
+    "finite_bijection_inverse": 6
+  },
+  "spotlight_modules": {
+    "Tree3SeedTagFourCheck": {
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourCheck.lean",
+      "direct_native_decide": 0,
+      "transitive_native_decide_modules": 0,
+      "imported_by_protocol_c": false,
+      "sample_native_decide_deps": []
+    },
+    "Tree3SeedTagFourVM": {
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourVM.lean",
+      "direct_native_decide": 0,
+      "transitive_native_decide_modules": 0,
+      "imported_by_protocol_c": false,
+      "sample_native_decide_deps": []
+    },
+    "Tree3SeedTagFourOriginal": {
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourOriginal.lean",
+      "direct_native_decide": 1,
+      "transitive_native_decide_modules": 1,
+      "imported_by_protocol_c": false,
+      "sample_native_decide_deps": [
+        "Tree3SeedTagFourOriginal"
+      ]
+    },
+    "Tree3SeedTagFourWord": {
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourWord.lean",
+      "direct_native_decide": 9,
+      "transitive_native_decide_modules": 2,
+      "imported_by_protocol_c": false,
+      "sample_native_decide_deps": [
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    "Tree3SeedTagFourPhysical": {
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourPhysical.lean",
+      "direct_native_decide": 3,
+      "transitive_native_decide_modules": 4,
+      "imported_by_protocol_c": false,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourPhysical",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    "Tree3SeedTagFourStack": {
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourStack.lean",
+      "direct_native_decide": 0,
+      "transitive_native_decide_modules": 2,
+      "imported_by_protocol_c": false,
+      "sample_native_decide_deps": [
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    "Tree3SelectedSourceFamily": {
+      "rel_path": "unit-distance-cutoff/Tree3SelectedSourceFamily.lean",
+      "direct_native_decide": 0,
+      "transitive_native_decide_modules": 49,
+      "imported_by_protocol_c": false,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    "Tree3SelectedSourceTower": {
+      "rel_path": "unit-distance-cutoff/Tree3SelectedSourceTower.lean",
+      "direct_native_decide": 0,
+      "transitive_native_decide_modules": 48,
+      "imported_by_protocol_c": false,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    }
+  },
+  "native_decide_modules": [
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedInvalidPrefix",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedInvalidPrefix.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 47,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 96,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 38,
+        "other_finite_arithmetic_or_table_check": 9
+      },
+      "sample_hits": [
+        {
+          "line": 16,
+          "count": 1,
+          "snippet": "outerLeftRun f e scratch (fun i hi => flags i ((by native_decide : Tree3.SeedPrefix.outerLeft.cleared \u2286 prefixFlags) hi)) input"
+        },
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "rawLeft e outerLeft outerLeft_0 (transportZeros flags outerLeftAll (by native_decide)) outerLeft35"
+        },
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "outerRightRun getField field e getField_0 (transportZeros flags getFieldAll (by native_decide)) getField38 getField_78 getField_305"
+        },
+        {
+          "line": 41,
+          "count": 1,
+          "snippet": "\u00b7 exact (outerRightAll i old).trans (flags i ((by native_decide : rightFlags \u2286 prefixFlags) hi))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedValidPrefix",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedValidPrefix.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 43,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 122,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 35,
+        "other_finite_arithmetic_or_table_check": 8
+      },
+      "sample_hits": [
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "outerLeftRun f e scratch (fun i hi => flags i ((by native_decide : Tree3.SeedPrefix.outerLeft.cleared \u2286 prefixFlags) hi)) input"
+        },
+        {
+          "line": 24,
+          "count": 1,
+          "snippet": "leftProjection field pos outerLeft outerLeft_0 (transportZeros flags outerLeftAll (by native_decide)) outerLeft35"
+        },
+        {
+          "line": 32,
+          "count": 1,
+          "snippet": "outerRightRun getField field e getField_0 (transportZeros flags getFieldAll (by native_decide)) getField38 getField_78 getField_305"
+        },
+        {
+          "line": 44,
+          "count": 1,
+          "snippet": "\u00b7 exact (outerRightAll i old).trans (flags i ((by native_decide : rightFlags \u2286 prefixFlags) hi))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSingletonDenominator",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSingletonDenominator.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 40,
+      "direct_importers_count": 2,
+      "transitive_importers_count": 156,
+      "idioms": {
+        "instruction_row_or_block_checker": 11,
+        "other_finite_arithmetic_or_table_check": 21,
+        "finite_register_or_flag_list_membership_subset": 6,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "private theorem sumStepOK : checked originalProgram 19 19 sumStep = true := by native_decide"
+        },
+        {
+          "line": 23,
+          "count": 1,
+          "snippet": "private theorem sumEndOK : checked originalProgram 3542 19 sumEnd = true := by native_decide"
+        },
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "private theorem subStepOK : checked originalProgram 67 67 subStep = true := by native_decide"
+        },
+        {
+          "line": 33,
+          "count": 1,
+          "snippet": "private theorem subEndOK : checked originalProgram 3558 67 subEnd = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedEuclidean",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedEuclidean.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 39,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 149,
+      "idioms": {
+        "instruction_row_or_block_checker": 11,
+        "finite_register_or_flag_list_membership_subset": 11,
+        "other_finite_arithmetic_or_table_check": 17
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem divZeroOK : verified divZero = true := by native_decide"
+        },
+        {
+          "line": 9,
+          "count": 1,
+          "snippet": "private theorem divEnterOK : verified divEnter = true := by native_decide"
+        },
+        {
+          "line": 11,
+          "count": 1,
+          "snippet": "private theorem divStepOK : verified divStep = true := by native_decide"
+        },
+        {
+          "line": 13,
+          "count": 1,
+          "snippet": "private theorem divDoneOK : verified divDone = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedGeneralBit",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedGeneralBit.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 31,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 126,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 29,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "obtain \u27e8s,start,bit,one,mark,k\u27e9 := bitPowerRun f j scratch (need _ (by native_decide)) rfl"
+        },
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "(transportZeros flags k (by native_decide))"
+        },
+        {
+          "line": 23,
+          "count": 2,
+          "snippet": "have prior : keptOutside (bitPower.dirty ++ powDirty) f t := keepTrans (wider k (by native_decide)) (wider held (by native_decide))"
+        },
+        {
+          "line": 37,
+          "count": 1,
+          "snippet": "\u00b7 obtain \u27e8g,mode,value,_,keep\u27e9 := bitPresentRun t p (w-p) t0 (safe _ (by native_decide))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedHoleProjection",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedHoleProjection.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 28,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 112,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 8,
+        "other_finite_arithmetic_or_table_check": 20
+      },
+      "sample_hits": [
+        {
+          "line": 13,
+          "count": 1,
+          "snippet": "have inputFlags : clearOn leftHeight.cleared f := fun i hi => flags i ((by native_decide : leftHeight.cleared \u2286 leftFlags) hi)"
+        },
+        {
+          "line": 16,
+          "count": 1,
+          "snippet": "(transportZeros flags p (by native_decide)) s30 bounds"
+        },
+        {
+          "line": 19,
+          "count": 2,
+          "snippet": "keepTrans (wider p (by native_decide)) (wider h (by native_decide))"
+        },
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "(transportZeros flags first (by native_decide)) bound live"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedKeyProjection",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedKeyProjection.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 28,
+      "direct_importers_count": 2,
+      "transitive_importers_count": 137,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 8,
+        "other_finite_arithmetic_or_table_check": 20
+      },
+      "sample_hits": [
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "have inputFlags : clearOn leftHeight.cleared f := fun i hi => flags i ((by native_decide : leftHeight.cleared \u2286 leftFlags) hi)"
+        },
+        {
+          "line": 24,
+          "count": 1,
+          "snippet": "(transportZeros flags p (by native_decide)) s30 (pairedBracket a b)"
+        },
+        {
+          "line": 27,
+          "count": 2,
+          "snippet": "keepTrans (wider p (by native_decide)) (wider h (by native_decide))"
+        },
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "(transportZeros flags first (by native_decide)) bound live"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedWordIteration",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedWordIteration.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 27,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 12,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 25,
+        "finite_register_or_flag_list_membership_subset": 2
+      },
+      "sample_hits": [
+        {
+          "line": 28,
+          "count": 2,
+          "snippet": "(by simp [fields,callerTrace,Expr.eval,y,env,vx,incoming 128 u (by native_decide),incoming 132 u (by native_decide),nil])"
+        },
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "have pc : addr (callerTrace .finish).pc=89501 \u2227 addr (callerTrace .finish).endpoint=161852 := by native_decide"
+        },
+        {
+          "line": 31,
+          "count": 1,
+          "snippet": "exact \u27e8_,by simpa only [pc.1,pc.2] using run,(emitted 135 u g (by native_decide)).trans val,c,partStable .finish keep\u27e9"
+        },
+        {
+          "line": 38,
+          "count": 2,
+          "snippet": "(by simp [fields,callerTrace,raw,x,y,Expr.eval,env,vx,incoming 128 u (by native_decide),incoming 130 u (by native_decide),w])"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedOraclePreparation",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedOraclePreparation.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 26,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 130,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 17,
+        "other_finite_arithmetic_or_table_check": 9
+      },
+      "sample_hits": [
+        {
+          "line": 15,
+          "count": 1,
+          "snippet": "readStartRun f a b scratch (fun i hi => flags i ((by native_decide : readStart.cleared \u2286 readFlags) hi)) left right"
+        },
+        {
+          "line": 20,
+          "count": 1,
+          "snippet": "pairing prepare prepare_0 (transportZeros flags prepareAll (by native_decide))"
+        },
+        {
+          "line": 28,
+          "count": 1,
+          "snippet": "readInitRun packed (pairCode a b) packed_0 (transportZeros flags packedAll (by native_decide)) packed29 packed_228"
+        },
+        {
+          "line": 36,
+          "count": 1,
+          "snippet": "\u00b7 exact (answerAll i old).trans (flags i ((by native_decide : readFlags \u2286 readFlags) hi))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedWordAtoms",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedWordAtoms.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 24,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 17,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 9,
+        "other_finite_arithmetic_or_table_check": 15
+      },
+      "sample_hits": [
+        {
+          "line": 9,
+          "count": 1,
+          "snippet": "have seen : (0:Reg)\u2208used \u2227 (1:Reg)\u2208used \u2227 (2:Reg)\u2208used \u2227 (3:Reg)\u2208used := by native_decide"
+        },
+        {
+          "line": 14,
+          "count": 1,
+          "snippet": "obtain \u27e8actual,z\u27e9:=project r (by native_decide) ready.1"
+        },
+        {
+          "line": 15,
+          "count": 1,
+          "snippet": "have pts : reloc 19=19 \u2227 reloc 3542=8535 := by native_decide"
+        },
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "have dis : \u2200i : Reg,i\u2208([] : List Reg) \u2192 i\u2209sumDirty := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedArithmeticAtoms",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedArithmeticAtoms.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 23,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 34,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 11,
+        "other_finite_arithmetic_or_table_check": 12
+      },
+      "sample_hits": [
+        {
+          "line": 8,
+          "count": 1,
+          "snippet": "have seen : (0:Reg)\u2208used \u2227 (1:Reg)\u2208used \u2227 (2:Reg)\u2208used \u2227 (3:Reg)\u2208used := by native_decide"
+        },
+        {
+          "line": 13,
+          "count": 1,
+          "snippet": "obtain \u27e8actual,z\u27e9:=project r (by native_decide) ready.1"
+        },
+        {
+          "line": 14,
+          "count": 1,
+          "snippet": "have pts : reloc 19=19 \u2227 reloc 3542=8535 := by native_decide"
+        },
+        {
+          "line": 18,
+          "count": 1,
+          "snippet": "have dis : \u2200i : Reg,i\u2208([] : List Reg) \u2192 i\u2209sumDirty := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedKeyHeight",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedKeyHeight.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 21,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 138,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 4,
+        "other_finite_arithmetic_or_table_check": 17
+      },
+      "sample_hits": [
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "have sep : \u2200j\u2208heightFlags, j\u2260151 \u2192 j\u2260154 \u2192 j\u2209heightDirty := by native_decide"
+        },
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "have start : clearOn heightMid.cleared f := fun j hj => flags j ((by native_decide : heightMid.cleared\u2286heightFlags) hj)"
+        },
+        {
+          "line": 33,
+          "count": 1,
+          "snippet": "(transportZeros flags k (by native_decide))"
+        },
+        {
+          "line": 36,
+          "count": 2,
+          "snippet": "keepTrans (wider k (by native_decide)) (wider hold (by native_decide))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedOrdinaryTest",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedOrdinaryTest.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 20,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 1,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_register_or_flag_list_membership_subset": 2,
+        "other_finite_arithmetic_or_table_check": 17
+      },
+      "sample_hits": [
+        {
+          "line": 16,
+          "count": 1,
+          "snippet": "theorem install_checked : checked noCalls install=true := by native_decide"
+        },
+        {
+          "line": 44,
+          "count": 1,
+          "snippet": "have cover : afterWord.all (fun i=>decide (i\u2208JoinedWord.controls \u2228 JoinedWord.protectedReg i=true))=true := by native_decide"
+        },
+        {
+          "line": 60,
+          "count": 1,
+          "snippet": "have fu:=carry (s:=afterInstall) (c:=installFlags) (d:=dirtyFor noCalls install) (by native_decide) future ic ik"
+        },
+        {
+          "line": 63,
+          "count": 1,
+          "snippet": "have fv:=carry (s:=afterGrade) (c:=gradeFlags) (d:=gradeDirty) (by native_decide) fug vc vk"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSingletonReturns",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSingletonReturns.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 20,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 162,
+      "idioms": {
+        "program_row_or_address_lookup": 17,
+        "other_finite_arithmetic_or_table_check": 2,
+        "finite_register_or_flag_list_membership_subset": 1
+      },
+      "sample_hits": [
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "have dispatch : originalProgram 3651 = .dec 255 3652 2333 := by native_decide"
+        },
+        {
+          "line": 24,
+          "count": 1,
+          "snippet": "have first : CopyAt originalProgram 2333 77 254 := by native_decide"
+        },
+        {
+          "line": 25,
+          "count": 1,
+          "snippet": "have second : CopyAt originalProgram 2341 254 71 := by native_decide"
+        },
+        {
+          "line": 27,
+          "count": 1,
+          "snippet": "have jump : originalProgram 2349 = .go 3649 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSingletonClamp",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSingletonClamp.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 18,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 157,
+      "idioms": {
+        "instruction_row_or_block_checker": 7,
+        "other_finite_arithmetic_or_table_check": 8,
+        "finite_register_or_flag_list_membership_subset": 1,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 27,
+          "count": 1,
+          "snippet": "private theorem both0OK : checked originalProgram 3577 189 both0 = true := by native_decide"
+        },
+        {
+          "line": 32,
+          "count": 1,
+          "snippet": "private theorem left0OK : checked originalProgram 3577 189 left0 = true := by native_decide"
+        },
+        {
+          "line": 39,
+          "count": 1,
+          "snippet": "private theorem right0OK : checked originalProgram 3577 189 right0 = true := by native_decide"
+        },
+        {
+          "line": 46,
+          "count": 1,
+          "snippet": "private theorem bothPosOK : checked originalProgram 189 189 bothPos = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedOracleReader",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedOracleReader.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 17,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 129,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 15,
+        "finite_register_or_flag_list_membership_subset": 2
+      },
+      "sample_hits": [
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "native_decide"
+        },
+        {
+          "line": 22,
+          "count": 1,
+          "snippet": "native_decide"
+        },
+        {
+          "line": 31,
+          "count": 1,
+          "snippet": "(fun j hj => flags j ((by native_decide : absentData.cleared\u2286readFlags) hj)) ready acc place bit"
+        },
+        {
+          "line": 32,
+          "count": 2,
+          "snippet": "exact \u27e8g,path,keep,by omega,next,transportZeros flags held (by native_decide),wider held (by native_decide)\u27e9"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedPrefixCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedPrefixCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 17,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 124,
+      "idioms": {
+        "instruction_row_or_block_checker": 17
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem equalEndOK : verified equalEnd = true := by native_decide"
+        },
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "private theorem equalTurnOK : verified equalTurn = true := by native_decide"
+        },
+        {
+          "line": 36,
+          "count": 1,
+          "snippet": "private theorem outerLeftOK : verified outerLeft = true := by native_decide"
+        },
+        {
+          "line": 51,
+          "count": 1,
+          "snippet": "private theorem outerRightOK : verified outerRight = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedDirectProgram",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedDirectProgram.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 16,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 100,
+      "idioms": {
+        "program_row_or_address_lookup": 2,
+        "other_finite_arithmetic_or_table_check": 7,
+        "finite_register_or_flag_list_membership_subset": 7
+      },
+      "sample_hits": [
+        {
+          "line": 10,
+          "count": 1,
+          "snippet": "have a : address 2290=39458 := by native_decide"
+        },
+        {
+          "line": 11,
+          "count": 1,
+          "snippet": "have b : address 3378=59103 := by native_decide"
+        },
+        {
+          "line": 12,
+          "count": 1,
+          "snippet": "have erase : originalTape 59103=.pop 2 59104 59103 59103 := by native_decide"
+        },
+        {
+          "line": 25,
+          "count": 1,
+          "snippet": "have f0 := clears 0 (by native_decide)"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedProjectionCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedProjectionCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 16,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 139,
+      "idioms": {
+        "instruction_row_or_block_checker": 16
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem heightInitOK : verified heightInit = true := by native_decide"
+        },
+        {
+          "line": 22,
+          "count": 1,
+          "snippet": "private theorem heightDoneOK : verified heightDone = true := by native_decide"
+        },
+        {
+          "line": 36,
+          "count": 1,
+          "snippet": "private theorem heightMidOK : verified heightMid = true := by native_decide"
+        },
+        {
+          "line": 52,
+          "count": 1,
+          "snippet": "private theorem heightSquareOK : verified heightSquare = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedRawKey",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedRawKey.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 16,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 99,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 6,
+        "other_finite_arithmetic_or_table_check": 8,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 16,
+          "count": 1,
+          "snippet": "keyLeftRun f key scratch (fun i hi => flags i ((by native_decide : keyLeft.cleared \u2286 keyFlags) hi)) arg"
+        },
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "rawLeft key leftEntry leftEntry_0 (transportZeros flags leftEntryAll (by native_decide)) leftEntry35"
+        },
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "keyRightRun leftOut a key leftOut_0 (transportZeros flags leftOutAll (by native_decide)) leftOut38 leftOut_72 leftOut_280"
+        },
+        {
+          "line": 41,
+          "count": 1,
+          "snippet": "\u00b7 exact (rightEntryAll i old).trans (flags i ((by native_decide : rightFlags \u2286 keyFlags) hi))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedRawSingleton",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedRawSingleton.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 15,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 98,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 4,
+        "other_finite_arithmetic_or_table_check": 8,
+        "program_row_or_address_lookup": 2,
+        "finite_register_or_flag_list_membership_subset": 1
+      },
+      "sample_hits": [
+        {
+          "line": 22,
+          "count": 2,
+          "snippet": "(select _ (by cases seven <;> native_decide)) (select _ (by cases seven <;> native_decide)) q"
+        },
+        {
+          "line": 23,
+          "count": 1,
+          "snippet": "have readReady : clearOn readFlags s := routedRawZeros (select _ (by cases seven <;> native_decide)) keyClear keyHold"
+        },
+        {
+          "line": 24,
+          "count": 1,
+          "snippet": "(by native_decide)"
+        },
+        {
+          "line": 25,
+          "count": 1,
+          "snippet": "have zeros : clearOn returnZeros s := routedRawZeros (select _ (by cases seven <;> native_decide)) keyClear keyHold"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedNegativeRational",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedNegativeRational.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 14,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 36,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_register_or_flag_list_membership_subset": 5,
+        "other_finite_arithmetic_or_table_check": 8
+      },
+      "sample_hits": [
+        {
+          "line": 5,
+          "count": 1,
+          "snippet": "private theorem negativeDenOK : verified negativeDen = true := by native_decide"
+        },
+        {
+          "line": 37,
+          "count": 1,
+          "snippet": "toGcdRun f (a-1) b scratch (fun i hi => flags i ((by native_decide : toGcd.cleared \u2286 rationalFlags) hi)) (by rw [numerator]) rfl"
+        },
+        {
+          "line": 43,
+          "count": 1,
+          "snippet": "greatestCommonDivisor ge ge_0 (transportZeros flags geAll (by native_decide))"
+        },
+        {
+          "line": 52,
+          "count": 1,
+          "snippet": "toNumDivRun gd c (a-1) gd_0 (transportZeros flags gdAll (by native_decide)) gd53 (by simpa only [numerator] using (gd_55 : gd 55=a)) gd_207"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedTermProductFrame",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedTermProductFrame.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 14,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 1,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 1,
+        "finite_register_or_flag_list_membership_subset": 3,
+        "other_finite_arithmetic_or_table_check": 10
+      },
+      "sample_hits": [
+        {
+          "line": 47,
+          "count": 1,
+          "snippet": "cases l <;> native_decide"
+        },
+        {
+          "line": 88,
+          "count": 1,
+          "snippet": "have cert : \u2200r : Reg,r\u2208physicalFlags leftFlags \u2192 r\u2208callerGuards \u2227 some r\u2260lastFlag .enter := by native_decide"
+        },
+        {
+          "line": 91,
+          "count": 2,
+          "snippet": "have q:=ca 0 (by native_decide);simpa only [if_neg (by native_decide : some (0:Reg)\u2260lastFlag .enter)] using q) ar"
+        },
+        {
+          "line": 92,
+          "count": 1,
+          "snippet": "have cbl : control (firstFlag .middle) b := preserve b a _ ca _ _ cb kb (by native_decide)"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFractionCaller",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFractionCaller.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 13,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 1,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 1,
+        "finite_register_or_flag_list_membership_subset": 2,
+        "other_finite_arithmetic_or_table_check": 10
+      },
+      "sample_hits": [
+        {
+          "line": 46,
+          "count": 1,
+          "snippet": "cases l <;> native_decide"
+        },
+        {
+          "line": 87,
+          "count": 1,
+          "snippet": "have cert : \u2200r : Reg,r\u2208physicalFlags leftFlags \u2192 r\u2208callerGuards \u2227 some r\u2260lastFlag .enter := by native_decide"
+        },
+        {
+          "line": 90,
+          "count": 2,
+          "snippet": "have q:=ca 0 (by native_decide);simpa only [if_neg (by native_decide : some (0:Reg)\u2260lastFlag .enter)] using q) ar"
+        },
+        {
+          "line": 91,
+          "count": 1,
+          "snippet": "have cbl : control (firstFlag .middle) b := preserve b a _ ca _ _ cb kb (by native_decide)"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedFullSingleton",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedFullSingleton.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 13,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 141,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 9,
+        "other_finite_arithmetic_or_table_check": 4
+      },
+      "sample_hits": [
+        {
+          "line": 20,
+          "count": 1,
+          "snippet": "normalizeStartRun f a b scratch (fun i hi => flags i ((by native_decide : normalizeStart.cleared \u2286 wordFlags) hi)) rfl rfl"
+        },
+        {
+          "line": 25,
+          "count": 1,
+          "snippet": "original_positive_rational input input_0 input54 (by simpa only [input55] using numPos) (by simpa only [input56] using denPos) (transport..."
+        },
+        {
+          "line": 33,
+          "count": 1,
+          "snippet": "normalizedPairRun normal code normal_0 (transportZeros flags normalAll (by native_decide)) normal59 normal_299"
+        },
+        {
+          "line": 42,
+          "count": 1,
+          "snippet": "\u00b7 exact (pairInputAll i old).trans (flags i ((by native_decide : pairFlags \u2286 wordFlags) hi))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedRationalNormalization",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedRationalNormalization.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 13,
+      "direct_importers_count": 4,
+      "transitive_importers_count": 146,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 5,
+        "other_finite_arithmetic_or_table_check": 8
+      },
+      "sample_hits": [
+        {
+          "line": 24,
+          "count": 1,
+          "snippet": "toGcdRun f (a-1) b scratch (fun i hi => flags i ((by native_decide : toGcd.cleared \u2286 rationalFlags) hi)) (by rw [numerator]) rfl"
+        },
+        {
+          "line": 30,
+          "count": 1,
+          "snippet": "greatestCommonDivisor ge ge_0 (transportZeros flags geAll (by native_decide))"
+        },
+        {
+          "line": 39,
+          "count": 1,
+          "snippet": "toNumDivRun gd c (a-1) gd_0 (transportZeros flags gdAll (by native_decide)) gd53 (by simpa only [numerator] using (gd_55 : gd 55=a)) gd_207"
+        },
+        {
+          "line": 46,
+          "count": 1,
+          "snippet": "quotient ne ne_0 (transportZeros flags neAll (by native_decide))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSignedSingleton",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSignedSingleton.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 13,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 128,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 4,
+        "other_finite_arithmetic_or_table_check": 7,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 25,
+          "count": 2,
+          "snippet": "(select _ (by cases seven <;> native_decide)) (select _ (by cases seven <;> native_decide)) q"
+        },
+        {
+          "line": 26,
+          "count": 1,
+          "snippet": "have readReady : clearOn readFlags s := routedZeros (select _ (by cases seven <;> native_decide)) keyClear keyHold"
+        },
+        {
+          "line": 27,
+          "count": 1,
+          "snippet": "(by native_decide)"
+        },
+        {
+          "line": 28,
+          "count": 1,
+          "snippet": "have zeros : clearOn returnZeros s := routedZeros (select _ (by cases seven <;> native_decide)) keyClear keyHold"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedDecoder",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedDecoder.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 11,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 3,
+      "idioms": {
+        "finite_bijection_inverse": 1,
+        "other_finite_arithmetic_or_table_check": 9,
+        "instruction_row_or_block_checker": 1
+      },
+      "sample_hits": [
+        {
+          "line": 25,
+          "count": 1,
+          "snippet": "private theorem fb : (\u2200 i,forward (back i)=i) \u2227 (\u2200 i,back (forward i)=i) := by native_decide"
+        },
+        {
+          "line": 54,
+          "count": 1,
+          "snippet": "have all : counterData.keys.all (fun j => JoinedCounters.authentic model phys addr j (joined j))=true := by native_decide"
+        },
+        {
+          "line": 61,
+          "count": 1,
+          "snippet": "have checked : liveData.toList.all (JoinedRelocation.regular originalProgram joined cold live omitted reloc shift)=true := by native_decide"
+        },
+        {
+          "line": 75,
+          "count": 1,
+          "snippet": "obtain \u27e8_,off,path\u27e9:=JoinedRelocation.simulate _ _ _ _ _ _ _ cert r (by native_decide) posted"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedConsCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedConsCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 11,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 144,
+      "idioms": {
+        "instruction_row_or_block_checker": 11
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem widthInitOK : verified widthInit = true := by native_decide"
+        },
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "private theorem widthDoubleOK : verified widthDouble = true := by native_decide"
+        },
+        {
+          "line": 31,
+          "count": 1,
+          "snippet": "private theorem widthEndOK : verified widthEnd = true := by native_decide"
+        },
+        {
+          "line": 48,
+          "count": 1,
+          "snippet": "private theorem afterFirstOK : verified afterFirst = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedKeyField",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedKeyField.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 11,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 133,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 5,
+        "other_finite_arithmetic_or_table_check": 6
+      },
+      "sample_hits": [
+        {
+          "line": 15,
+          "count": 1,
+          "snippet": "keyLeftRun f key scratch (fun i hi => flags i ((by native_decide : keyLeft.cleared \u2286 keyFlags) hi)) arg"
+        },
+        {
+          "line": 20,
+          "count": 1,
+          "snippet": "leftProjection a b leftEntry leftEntry_0 (transportZeros flags leftEntryAll (by native_decide)) leftEntry35"
+        },
+        {
+          "line": 28,
+          "count": 1,
+          "snippet": "keyRightRun leftOut a key leftOut_0 (transportZeros flags leftOutAll (by native_decide)) leftOut38 leftOut_72 leftOut_280"
+        },
+        {
+          "line": 40,
+          "count": 1,
+          "snippet": "\u00b7 exact (rightEntryAll i old).trans (flags i ((by native_decide : rightFlags \u2286 keyFlags) hi))"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedOracleCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedOracleCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 11,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 131,
+      "idioms": {
+        "instruction_row_or_block_checker": 11
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem readStartOK : verified readStart = true := by native_decide"
+        },
+        {
+          "line": 23,
+          "count": 1,
+          "snippet": "private theorem readInitOK : verified readInit = true := by native_decide"
+        },
+        {
+          "line": 41,
+          "count": 1,
+          "snippet": "private theorem lengthStartOK : verified lengthStart = true := by native_decide"
+        },
+        {
+          "line": 57,
+          "count": 1,
+          "snippet": "private theorem lengthPairOK : verified lengthPair = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSingletonCons",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSingletonCons.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 11,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 142,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 9,
+        "other_finite_arithmetic_or_table_check": 2
+      },
+      "sample_hits": [
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "chooseWidth f scratch (fun i hi => flags i ((by native_decide : widthFlags \u2286 consFlags) hi))"
+        },
+        {
+          "line": 33,
+          "count": 1,
+          "snippet": "afterFirstRun first (2*a) w first_0 (transportZeros flags firstAll (by native_decide)) first10 first_190 first_48 first_193"
+        },
+        {
+          "line": 50,
+          "count": 1,
+          "snippet": "\u00b7 exact (secondAll i old).trans (flags i ((by native_decide : afterSecond.cleared \u2286 consFlags) hi))"
+        },
+        {
+          "line": 51,
+          "count": 1,
+          "snippet": "\u00b7 have subset : \u2200j\u2208afterSecond.cleared, j\u2208consSecondDirty \u2192 j=193 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedOrdinaryReturn",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedOrdinaryReturn.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 9,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 2,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_register_or_flag_list_membership_subset": 1,
+        "other_finite_arithmetic_or_table_check": 7
+      },
+      "sample_hits": [
+        {
+          "line": 12,
+          "count": 1,
+          "snippet": "theorem attach_checked : checked noCalls attach=true := by native_decide"
+        },
+        {
+          "line": 30,
+          "count": 1,
+          "snippet": "have hw : \u2200i\u2208flagsFor noCalls attach,JoinedWord.protectedReg i=true := by native_decide"
+        },
+        {
+          "line": 32,
+          "count": 2,
+          "snippet": "\u27e8(f 789 (by native_decide)).trans posted.1,(f 810 (by native_decide)).trans posted.2\u27e9"
+        },
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "have pc : addr 8816=161852 \u2227 addr 8035=145034 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedBitCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedBitCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 9,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 127,
+      "idioms": {
+        "instruction_row_or_block_checker": 9
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem bitPowerOK : verified bitPower = true := by native_decide"
+        },
+        {
+          "line": 23,
+          "count": 1,
+          "snippet": "private theorem bitPresentOK : verified bitPresent = true := by native_decide"
+        },
+        {
+          "line": 38,
+          "count": 1,
+          "snippet": "private theorem bitAbsentOK : verified bitAbsent = true := by native_decide"
+        },
+        {
+          "line": 53,
+          "count": 1,
+          "snippet": "private theorem bitDivOK : verified bitDiv = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedProduct",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedProduct.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 9,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 149,
+      "idioms": {
+        "instruction_row_or_block_checker": 3,
+        "finite_register_or_flag_list_membership_subset": 3,
+        "other_finite_arithmetic_or_table_check": 3
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem mulInitOK : verified mulInit = true := by native_decide"
+        },
+        {
+          "line": 9,
+          "count": 1,
+          "snippet": "private theorem mulStepOK : verified mulStep = true := by native_decide"
+        },
+        {
+          "line": 11,
+          "count": 1,
+          "snippet": "private theorem mulDoneOK : verified mulDone = true := by native_decide"
+        },
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "have clear : clearOn mulInit.cleared f := fun i hi => flags i ((by native_decide : mulInit.cleared \u2286 mulFlags) hi)"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedTagFourWord",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourWord.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 9,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 171,
+      "idioms": {
+        "program_row_or_address_lookup": 3,
+        "other_finite_arithmetic_or_table_check": 5,
+        "finite_register_or_flag_list_membership_subset": 1
+      },
+      "sample_hits": [
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "have disp : originalProgram 3649 = .dec 336 3650 3362 := by native_decide"
+        },
+        {
+          "line": 18,
+          "count": 1,
+          "snippet": "have firstCopy : CopyAt originalProgram 3362 71 335 := by native_decide"
+        },
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "have secondCopy : CopyAt originalProgram 3370 335 86 := by native_decide"
+        },
+        {
+          "line": 33,
+          "count": 1,
+          "snippet": "have s0 := keep 0 (by native_decide)"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedArithmeticLibrary",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedArithmeticLibrary.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 8,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 32,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 8
+      },
+      "sample_hits": [
+        {
+          "line": 28,
+          "count": 1,
+          "snippet": "\u00b7 exact (k 0 (by native_decide)).trans off"
+        },
+        {
+          "line": 37,
+          "count": 1,
+          "snippet": "\u00b7 exact (k 0 (by native_decide)).trans off"
+        },
+        {
+          "line": 46,
+          "count": 1,
+          "snippet": "\u00b7 exact (k 0 (by native_decide)).trans off"
+        },
+        {
+          "line": 55,
+          "count": 1,
+          "snippet": "\u00b7 exact (k 0 (by native_decide)).trans off"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFractionNormalize",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFractionNormalize.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 8,
+      "direct_importers_count": 2,
+      "transitive_importers_count": 38,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 3,
+        "other_finite_arithmetic_or_table_check": 5
+      },
+      "sample_hits": [
+        {
+          "line": 20,
+          "count": 1,
+          "snippet": "(\u2200r : Reg,r\u2208physicalFlags rationalFlags \u2192 r\u2209zeroClobber) \u2227 slot 354\u226055 \u2227 slot 354\u22600 \u2227 slot 355\u22600 := by native_decide"
+        },
+        {
+          "line": 40,
+          "count": 1,
+          "snippet": "\u00b7 have seen : (0:Reg)\u2208used \u2227 (54:Reg)\u2208used \u2227 (55:Reg)\u2208used \u2227 (56:Reg)\u2208used \u2227 (59:Reg)\u2208used := by native_decide"
+        },
+        {
+          "line": 46,
+          "count": 1,
+          "snippet": "obtain \u27e8actual,z\u27e9:=project r (by native_decide) ready.1"
+        },
+        {
+          "line": 47,
+          "count": 1,
+          "snippet": "have pts : reloc 1694=2063 \u2227 reloc 3641=8719 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedMassMachine",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedMassMachine.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 8,
+      "direct_importers_count": 2,
+      "transitive_importers_count": 48,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 7,
+        "instruction_row_or_block_checker": 1
+      },
+      "sample_hits": [
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "have check : tapeData.keys.all (fun i => decide (JoinedAsk.raw .relative i=0))=true := by native_decide"
+        },
+        {
+          "line": 43,
+          "count": 1,
+          "snippet": "have input : phys 64134=.pop 2 64135 64134 64134 := by native_decide"
+        },
+        {
+          "line": 44,
+          "count": 1,
+          "snippet": "have points : addr 3624=64134 \u2227 addr 3766=66768 \u2227 model.real (slot 486)=486 := by native_decide"
+        },
+        {
+          "line": 65,
+          "count": 1,
+          "snippet": "have check : SeedSegment.checked joined 8788 3770 ops=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedPhysicalLoader",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedPhysicalLoader.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 8,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 63,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 6,
+        "finite_case_split_or_bool_exhaustion": 2
+      },
+      "sample_hits": [
+        {
+          "line": 113,
+          "count": 1,
+          "snippet": "\u00b7 native_decide"
+        },
+        {
+          "line": 114,
+          "count": 1,
+          "snippet": "\u00b7 native_decide"
+        },
+        {
+          "line": 115,
+          "count": 1,
+          "snippet": "\u00b7 intro i;cases i <;> native_decide"
+        },
+        {
+          "line": 116,
+          "count": 1,
+          "snippet": "\u00b7 native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedAskPreparation",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedAskPreparation.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 8,
+      "direct_importers_count": 2,
+      "transitive_importers_count": 131,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 6,
+        "other_finite_arithmetic_or_table_check": 2
+      },
+      "sample_hits": [
+        {
+          "line": 53,
+          "count": 1,
+          "snippet": "have valid : (fixedPCs ++ (List.range bits.length).map PC.load).all check=true := by cases second <;> native_decide"
+        },
+        {
+          "line": 99,
+          "count": 1,
+          "snippet": "cases second <;> cases pc <;> native_decide"
+        },
+        {
+          "line": 174,
+          "count": 1,
+          "snippet": "have k : value bits=reg.val := by cases second <;> native_decide"
+        },
+        {
+          "line": 189,
+          "count": 1,
+          "snippet": "cases second <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedBitDecision",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedBitDecision.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 8,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 125,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 2,
+        "program_row_or_address_lookup": 6
+      },
+      "sample_hits": [
+        {
+          "line": 14,
+          "count": 1,
+          "snippet": "have trap : originalTape 0=.trap := by native_decide"
+        },
+        {
+          "line": 55,
+          "count": 1,
+          "snippet": "have op : (physicalWords.getD 0 0)%16=12 := by native_decide"
+        },
+        {
+          "line": 117,
+          "count": 1,
+          "snippet": "have start : address 3510=61392 := by native_decide"
+        },
+        {
+          "line": 118,
+          "count": 1,
+          "snippet": "have last : address 18=677 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedRationalCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedRationalCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 8,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 148,
+      "idioms": {
+        "instruction_row_or_block_checker": 8
+      },
+      "sample_hits": [
+        {
+          "line": 8,
+          "count": 1,
+          "snippet": "private theorem toMultiplyOK : verified toMultiply = true := by native_decide"
+        },
+        {
+          "line": 24,
+          "count": 1,
+          "snippet": "private theorem fromMultiplyOK : verified fromMultiply = true := by native_decide"
+        },
+        {
+          "line": 39,
+          "count": 1,
+          "snippet": "private theorem toGcdOK : verified toGcd = true := by native_decide"
+        },
+        {
+          "line": 55,
+          "count": 1,
+          "snippet": "private theorem toNumDivOK : verified toNumDiv = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedRejectCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedRejectCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 8,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 97,
+      "idioms": {
+        "instruction_row_or_block_checker": 6,
+        "other_finite_arithmetic_or_table_check": 2
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem holeCompareOK : verified holeCompare = true := by native_decide"
+        },
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "private theorem badOuterOK : verified badOuter = true := by native_decide"
+        },
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "private theorem badFieldOK : verified badField = true := by native_decide"
+        },
+        {
+          "line": 49,
+          "count": 1,
+          "snippet": "private theorem badPositionOK : verified badPosition = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedComparisons",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedComparisons.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 7,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 24,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 2,
+        "other_finite_arithmetic_or_table_check": 3,
+        "finite_case_split_or_bool_exhaustion": 1,
+        "instruction_row_or_block_checker": 1
+      },
+      "sample_hits": [
+        {
+          "line": 13,
+          "count": 1,
+          "snippet": "have seen : (0:Reg)\u2208used \u2227 (11:Reg)\u2208used \u2227 (12:Reg)\u2208used \u2227 (13:Reg)\u2208used := by native_decide"
+        },
+        {
+          "line": 18,
+          "count": 1,
+          "snippet": "obtain \u27e8actual,z\u27e9:=project r (by native_decide) ready.1"
+        },
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "have pts : reloc 189=189 \u2227 reloc 3577=8589 := by native_decide"
+        },
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "\u00b7 exact (k 0 (by native_decide)).trans sc"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedControlRows",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedControlRows.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 7,
+      "direct_importers_count": 6,
+      "transitive_importers_count": 61,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 3,
+        "other_finite_arithmetic_or_table_check": 1,
+        "instruction_row_or_block_checker": 3
+      },
+      "sample_hits": [
+        {
+          "line": 31,
+          "count": 1,
+          "snippet": "private theorem involutive (k : Kind) : \u2200 j, swap k (swap k j)=j := by cases k <;> native_decide"
+        },
+        {
+          "line": 76,
+          "count": 1,
+          "snippet": "revert j;cases k <;> native_decide"
+        },
+        {
+          "line": 79,
+          "count": 1,
+          "snippet": "\u00b7 have len : letters.size=56 := by native_decide"
+        },
+        {
+          "line": 92,
+          "count": 1,
+          "snippet": "have checked : SeedSegment.checked program 18 50 acceptOps=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedMassPair",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedMassPair.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 7,
+      "direct_importers_count": 3,
+      "transitive_importers_count": 53,
+      "idioms": {
+        "finite_bijection_inverse": 1,
+        "other_finite_arithmetic_or_table_check": 5,
+        "instruction_row_or_block_checker": 1
+      },
+      "sample_hits": [
+        {
+          "line": 24,
+          "count": 1,
+          "snippet": "private theorem fb : (\u2200 i,forward (back i)=i) \u2227 (\u2200 i,back (forward i)=i) := by native_decide"
+        },
+        {
+          "line": 53,
+          "count": 1,
+          "snippet": "have all : counterData.keys.all (fun j => JoinedCounters.authentic model phys addr j (joined j))=true := by native_decide"
+        },
+        {
+          "line": 60,
+          "count": 1,
+          "snippet": "have checked : liveData.toList.all (JoinedRelocation.regular originalProgram joined cold live omitted reloc shift)=true := by native_decide"
+        },
+        {
+          "line": 76,
+          "count": 1,
+          "snippet": "obtain \u27e8_,off,path\u27e9:=JoinedRelocation.simulate _ _ _ _ _ _ _ cert run (by native_decide) posted"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedReaderCaller",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedReaderCaller.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 7,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 44,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 4,
+        "finite_register_or_flag_list_membership_subset": 2,
+        "finite_case_split_or_bool_exhaustion": 1
+      },
+      "sample_hits": [
+        {
+          "line": 14,
+          "count": 1,
+          "snippet": "JoinedNextTrial.operation=resume) := by native_decide"
+        },
+        {
+          "line": 23,
+          "count": 1,
+          "snippet": "(\u2200j : Reg,j\u2208guards \u2192 j\u2209writesTo install) \u2227 slot 548\u2209writesTo install := by native_decide"
+        },
+        {
+          "line": 26,
+          "count": 1,
+          "snippet": "by native_decide"
+        },
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "slot 134\u22600 \u2227 slot 594\u2260slot 101 \u2227 slot 588\u2260slot 594 \u2227 slot 134\u2260slot 594 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedInitializedQuery",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedInitializedQuery.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 7,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 103,
+      "idioms": {
+        "program_row_or_address_lookup": 5,
+        "finite_register_or_flag_list_membership_subset": 1,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 9,
+          "count": 1,
+          "snippet": "have enter : CopyAt originalProgram 0 89 78 := by native_decide"
+        },
+        {
+          "line": 10,
+          "count": 1,
+          "snippet": "have mark : originalProgram 8=.inc 91 := by native_decide"
+        },
+        {
+          "line": 11,
+          "count": 1,
+          "snippet": "have go : originalProgram 9=.go 2923 := by native_decide"
+        },
+        {
+          "line": 28,
+          "count": 1,
+          "snippet": "have law : \u2200i\u2208prefixFlags, i\u226091 \u2227 i\u226078 \u2227 i\u226089 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedRational",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedRational.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 6,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 147,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 1,
+        "other_finite_arithmetic_or_table_check": 5
+      },
+      "sample_hits": [
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "have entered : clearOn toMultiply.cleared f := fun i hi => flags i ((by native_decide : toMultiply.cleared\u2286pairFlags) hi)"
+        },
+        {
+          "line": 27,
+          "count": 2,
+          "snippet": "keepTrans (wider k (by native_decide)) (wider held (by native_decide))"
+        },
+        {
+          "line": 30,
+          "count": 1,
+          "snippet": "((prior 0 (by decide)).trans scratch) (transportZeros flags prior (by native_decide))"
+        },
+        {
+          "line": 33,
+          "count": 2,
+          "snippet": "keepTrans (wider prior (by native_decide)) (wider stable (by native_decide))\u27e9"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSingletonWord",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSingletonWord.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 6,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 140,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 2,
+        "other_finite_arithmetic_or_table_check": 2,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 22,
+          "count": 1,
+          "snippet": "\u00b7 have ready : clearOn zeroFlags f := fun i hi => guards i ((by native_decide : zeroFlags\u2286wordFlags) hi)"
+        },
+        {
+          "line": 37,
+          "count": 1,
+          "snippet": "(keepZeros _ guards (by native_decide))"
+        },
+        {
+          "line": 38,
+          "count": 1,
+          "snippet": "have actualStart : SeedTape.address 2824=49156 := by native_decide"
+        },
+        {
+          "line": 39,
+          "count": 1,
+          "snippet": "have actualEnd : SeedTape.address 3651=64610 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedAsk",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedAsk.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 49,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 5
+      },
+      "sample_hits": [
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "have valid : (fixedPCs ++ (List.range (bits a).length).map PC.load).all check=true := by cases a <;> native_decide"
+        },
+        {
+          "line": 43,
+          "count": 1,
+          "snippet": "rowMatches (part a) (phys (kind a)) pc (askBlock pc)=true := by cases a <;> cases pc <;> native_decide"
+        },
+        {
+          "line": 56,
+          "count": 1,
+          "snippet": "have ok : value (bits a)=i.val := by cases a <;> native_decide"
+        },
+        {
+          "line": 73,
+          "count": 1,
+          "snippet": "by cases a <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedGradeModel",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedGradeModel.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 10,
+      "idioms": {
+        "finite_bijection_inverse": 1,
+        "other_finite_arithmetic_or_table_check": 4
+      },
+      "sample_hits": [
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "private theorem fb : (\u2200 i,forward (back i)=i) \u2227 (\u2200 i,back (forward i)=i) := by native_decide"
+        },
+        {
+          "line": 41,
+          "count": 1,
+          "snippet": "have all : counterData.keys.all (fun j => JoinedCounters.authentic model phys addr j (joined j))=true := by native_decide"
+        },
+        {
+          "line": 56,
+          "count": 1,
+          "snippet": "have coversWord : tapeData.keys.all (fun pc => decide (JoinedWord.phys pc=.trap \u2228 JoinedWord.phys pc=phys pc))=true := by native_decide"
+        },
+        {
+          "line": 59,
+          "count": 1,
+          "snippet": "\u00b7 have same : tapeData.keys.all (fun pc => decide (JoinedFraction.phys pc=.trap \u2228 JoinedFraction.phys pc=phys pc))=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedRationalPlus",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedRationalPlus.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 23,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_register_or_flag_list_membership_subset": 3,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 36,
+          "count": 1,
+          "snippet": "theorem plus_checked (k : PlusBranch) : branchValid arithmetic (plusHints k) (plusBody k)=true := by cases k <;> native_decide"
+        },
+        {
+          "line": 86,
+          "count": 1,
+          "snippet": "have need (q : PlusBranch) : localFlags q \u2286 plusFlags := by cases q <;> native_decide"
+        },
+        {
+          "line": 87,
+          "count": 1,
+          "snippet": "have keepFlags (q : PlusBranch) : \u2200i : Reg,i\u2208plusFlags \u2192 i\u2208localFlags q \u2228 i\u2209localDirty q := by cases q <;> native_decide"
+        },
+        {
+          "line": 88,
+          "count": 1,
+          "snippet": "have writeSet (q : PlusBranch) : localDirty q \u2286 plusDirty := by cases q <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedSelectedProduct",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedSelectedProduct.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 0,
+      "transitive_importers_count": 0,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 5
+      },
+      "sample_hits": [
+        {
+          "line": 48,
+          "count": 1,
+          "snippet": "M.real (JoinedMass.slot 594)=594 \u2227 M.real (JoinedMass.slot 548)=548 := by native_decide"
+        },
+        {
+          "line": 60,
+          "count": 1,
+          "snippet": "JoinedFold.erased (model.real r)=true \u2228 JoinedFold.copied (model.real r)=true := by native_decide"
+        },
+        {
+          "line": 68,
+          "count": 1,
+          "snippet": "JoinedFold.copied 131=true \u2227 JoinedFold.copied 133=true := by native_decide"
+        },
+        {
+          "line": 76,
+          "count": 1,
+          "snippet": "have positions : addr 5143=91522 \u2227 addr 8772=160758 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedWordModel",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedWordModel.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 18,
+      "idioms": {
+        "finite_bijection_inverse": 1,
+        "other_finite_arithmetic_or_table_check": 3,
+        "instruction_row_or_block_checker": 1
+      },
+      "sample_hits": [
+        {
+          "line": 26,
+          "count": 1,
+          "snippet": "private theorem fb : (\u2200 i,forward (back i)=i) \u2227 (\u2200 i,back (forward i)=i) := by native_decide"
+        },
+        {
+          "line": 55,
+          "count": 1,
+          "snippet": "have all : counterData.keys.all (fun j => JoinedCounters.authentic model phys addr j (joined j))=true := by native_decide"
+        },
+        {
+          "line": 62,
+          "count": 1,
+          "snippet": "have checked : liveData.toList.all (JoinedRelocation.regular originalProgram joined cold live omitted reloc shift)=true := by native_decide"
+        },
+        {
+          "line": 141,
+          "count": 1,
+          "snippet": "have same : tapeData.keys.all (fun pc => decide (JoinedFraction.phys pc=.trap \u2228 JoinedFraction.phys pc=phys pc))=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedOriginalLoader",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedOriginalLoader.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 2,
+      "transitive_importers_count": 121,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 4,
+        "finite_case_split_or_bool_exhaustion": 1
+      },
+      "sample_hits": [
+        {
+          "line": 8,
+          "count": 1,
+          "snippet": "native_decide"
+        },
+        {
+          "line": 51,
+          "count": 1,
+          "snippet": "cases i <;> native_decide"
+        },
+        {
+          "line": 122,
+          "count": 1,
+          "snippet": "have first : originalTape 1=.pop 2 2 1 1 := by native_decide"
+        },
+        {
+          "line": 123,
+          "count": 1,
+          "snippet": "have front : \u2200i : Fin 260, originalTape (2+i.val)=.push 1 false (2+i.val+1) := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedPositiveSingleton",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedPositiveSingleton.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 0,
+      "transitive_importers_count": 0,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 1,
+        "other_finite_arithmetic_or_table_check": 2,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 26,
+          "count": 1,
+          "snippet": "cases half <;> native_decide"
+        },
+        {
+          "line": 95,
+          "count": 1,
+          "snippet": "obtain \u27e8h,body,word,visibleKeep\u27e9 := positiveBody half u g0 level rational (keepZeros _ guards (by native_decide))"
+        },
+        {
+          "line": 96,
+          "count": 1,
+          "snippet": "have actualStart : SeedTape.address 2824=49156 := by native_decide"
+        },
+        {
+          "line": 97,
+          "count": 1,
+          "snippet": "have actualEnd : SeedTape.address 3651=64610 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedPreparedField",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedPreparedField.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 132,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 1,
+        "program_row_or_address_lookup": 2,
+        "other_finite_arithmetic_or_table_check": 2
+      },
+      "sample_hits": [
+        {
+          "line": 16,
+          "count": 1,
+          "snippet": "(stable i ((by native_decide : \u2200j\u2208keyFlags, j\u2209dispatchWrites) i hi)).trans (flag i hi)"
+        },
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "have here : address 2617=45425 := by native_decide"
+        },
+        {
+          "line": 20,
+          "count": 1,
+          "snippet": "have there : address 1989=34139 := by native_decide"
+        },
+        {
+          "line": 25,
+          "count": 2,
+          "snippet": "keepTrans (wider stable (by native_decide)) (wider kept (by native_decide))\u27e9"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSignedProgram",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSignedProgram.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 102,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 2,
+        "finite_register_or_flag_list_membership_subset": 3
+      },
+      "sample_hits": [
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "have zero : f 0=0 := cleared 0 (by native_decide)"
+        },
+        {
+          "line": 37,
+          "count": 1,
+          "snippet": "cleared i ((by cases seven <;> native_decide : \u2200j\u2208singletonEntryZeros seven, zeroAtValue j) i hi)"
+        },
+        {
+          "line": 51,
+          "count": 1,
+          "snippet": "have ready : Ready f := \u27e8tag,cleared 0 (by native_decide),fun i hi =>"
+        },
+        {
+          "line": 52,
+          "count": 1,
+          "snippet": "cleared i ((by native_decide : \u2200j\u2208requiredZero, zeroAtValue j) i hi)\u27e9"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSingletonWidth",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSingletonWidth.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 143,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 5
+      },
+      "sample_hits": [
+        {
+          "line": 23,
+          "count": 1,
+          "snippet": "((kept 0 (by decide)).trans scratch) (transportZeros flags kept (by native_decide))"
+        },
+        {
+          "line": 26,
+          "count": 1,
+          "snippet": "exact \u27e8s,.trans step rest,v1,v2,done,one,mark,keepTrans (wider kept (by native_decide)) stable\u27e9"
+        },
+        {
+          "line": 30,
+          "count": 1,
+          "snippet": "one,mark,wider held (by native_decide)\u27e9"
+        },
+        {
+          "line": 39,
+          "count": 1,
+          "snippet": "((k 0 (by decide)).trans scratch) (transportZeros flags k (by native_decide)) (k 46 (by decide)) two (by decide)"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedZeroSingleton",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedZeroSingleton.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 5,
+      "direct_importers_count": 2,
+      "transitive_importers_count": 142,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 3,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 21,
+          "count": 1,
+          "snippet": "private theorem zeroComplete : (checkedZero.map terminate).getD false = true := by native_decide"
+        },
+        {
+          "line": 73,
+          "count": 1,
+          "snippet": "obtain \u27e8h,body,word,visibleKeep\u27e9 := zeroBody g0 rawZero (keepZeros _ guards (by native_decide))"
+        },
+        {
+          "line": 74,
+          "count": 1,
+          "snippet": "have actualStart : SeedTape.address 2824=49156 := by native_decide"
+        },
+        {
+          "line": 75,
+          "count": 1,
+          "snippet": "have actualEnd : SeedTape.address 3651=64610 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedEquality",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedEquality.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 25,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 3,
+        "finite_case_split_or_bool_exhaustion": 1
+      },
+      "sample_hits": [
+        {
+          "line": 37,
+          "count": 1,
+          "snippet": "have ab : a\u22600 \u2227 b\u22600 \u2227 a\u2260b := by native_decide"
+        },
+        {
+          "line": 50,
+          "count": 1,
+          "snippet": "(vectorReplay (seq k) (start k)).any (verify k)=true := by cases k <;> native_decide"
+        },
+        {
+          "line": 97,
+          "count": 1,
+          "snippet": "have neq : b\u2260a := by native_decide"
+        },
+        {
+          "line": 99,
+          "count": 1,
+          "snippet": "obtain \u27e8u,j,r,l\u27e9:=ih g ((k 0 (by native_decide)).trans sc) vals.1 y vals.2"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFoldRows",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFoldRows.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 43,
+      "idioms": {
+        "finite_bijection_inverse": 1,
+        "other_finite_arithmetic_or_table_check": 3
+      },
+      "sample_hits": [
+        {
+          "line": 16,
+          "count": 1,
+          "snippet": "private theorem fb : (\u2200 i,forward (back i)=i) \u2227 (\u2200 i,back (forward i)=i) := by native_decide"
+        },
+        {
+          "line": 40,
+          "count": 1,
+          "snippet": "have all : counterData.keys.all (fun j => JoinedCounters.authentic model phys addr j (joined j))=true := by native_decide"
+        },
+        {
+          "line": 55,
+          "count": 1,
+          "snippet": "have all : operations.keys.all test=true := by native_decide"
+        },
+        {
+          "line": 69,
+          "count": 1,
+          "snippet": "(JoinedMass.phys pc=.trap \u2228 JoinedMass.phys pc=phys pc)))=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFractionModel",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFractionModel.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 39,
+      "idioms": {
+        "finite_bijection_inverse": 1,
+        "other_finite_arithmetic_or_table_check": 2,
+        "instruction_row_or_block_checker": 1
+      },
+      "sample_hits": [
+        {
+          "line": 26,
+          "count": 1,
+          "snippet": "private theorem fb : (\u2200 i,forward (back i)=i) \u2227 (\u2200 i,back (forward i)=i) := by native_decide"
+        },
+        {
+          "line": 55,
+          "count": 1,
+          "snippet": "have all : counterData.keys.all (fun j => JoinedCounters.authentic model phys addr j (joined j))=true := by native_decide"
+        },
+        {
+          "line": 62,
+          "count": 1,
+          "snippet": "have checked : liveData.toList.all (JoinedRelocation.regular originalProgram joined cold live omitted reloc shift)=true := by native_decide"
+        },
+        {
+          "line": 143,
+          "count": 1,
+          "snippet": "(JoinedFold.phys pc=.trap \u2228 JoinedFold.phys pc=phys pc)))=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFractionOperand",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFractionOperand.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 0,
+      "transitive_importers_count": 0,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 4
+      },
+      "sample_hits": [
+        {
+          "line": 48,
+          "count": 1,
+          "snippet": "M.real (JoinedMass.slot 594)=594 \u2227 M.real (JoinedMass.slot 548)=548 := by native_decide"
+        },
+        {
+          "line": 60,
+          "count": 1,
+          "snippet": "JoinedFold.erased (model.real r)=true \u2228 JoinedFold.copied (model.real r)=true := by native_decide"
+        },
+        {
+          "line": 68,
+          "count": 1,
+          "snippet": "JoinedFold.copied 131=true \u2227 JoinedFold.copied 133=true := by native_decide"
+        },
+        {
+          "line": 75,
+          "count": 1,
+          "snippet": "have positions : addr 5143=91522 \u2227 addr 3246=57367 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedNextTrial",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedNextTrial.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 5,
+      "transitive_importers_count": 56,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 4
+      },
+      "sample_hits": [
+        {
+          "line": 30,
+          "count": 1,
+          "snippet": "def model (k : Kind) := layoutOf (count k) (by cases k <;> decide) (permute k) (by cases k <;> native_decide)"
+        },
+        {
+          "line": 48,
+          "count": 1,
+          "snippet": "by cases k <;> native_decide"
+        },
+        {
+          "line": 97,
+          "count": 1,
+          "snippet": "finalState k 0=.literal 0 \u2227 finalState k (searchFlag k)=.input (searchFlag k) 0 := by cases k <;> native_decide"
+        },
+        {
+          "line": 130,
+          "count": 1,
+          "snippet": "firstState k (trialFlag k)=.literal 1 \u2227 firstState k 0=.literal 0 \u2227 firstState k (searchFlag k)=.input (searchFlag k) 0 := by cases k <;>..."
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedRawUpdate",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedRawUpdate.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 2,
+      "transitive_importers_count": 20,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 4
+      },
+      "sample_hits": [
+        {
+          "line": 33,
+          "count": 1,
+          "snippet": "M.real (JoinedMass.slot 594)=594 \u2227 M.real (JoinedMass.slot 548)=548 := by native_decide"
+        },
+        {
+          "line": 45,
+          "count": 1,
+          "snippet": "JoinedFold.erased (model.real r)=true \u2228 JoinedFold.copied (model.real r)=true := by native_decide"
+        },
+        {
+          "line": 52,
+          "count": 1,
+          "snippet": "model.real (slot 134)=134 \u2227 JoinedFold.copied 131=true \u2227 JoinedFold.copied 132=true \u2227 JoinedFold.copied 133=true := by native_decide"
+        },
+        {
+          "line": 60,
+          "count": 1,
+          "snippet": "have positions : addr 5143=91522 \u2227 addr 5256=93623 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedSignedFraction",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedSignedFraction.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 35,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 1,
+        "other_finite_arithmetic_or_table_check": 3
+      },
+      "sample_hits": [
+        {
+          "line": 23,
+          "count": 1,
+          "snippet": "have seen : (0:Reg)\u2208used \u2227 (54:Reg)\u2208used \u2227 (55:Reg)\u2208used \u2227 (56:Reg)\u2208used \u2227 (59:Reg)\u2208used := by native_decide"
+        },
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "obtain \u27e8actual,z\u27e9:=project r (by native_decide) ready.1"
+        },
+        {
+          "line": 30,
+          "count": 1,
+          "snippet": "have pts : reloc 1694=2063 \u2227 reloc 3641=8719 := by native_decide"
+        },
+        {
+          "line": 44,
+          "count": 1,
+          "snippet": "have pts : addr 2063=36358 \u2227 addr 8719=159354 \u2227 model.real 59=68 \u2227 model.real 54=63 \u2227 model.real 55=64 \u2227 model.real 56=65 := by native_de..."
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedWordCaller",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedWordCaller.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 13,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_register_or_flag_list_membership_subset": 1,
+        "finite_case_split_or_bool_exhaustion": 1,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 20,
+          "count": 1,
+          "snippet": "theorem caller_checked (k : Edge) : checked traversal (callerTrace k)=true := by cases k <;> native_decide"
+        },
+        {
+          "line": 30,
+          "count": 1,
+          "snippet": "have members (k : Edge) : \u2200r : Reg,r\u2208wordFlags k \u2192 model.real r\u2208controls := by cases k <;> native_decide"
+        },
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "have cert (q : Edge) : covers (wordFlags q) (wordWrites q)=true := by cases q <;> native_decide"
+        },
+        {
+          "line": 39,
+          "count": 1,
+          "snippet": "have cert : controls.all (fun j=>JoinedArithmetic.updateClear j || JoinedArithmetic.updateCopied j)=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedWordUnit",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedWordUnit.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 15,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_register_or_flag_list_membership_subset": 3
+      },
+      "sample_hits": [
+        {
+          "line": 18,
+          "count": 1,
+          "snippet": "theorem unit_checked (k : Phase) : checked wordAtom (unitPart k)=true := by cases k <;> native_decide"
+        },
+        {
+          "line": 27,
+          "count": 1,
+          "snippet": "have need (q : Phase) : flagsFor wordAtom (unitPart q) \u2286 unitFlags := by cases q <;> native_decide"
+        },
+        {
+          "line": 28,
+          "count": 1,
+          "snippet": "have saved (q : Phase) : \u2200i : Reg,i\u2208unitFlags \u2192 i\u2208flagsFor wordAtom (unitPart q) \u2228 i\u2209dirtyFor wordAtom (unitPart q) := by cases q <;> nat..."
+        },
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "have dirty (q : Phase) : dirtyFor wordAtom (unitPart q) \u2286 unitDirty := by cases q <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedSingletonDispatch",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedSingletonDispatch.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 4,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 133,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 1,
+        "program_row_or_address_lookup": 2,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 25,
+          "count": 1,
+          "snippet": "cases seven <;> native_decide"
+        },
+        {
+          "line": 53,
+          "count": 1,
+          "snippet": "have a : address 2290=39458 := by native_decide"
+        },
+        {
+          "line": 54,
+          "count": 1,
+          "snippet": "have b : address 2617=45425 := by native_decide"
+        },
+        {
+          "line": 55,
+          "count": 1,
+          "snippet": "have first : originalTape 39458 = .pop 2 39459 39458 39458 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFoldHandoff",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFoldHandoff.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 41,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 2,
+        "finite_register_or_flag_list_membership_subset": 1
+      },
+      "sample_hits": [
+        {
+          "line": 53,
+          "count": 1,
+          "snippet": "M.real (JoinedMass.slot 594)=594 \u2227 M.real (JoinedMass.slot 548)=548 := by native_decide"
+        },
+        {
+          "line": 61,
+          "count": 1,
+          "snippet": "have good : \u2200 r : Reg,r\u2208guards \u2192 erased (model.real r)=true \u2228 copied (model.real r)=true := by native_decide"
+        },
+        {
+          "line": 68,
+          "count": 1,
+          "snippet": "model.real (slot 132)=132 \u2227 copied 133=true \u2227 copied 131=true \u2227 copied 132=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFoldUpdate",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFoldUpdate.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 42,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_case_split_or_bool_exhaustion": 1,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 29,
+          "count": 1,
+          "snippet": "private theorem checks (c : Case) : (extracted c).any (verified c)=true := by cases c <;> native_decide"
+        },
+        {
+          "line": 32,
+          "count": 1,
+          "snippet": "(productCode (coeff c) (rationalCode 0 (mass c) (den c))) := by cases c <;> native_decide"
+        },
+        {
+          "line": 74,
+          "count": 1,
+          "snippet": "have ids : addr 5143=91522 \u2227 addr 5256=93623 \u2227 model.real (slot 132)=132 \u2227 model.real 0=0 \u2227 model.real (slot 134)=134 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedMassAddress",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedMassAddress.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 49,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 2,
+        "finite_register_or_flag_list_membership_subset": 1
+      },
+      "sample_hits": [
+        {
+          "line": 43,
+          "count": 1,
+          "snippet": "(vectorReplay (segment j) (bank j)).isSome=true := by native_decide"
+        },
+        {
+          "line": 59,
+          "count": 1,
+          "snippet": "\u2200r : Reg,r\u22080::cold++pairFlags \u2192 atEnd j r=.literal 0 := by native_decide"
+        },
+        {
+          "line": 114,
+          "count": 1,
+          "snippet": "s (slot 100)=.literal 0 \u2227 s (slot 485)=.literal 0 \u2227 s (slot 95)=.literal 1 \u2227 s (slot 96)=.input 0 0 \u2227 s 0=.literal 0 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedOuterDecoder",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedOuterDecoder.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 2,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_case_split_or_bool_exhaustion": 1,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 46,
+          "count": 1,
+          "snippet": "have code : SeedSegment.checked joined (stop ph) (start ph) (ops ph)=true := by cases ph <;> native_decide"
+        },
+        {
+          "line": 47,
+          "count": 1,
+          "snippet": "have yes : (replay (ops ph) (before ph)).isSome=true := by cases ph <;> native_decide"
+        },
+        {
+          "line": 57,
+          "count": 1,
+          "snippet": "endState (slot 297)=.literal 1 \u2227 endState (slot 1228)=.literal 1 \u2227 endState 0=.literal 0 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedOuterStartup",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedOuterStartup.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 0,
+      "transitive_importers_count": 0,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 3
+      },
+      "sample_hits": [
+        {
+          "line": 15,
+          "count": 1,
+          "snippet": "have key : model.real (slot 295)=295 := by native_decide"
+        },
+        {
+          "line": 45,
+          "count": 1,
+          "snippet": "have pcs : JoinedDecoder.addr 0=1265 \u2227 JoinedDecoder.addr 12229=225132 := by native_decide"
+        },
+        {
+          "line": 51,
+          "count": 1,
+          "snippet": "model.real (slot 297)=297 \u2227 model.real (slot 1228)=1228 \u2227 model.real 0=0 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedReaderReturn",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedReaderReturn.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 46,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 2,
+        "program_row_or_address_lookup": 1
+      },
+      "sample_hits": [
+        {
+          "line": 22,
+          "count": 1,
+          "snippet": "JoinedMass.phys (firstPC l)=.pop 2 (firstPC l+1) (firstPC l) (firstPC l) := by cases l <;> native_decide"
+        },
+        {
+          "line": 37,
+          "count": 1,
+          "snippet": "have ar (a : Bool) : model.real (slot (if a then 494 else 486))=(if a then 494 else 486) := by cases a <;> native_decide"
+        },
+        {
+          "line": 55,
+          "count": 1,
+          "snippet": "have row : JoinedMass.phys (dest data false)=.go (if data then 68440 else 66832) := by cases data <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedRelativeStartup",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedRelativeStartup.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 2,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 3
+      },
+      "sample_hits": [
+        {
+          "line": 36,
+          "count": 1,
+          "snippet": "have control : l.real 9=211 \u2227 l.real 10=205 \u2227 l.real 0=0 \u2227 l.real 7=213 \u2227 l.real 11=827 := by native_decide"
+        },
+        {
+          "line": 53,
+          "count": 1,
+          "snippet": "have slots : m.real 205=205 \u2227 m.real 194=194 \u2227 m.real 195=195 \u2227 m.real 335=827 \u2227 m.real 213=213 \u2227 m.real 0=0 := by native_decide"
+        },
+        {
+          "line": 77,
+          "count": 1,
+          "snippet": "JoinedNextTrial.addr k (JoinedNextTrial.z k)=139613 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedDirectCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedDirectCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 101,
+      "idioms": {
+        "instruction_row_or_block_checker": 3
+      },
+      "sample_hits": [
+        {
+          "line": 18,
+          "count": 1,
+          "snippet": "private theorem entryOK (tag : DirectTag) : verified (entry tag)=true := by cases tag <;> native_decide"
+        },
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "private theorem backOK : verified back=true := by native_decide"
+        },
+        {
+          "line": 48,
+          "count": 1,
+          "snippet": "private theorem fiveOK : verified five=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedOriginalTape",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedOriginalTape.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 167,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 3
+      },
+      "sample_hits": [
+        {
+          "line": 13,
+          "count": 1,
+          "snippet": "native_decide"
+        },
+        {
+          "line": 52,
+          "count": 1,
+          "snippet": "private theorem allBlocks : ((List.range 3656).all authentic) = true := by native_decide"
+        },
+        {
+          "line": 53,
+          "count": 1,
+          "snippet": "private theorem tableSize : SeedTagFour.originalTable.size = 3656 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedProgram",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedProgram.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 95,
+      "idioms": {
+        "finite_register_or_flag_list_membership_subset": 1,
+        "program_row_or_address_lookup": 2
+      },
+      "sample_hits": [
+        {
+          "line": 12,
+          "count": 1,
+          "snippet": "have separation : \u2200r\u2208prefixFlags, r\u226091 \u2227 r\u226078 \u2227 r\u226089 := by native_decide"
+        },
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "have first : address 0=360 := by native_decide"
+        },
+        {
+          "line": 18,
+          "count": 1,
+          "snippet": "have last : address 3510=61392 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedTagFourPhysical",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourPhysical.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 3,
+      "direct_importers_count": 3,
+      "transitive_importers_count": 165,
+      "idioms": {
+        "program_row_or_address_lookup": 2,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 106,
+          "count": 1,
+          "snippet": "private theorem entry_address : address 2290 = 39458 := by native_decide"
+        },
+        {
+          "line": 107,
+          "count": 1,
+          "snippet": "private theorem resume_address : address 3378 = 59103 := by native_decide"
+        },
+        {
+          "line": 130,
+          "count": 1,
+          "snippet": "private theorem first_clears_query : originalTape 39458 = .pop 2 39459 39458 39458 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedAdaptivePrologue",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedAdaptivePrologue.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 2,
+      "idioms": {
+        "instruction_row_or_block_checker": 2
+      },
+      "sample_hits": [
+        {
+          "line": 23,
+          "count": 1,
+          "snippet": "theorem grade_checked : checked integralLib gradeTrace=true := by native_decide"
+        },
+        {
+          "line": 36,
+          "count": 1,
+          "snippet": "theorem tester_checked : checked integralLib testerTrace=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedAdaptiveStages",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedAdaptiveStages.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 4,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_case_split_or_bool_exhaustion": 1
+      },
+      "sample_hits": [
+        {
+          "line": 30,
+          "count": 1,
+          "snippet": "theorem limb_checked (r : Routine) (p : Phase) : checked signed (limb r p)=true := by cases r <;> cases p <;> native_decide"
+        },
+        {
+          "line": 45,
+          "count": 1,
+          "snippet": "cases r <;> cases p <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedGradeLibrary",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedGradeLibrary.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 6,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 2
+      },
+      "sample_hits": [
+        {
+          "line": 36,
+          "count": 1,
+          "snippet": "have pcs : scalarIds.all (fun k=>(JoinedArithmetic.folded k).any (fun q=>decide (addr q.pc=JoinedFraction.addr q.pc \u2227 addr q.endpoint=Joi..."
+        },
+        {
+          "line": 47,
+          "count": 1,
+          "snippet": "have pcs : fieldIds.all (fun k=>(JoinedWord.traversal k).any (fun q=>decide (addr q.pc=JoinedWord.addr q.pc \u2227 addr q.endpoint=JoinedWord...."
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedIntegralCycle",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedIntegralCycle.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 22,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "theorem cycle_checked : answer.any accepts=true := by native_decide"
+        },
+        {
+          "line": 66,
+          "count": 1,
+          "snippet": "have unequal : slot 132\u2260slot 131 \u2227 slot 133\u2260slot 131 \u2227 slot 134\u2260slot 131 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedRationalProduct",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedRationalProduct.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 3,
+      "transitive_importers_count": 29,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 40,
+          "count": 1,
+          "snippet": "theorem product_checked : valid parts productBody=true := by native_decide"
+        },
+        {
+          "line": 62,
+          "count": 1,
+          "snippet": "have pcs : JoinedFraction.addr 3246=57367 \u2227 JoinedFraction.addr 8772=160758 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedReaderLimbs",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedReaderLimbs.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 47,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 2
+      },
+      "sample_hits": [
+        {
+          "line": 81,
+          "count": 1,
+          "snippet": "have valid : (done l).any (verify l)=true := by cases l <;> native_decide"
+        },
+        {
+          "line": 126,
+          "count": 1,
+          "snippet": "cases l <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedSignedComparison",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedSignedComparison.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 5,
+      "idioms": {
+        "instruction_row_or_block_checker": 2
+      },
+      "sample_hits": [
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "theorem signed_checked (n : Bool) : checked base (signedTrace n)=true := by cases n <;> native_decide"
+        },
+        {
+          "line": 43,
+          "count": 1,
+          "snippet": "theorem less_checked : checked signed lessTrace=true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedWordProjections",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedWordProjections.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 14,
+      "idioms": {
+        "instruction_row_or_block_checker": 1,
+        "finite_case_split_or_bool_exhaustion": 1
+      },
+      "sample_hits": [
+        {
+          "line": 19,
+          "count": 1,
+          "snippet": "theorem field_checked (hd : Bool) : checked withUnit (fieldTrace hd)=true := by cases hd <;> native_decide"
+        },
+        {
+          "line": 46,
+          "count": 1,
+          "snippet": "have eqs : (fastRule hd).flags=(fieldRule hd).flags \u2227 (fastRule hd).dirty=(fieldRule hd).dirty := by cases hd <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedHoleCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedHoleCases.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 113,
+      "idioms": {
+        "instruction_row_or_block_checker": 2
+      },
+      "sample_hits": [
+        {
+          "line": 7,
+          "count": 1,
+          "snippet": "private theorem leftHoleOK : verified leftHole = true := by native_decide"
+        },
+        {
+          "line": 22,
+          "count": 1,
+          "snippet": "private theorem rightHoleOK : verified rightHole = true := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedPrefixEquality",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedPrefixEquality.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 123,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 2
+      },
+      "sample_hits": [
+        {
+          "line": 13,
+          "count": 1,
+          "snippet": "exact \u27e8g,p,yes,wider held (by native_decide)\u27e9"
+        },
+        {
+          "line": 17,
+          "count": 1,
+          "snippet": "exact \u27e8g,.trans step p,yes,keepTrans (wider k (by native_decide)) held\u27e9"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedRawProjection",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedRawProjection.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 2,
+      "direct_importers_count": 5,
+      "transitive_importers_count": 111,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 2
+      },
+      "sample_hits": [
+        {
+          "line": 50,
+          "count": 1,
+          "snippet": "exact \u27e8g,p,v,c,wider k (by native_decide)\u27e9"
+        },
+        {
+          "line": 58,
+          "count": 1,
+          "snippet": "exact \u27e8g,p,v,c,wider k (by native_decide)\u27e9"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFilledPrefix",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFilledPrefix.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 1,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 1,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 1
+      },
+      "sample_hits": [
+        {
+          "line": 60,
+          "count": 1,
+          "snippet": "cases k <;> cases s <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFoldSelected",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFoldSelected.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 1,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 40,
+      "idioms": {
+        "finite_case_split_or_bool_exhaustion": 1
+      },
+      "sample_hits": [
+        {
+          "line": 20,
+          "count": 1,
+          "snippet": "have n : (decoded data).1=0 := by rcases small with rfl|rfl <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedFractionComponents",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedFractionComponents.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 1,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 30,
+      "idioms": {
+        "instruction_row_or_block_checker": 1
+      },
+      "sample_hits": [
+        {
+          "line": 28,
+          "count": 1,
+          "snippet": "theorem component_checked (k : Part) : valid atom (body k)=true := by cases k <;> native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedOrdinaryPredicate",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedOrdinaryPredicate.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 1,
+      "direct_importers_count": 0,
+      "transitive_importers_count": 0,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 35,
+          "count": 1,
+          "snippet": "native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedReaderCenter",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedReaderCenter.lean",
+      "classification": "non_blocking_joined_island_unless_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 1,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 45,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 20,
+          "count": 1,
+          "snippet": "have ids : model.real (slot 101)=101 \u2227 model.real (slot 96)=96 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedInitialQuery",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedInitialQuery.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 1,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 19,
+      "idioms": {
+        "program_row_or_address_lookup": 1
+      },
+      "sample_hits": [
+        {
+          "line": 8,
+          "count": 1,
+          "snippet": "have row : originalTape 1=.pop 2 2 1 1 := by native_decide"
+        }
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedTagFourOriginal",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourOriginal.lean",
+      "classification": "critical_seed_island_if_imported",
+      "imported_by_protocol_c": false,
+      "native_decide_count": 1,
+      "direct_importers_count": 1,
+      "transitive_importers_count": 172,
+      "idioms": {
+        "other_finite_arithmetic_or_table_check": 1
+      },
+      "sample_hits": [
+        {
+          "line": 120,
+          "count": 1,
+          "snippet": "theorem tagFourCheck_accepts : (tagFourCheck.map accepted).getD false = true := by native_decide"
+        }
+      ]
+    }
+  ],
+  "indirectly_tainted_modules": [
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedAdaptiveValues",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedAdaptiveValues.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 86,
+      "sample_native_decide_deps": [
+        "Tree3JoinedAdaptiveStages",
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedComparisons",
+        "Tree3JoinedControlRows"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedGradeMachine",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedGradeMachine.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 83,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedComparisons",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedEquality"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedGradeTrace",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedGradeTrace.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 83,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedComparisons",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedEquality"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedSelectedTraversal",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedSelectedTraversal.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 82,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedComparisons",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedEquality"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedWordTrace",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedWordTrace.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 78,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedComparisons",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedEquality"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedSelectedUpdate",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedSelectedUpdate.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 76,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedComparisons",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedEquality"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedPhysicalFrame",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedPhysicalFrame.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 75,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedComparisons",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedEquality"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedArithmeticBranches",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedArithmeticBranches.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 71,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedFoldHandoff",
+        "Tree3JoinedFoldRows"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedArithmeticBody",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedArithmeticBody.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 69,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedArithmeticLibrary",
+        "Tree3JoinedAsk",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedFoldHandoff",
+        "Tree3JoinedFoldRows"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedArithmeticMachine",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedArithmeticMachine.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 68,
+      "sample_native_decide_deps": [
+        "Tree3JoinedArithmeticAtoms",
+        "Tree3JoinedAsk",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedFoldHandoff",
+        "Tree3JoinedFoldRows",
+        "Tree3JoinedFoldSelected"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedMassCenter",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedMassCenter.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 55,
+      "sample_native_decide_deps": [
+        "Tree3JoinedAsk",
+        "Tree3JoinedControlRows",
+        "Tree3JoinedMassAddress",
+        "Tree3JoinedMassMachine",
+        "Tree3JoinedMassPair",
+        "Tree3JoinedNextTrial"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3IncomingCapQueries",
+      "family": "Tree3Incoming",
+      "rel_path": "unit-distance-cutoff/Tree3IncomingCapQueries.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3IncomingOriginalRows",
+      "family": "Tree3Incoming",
+      "rel_path": "unit-distance-cutoff/Tree3IncomingOriginalRows.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3IncomingSelectedPortfolio",
+      "family": "Tree3Incoming",
+      "rel_path": "unit-distance-cutoff/Tree3IncomingSelectedPortfolio.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3PhysicalMomentRegisters",
+      "family": "Other",
+      "rel_path": "unit-distance-cutoff/Tree3PhysicalMomentRegisters.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionAbsoluteRows",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionAbsoluteRows.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionAdaptiveLedger",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionAdaptiveLedger.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionCodedHistory",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionCodedHistory.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionCompiledAnswer",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionCompiledAnswer.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionNamedMatrix",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionNamedMatrix.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionNumericDot",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionNumericDot.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionNumericMatrix",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionNumericMatrix.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionOriginalCapRead",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionOriginalCapRead.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionOriginalSparseCell",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionOriginalSparseCell.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionOriginalTables",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionOriginalTables.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionSeedCharts",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionSeedCharts.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionSparseHistory",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionSparseHistory.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedSourceFamily",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedSourceFamily.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SourceIntegerRows",
+      "family": "Other",
+      "rel_path": "unit-distance-cutoff/Tree3SourceIntegerRows.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SourceRegisteredLedger",
+      "family": "Other",
+      "rel_path": "unit-distance-cutoff/Tree3SourceRegisteredLedger.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 49,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramFiniteMomentFamily",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramFiniteMomentFamily.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramIncomingSelection",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramIncomingSelection.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramNeonBanks",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramNeonBanks.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramNeonInstalled",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramNeonInstalled.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramNeonPhysical",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramNeonPhysical.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramNeonSelected",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramNeonSelected.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramNeonStable",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramNeonStable.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramOriginalProjectionReturn",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramOriginalProjectionReturn.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramOriginalSeedTable",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramOriginalSeedTable.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramSeedMomentTable",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramSeedMomentTable.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramSeedPayoff",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramSeedPayoff.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3GramSelectedSeedReturn",
+      "family": "Tree3Gram",
+      "rel_path": "unit-distance-cutoff/Tree3GramSelectedSeedReturn.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedTrialHalt",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedTrialHalt.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedOriginalWordSemantics",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedOriginalWordSemantics.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedClipCells",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedClipCells.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedConditionedFields",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedConditionedFields.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedGeneratorWord",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedGeneratorWord.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedOriginalCenter",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedOriginalCenter.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedOriginalChoice",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedOriginalChoice.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedOriginalName",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedOriginalName.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedOriginalPrecision",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedOriginalPrecision.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedProjectionFields",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedProjectionFields.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedRelativeProgram",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedRelativeProgram.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedSourceTower",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedSourceTower.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedSuccessorFields",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedSuccessorFields.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SelectedSuccessorSource",
+      "family": "Tree3Selected",
+      "rel_path": "unit-distance-cutoff/Tree3SelectedSuccessorSource.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SuccessorProjectionField",
+      "family": "Other",
+      "rel_path": "unit-distance-cutoff/Tree3SuccessorProjectionField.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SuccessorProjectionReturn",
+      "family": "Other",
+      "rel_path": "unit-distance-cutoff/Tree3SuccessorProjectionReturn.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 48,
+      "sample_native_decide_deps": [
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedDirectCases",
+        "Tree3SeedDirectProgram"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedReaderMachine",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedReaderMachine.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 43,
+      "sample_native_decide_deps": [
+        "Tree3JoinedControlRows",
+        "Tree3JoinedMassPair",
+        "Tree3JoinedNextTrial",
+        "Tree3JoinedPhysicalLoader",
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedReaderLive",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedReaderLive.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 42,
+      "sample_native_decide_deps": [
+        "Tree3JoinedControlRows",
+        "Tree3JoinedMassPair",
+        "Tree3JoinedPhysicalLoader",
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedCounterLift",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedCounterLift.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 37,
+      "sample_native_decide_deps": [
+        "Tree3JoinedPhysicalLoader",
+        "Tree3SeedAskPreparation",
+        "Tree3SeedBitCases",
+        "Tree3SeedBitDecision",
+        "Tree3SeedConsCases",
+        "Tree3SeedEuclidean"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3ProjectionDispatchedLaw",
+      "family": "Tree3Projection",
+      "rel_path": "unit-distance-cutoff/Tree3ProjectionDispatchedLaw.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 8,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedSingletonClamp",
+        "Tree3SeedSingletonDenominator",
+        "Tree3SeedSingletonReturns",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourPhysical"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedAffineCounters",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedAffineCounters.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 7,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedSingletonClamp",
+        "Tree3SeedSingletonDenominator",
+        "Tree3SeedSingletonReturns",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourPhysical"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedCounterCases",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedCounterCases.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 7,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedSingletonClamp",
+        "Tree3SeedSingletonDenominator",
+        "Tree3SeedSingletonReturns",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourPhysical"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedMacroCheck",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedMacroCheck.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 5,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedSingletonReturns",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourPhysical",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedMacroVector",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedMacroVector.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 5,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedSingletonReturns",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourPhysical",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3JoinedRelocation",
+      "family": "Tree3Joined",
+      "rel_path": "unit-distance-cutoff/Tree3JoinedRelocation.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 5,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedSingletonReturns",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourPhysical",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedCounterSegment",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedCounterSegment.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 5,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedSingletonReturns",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourPhysical",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedTapeSimulation",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedTapeSimulation.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 3,
+      "sample_native_decide_deps": [
+        "Tree3SeedOriginalTape",
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedCounterBlock",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedCounterBlock.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 2,
+      "sample_native_decide_deps": [
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedCounterLayout",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedCounterLayout.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 2,
+      "sample_native_decide_deps": [
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourWord"
+      ]
+    },
+    {
+      "suite": "unit-distance-cutoff",
+      "module": "Tree3SeedTagFourStack",
+      "family": "Tree3Seed",
+      "rel_path": "unit-distance-cutoff/Tree3SeedTagFourStack.lean",
+      "imported_by_protocol_c": false,
+      "transitive_native_decide_deps_count": 2,
+      "sample_native_decide_deps": [
+        "Tree3SeedTagFourOriginal",
+        "Tree3SeedTagFourWord"
+      ]
+    }
+  ],
+  "axiom_modules": [
+    {
+      "suite": "protocol_c_lean",
+      "module": "ProtocolC.PublishedAssumptions",
+      "rel_path": "protocol_c_lean/ProtocolC/PublishedAssumptions.lean",
+      "imported_by_protocol_c": true,
+      "axiom_count": 2,
+      "axiom_names": [
+        "kruskal_tree_theorem_1960",
+        "friedman_2001_n4_lower_bound"
+      ],
+      "hits": [
+        {
+          "line": 103,
+          "count": 1,
+          "snippet": "axiom kruskal_tree_theorem_1960 :"
+        },
+        {
+          "line": 119,
+          "count": 1,
+          "snippet": "axiom friedman_2001_n4_lower_bound :"
+        }
+      ]
+    }
+  ],
+  "sorry_or_admit_tactic_modules": [],
+  "admit_non_tactic_identifier_notes": [
+    {
+      "rel_path": "unit-distance-cutoff/Tree3C1OriginalMixedRow.lean",
+      "identifier_count": 11,
+      "sample_hit": {
+        "line": 121,
+        "count": 1,
+        "snippet": "theorem factor_one {row : \u2115 \u2192 \u2115} {h : \u2115} (admit : product row h = 1) :"
+      }
+    },
+    {
+      "rel_path": "unit-distance-cutoff/Tree3C1RowRegistrar.lean",
+      "identifier_count": 3,
+      "sample_hit": {
+        "line": 72,
+        "count": 1,
+        "snippet": "(admit : \u2200 i<h, test h (registrar pin old supp i)) :"
+      }
+    },
+    {
+      "rel_path": "unit-distance-cutoff/Tree3IncomingCapQueries.lean",
+      "identifier_count": 8,
+      "sample_hit": {
+        "line": 74,
+        "count": 1,
+        "snippet": "def QueryScores (V0 V W chart kept rows : \u2115 \u2192 Prop) (admit threshold : \u2115 \u2192 \u2115 \u2192 Prop)"
+      }
+    },
+    {
+      "rel_path": "unit-distance-cutoff/Tree3IncomingOriginalRows.lean",
+      "identifier_count": 4,
+      "sample_hit": {
+        "line": 70,
+        "count": 1,
+        "snippet": "{admit threshold : \u2115 \u2192 \u2115 \u2192 Prop} (g : Reads V) (pres : preserves V V0)"
+      }
+    },
+    {
+      "rel_path": "unit-distance-cutoff/Tree3IncomingSelectedPortfolio.lean",
+      "identifier_count": 20,
+      "sample_hit": {
+        "line": 30,
+        "count": 1,
+        "snippet": "structure IncomingWords (V0 W B O : \u2115 \u2192 Prop) (admit keep : \u2115 \u2192 \u2115 \u2192 Prop) : Prop where"
+      }
+    },
+    {
+      "rel_path": "unit-distance-cutoff/Tree3OptimumAverageBar.lean",
+      "identifier_count": 26,
+      "sample_hit": {
+        "line": 153,
+        "count": 1,
+        "snippet": "def keep (admit : \u2115 \u2192 \u2115 \u2192 Prop) (ready : \u2115 \u2192 \u2115) (test : \u2115 \u2192 \u2115 \u2192 Prop)"
+      }
+    }
+  ],
+  "unsafe_implemented_by_extern_modules": []
+}

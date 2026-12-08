@@ -1,0 +1,459 @@
+{
+  "review_id": "PB-M2",
+  "protocol_standard": "Protocol_B & Protocol_C (Framework Edition 2, November 13, 2026)",
+  "milestone": "Milestone Check #2: Assembled-Proof & Convention Consistency Review",
+  "review_date_utc": "2026-12-07",
+  "reviewer_role": "Independent non-author assembled-proof & seam consistency auditor",
+  "inputs_audited": {
+    "manuscript_snapshot": "r1-closed-20261206-1913",
+    "astra_transfer_commit": "65121f263a8116b67bcb46dadab6073e915e186e",
+    "manuscript_manifest_files_checked": 21,
+    "manuscript_manifest_sha256_mismatches": 0,
+    "manuscript_sections_verbatim_in_manuscript_md": 8,
+    "closure_shards_audited": [
+      "closure/r1_replay",
+      "closure/r2_b6_cap_rows",
+      "closure/r2_swap_contraction",
+      "closure/r2_compiled_successor",
+      "closure/e11_spindle_cut",
+      "closure/protocol_c_lean"
+    ]
+  },
+  "overall_verdict": "HOLD_FOR_REMEDIATION",
+  "release_ready": false,
+  "weakest_load_bearing_state": "Argued",
+  "severity_counts": {
+    "BLOCKING": 4,
+    "MAJOR": 5,
+    "MINOR": 4,
+    "CLEAN": 7
+  },
+  "claim_trace_matrix": [
+    {
+      "claim_id": "CLM-01",
+      "announced_claim": "Conditional |V(G')| < TREE(3), max deg(z_i) < TREE(3), ht(p_min) < TREE(3), chi(G') = 6 on (R_alg)^2",
+      "manuscript_locations": [
+        "manuscript/main.tex (Abstract)",
+        "manuscript/sections/sec_a1_a4_foundations_and_calculi.md (Def 1.1, Thm 1.2, Thm 1.3)",
+        "manuscript/sections/sec_f1_f4_assembly_and_tree3.md (Thm 8.4)"
+      ],
+      "suppliers": [
+        "closure/protocol_c_lean/ProtocolC/A1Decoder.lean (currently only in local closure, missing from origin/main)",
+        "closure/protocol_c_lean/ProtocolC/TargetCalculus.lean & TargetIFormula.lean",
+        "closure/protocol_c_lean/ProtocolC/Tree3Def.lean, PublishedAssumptions.lean & FriedmanBridge.lean",
+        "manuscript/sections/sec_r1_a2_local_correctness.md & sec_r2_a2_size_control_and_startup.md"
+      ],
+      "status": "CONDITIONAL_WITH_BLOCKING_SEAM_AND_REPORTING_GAPS",
+      "linked_findings": ["PB-M2-B01", "PB-M2-B02", "PB-M2-B03", "PB-M2-M05"]
+    },
+    {
+      "claim_id": "CLM-02",
+      "announced_claim": "Qualitative reverse-mathematics result ATR_0 |- sigma_6 (proof-theoretic ordinal Gamma_0)",
+      "manuscript_locations": [
+        "manuscript/main.tex (Abstract)",
+        "manuscript/sections/sec_f1_f4_assembly_and_tree3.md (Thm 8.5(i))"
+      ],
+      "suppliers": [
+        "manuscript/sections/sec_b1_b6_law_and_spectral.md",
+        "manuscript/sections/sec_c1_c9_rotation_and_rigidity.md",
+        "manuscript/sections/sec_d1_d4_modulus_and_masks.md",
+        "manuscript/sections/sec_e1_e11_geometry_and_spindle.md",
+        "RESEARCH_STATUS.md (codex/transfer-20261206) (65121f26)"
+      ],
+      "status": "BLOCKING_UNCONDITIONAL_OVERCLAIM_VS_OPEN_ANALYTIC_GEOMETRIC_PREMISES",
+      "linked_findings": ["PB-M2-B01"]
+    },
+    {
+      "claim_id": "CLM-03",
+      "announced_claim": "ACA_0 + Pi^1_2-BI 99-obligation component subtotal L_subtotal <= e_27 << e_1000 (973 tower levels residual headroom)",
+      "manuscript_locations": [
+        "manuscript/main.tex (Abstract)",
+        "manuscript/sections/sec_f1_f4_assembly_and_tree3.md (Lemma 8.2, Thm 8.3, Table 8.1)"
+      ],
+      "suppliers": [
+        "neon_tracks/track_10_e11_f/assemble_f1_f4_tree3.py",
+        "closure/protocol_c_lean/ProtocolC/CalculusConversion.lean",
+        "closure/protocol_c_lean/ProtocolC/ReceiptComposition.lean",
+        "closure/protocol_c_lean/ProtocolC/FriedmanBridge.lean"
+      ],
+      "status": "ARITHMETIC_CLEAN_BUT_R1_HEADROOM_COROLLARY_AND_PC4_METRIC_MISALIGNED",
+      "linked_findings": ["PB-M2-B04", "PB-M2-M01", "PB-M2-m02", "PB-M2-C03", "PB-M2-C05"]
+    },
+    {
+      "claim_id": "CLM-04",
+      "announced_claim": "R1 (B1-03: G_raw -> exists u I(u)) formally CLOSED (0 open assumptions, 71308ec2, <2^154 ord, <2^980 RW, <2^982 flat, max PR rank 87)",
+      "manuscript_locations": [
+        "manuscript/RELEASE_MANIFEST.json",
+        "manuscript/sections/sec_b1_b6_law_and_spectral.md (Lemma 4.1, Thm 4.4, Table 4.1)",
+        "manuscript/sections/sec_f1_f4_assembly_and_tree3.md (Sec 8.1, Table 8.1, Sec 8.5)"
+      ],
+      "suppliers": [
+        "closure/r1_replay/r1_independent_replay_report.md",
+        "closure/r1_replay/r1_pr_rank_audit.json",
+        "neon_tracks/track_03_b1_b3/derivation_package.json",
+        "manuscript/GATE_RESULT.md"
+      ],
+      "status": "CLOSED_CORE_VERIFIED_WITH_DOWNSTREAM_SEAM_AND_STALE_ARTIFACT_DRIFT",
+      "linked_findings": ["PB-M2-B03", "PB-M2-B04", "PB-M2-M01", "PB-M2-M02", "PB-M2-M03", "PB-M2-m03", "PB-M2-C05"]
+    },
+    {
+      "claim_id": "CLM-05",
+      "announced_claim": "R2 (C1-C4) & E11-05 explicitly isolated as OPEN target-calculus serialization interfaces",
+      "manuscript_locations": [
+        "manuscript/main.tex (Abstract)",
+        "manuscript/sections/sec_c1_c9_rotation_and_rigidity.md",
+        "manuscript/sections/sec_e1_e11_geometry_and_spindle.md",
+        "manuscript/sections/sec_f1_f4_assembly_and_tree3.md (Sec 8.5)"
+      ],
+      "suppliers": [
+        "RESEARCH_STATUS.md (codex/transfer-20261206) (65121f26)",
+        "closure/r2_b6_cap_rows/PHASE16_SUMMARY.md & PHASE17_SUMMARY.md (Q2 < 2^602)",
+        "closure/r2_swap_contraction/PHASE3_SUMMARY.md",
+        "closure/r2_compiled_successor/PHASE5_SUMMARY.md",
+        "closure/e11_spindle_cut/PHASE10_SUMMARY.md (P10-2b < 2^964)",
+        "unit-distance-cutoff/tree3-incoming-reconnected-portfolio-price.json (950005c7 / d122008b partial < 2^736)"
+      ],
+      "status": "CLOSURE_SHARDS_HONEST_BUT_MANUSCRIPT_OVERCLAIMS_UNDERLYING_MATH_AND_LEAN_COMPLETENESS",
+      "linked_findings": ["PB-M2-B01", "PB-M2-C06"]
+    }
+  ],
+  "seam_checks": {
+    "a1_formula_identity": {
+      "pc2_exists_u_I_lt_len": 12934,
+      "pc2_exists_u_I_lt_sha256": "6f73d38e1d9caa5ccbcd4e9f24a03f38e90d9848925b2221c3935a4939514822",
+      "pc2_exists_u_I_form_len": 22991,
+      "pc2_exists_u_I_form_sha256": "628023bb62e3ba924311a42c7c446a17fb5f0818447ce8278f9d264608d22eaa",
+      "pc2_exists_u_I_nnf_len": 22991,
+      "pc2_exists_u_I_nnf_sha256": "3d7ade9870f9e643ff425e93eb6e0e2bae2d4e077f7e220cabe5801b058da22e",
+      "r1_b1_03_target_sha256": "71308ec2f3ac7f90602bbd8c28135ae4979e1ab1a3f1f9226b9b3f47587cae55",
+      "r1_b1_03_consequent_sha256": "628023bb62e3ba924311a42c7c446a17fb5f0818447ce8278f9d264608d22eaa",
+      "pc2_matches_r1_consequent_bit_for_bit": true,
+      "pc1_I_sat_matches_pc2_I_sat_arith_mathematically": true,
+      "pc1_pc2_equivalence_proved_in_lean": false,
+      "b2_03_declared_pin_sha256": "77f93c8245a411994a231b09887133c63b076c77acc8d030421ff277bb4f1d9b",
+      "b2_03_declared_pin_language": "lt_language_12935_chars",
+      "b2_03_actual_contraposition_language": "eq_language_22992_chars",
+      "b1_03_to_b2_03_language_match": false
+    },
+    "symbol_length_metrics": {
+      "tower_e_k_consistent": true,
+      "tower_definition": "e_0 = 1, e_{k+1} = 2^(e_k)",
+      "ordCap_consistent": true,
+      "ordCap_definition": "S * 2048 * (C + 6)^3 * (W + 16)",
+      "flat_codec_consistent": true,
+      "flat_codec_definition": "4*L + n + (n - 1) * bitlength(n)",
+      "rw_a3_eq1_2_vs_receipt_one_sided_relation": "ReceiptComposition.oneSidedBound uses (2*N*L + L) matching tree3_raw_prefix_guarded_cut_price.py; Manuscript Eq. (1.2) L_RW^A3 uses (8*N*S + 2*S) (~4x more conservative); oneSidedBound <= L_RW_A3_param proved in Lean",
+      "pc4_dedRWCost_matches_unshared_tree3_rw_bar": false,
+      "pc3_r1_concrete_headroom_covers_actual_r1": false,
+      "actual_r1_receipt": {
+        "S": 2909950679170,
+        "C": 210715,
+        "W": 317387904931840,
+        "ord_lt_power": 154,
+        "rw_lt_power": 980,
+        "flat_lt_power": 982,
+        "audited_pr_rank": 87
+      },
+      "pc3_r1_concrete_headroom_assumed": {
+        "S_lt": "2^42",
+        "C_plus_14_lt": "2^7 (claimed C = 87 — confused PR rank 87 with context C = 210,715)",
+        "W_plus_64_lt": "2^26 (claimed W = 33,308,712 vs actual W = 317,387,904,931,840)",
+        "claimed_rw_lt_power": 630
+      },
+      "closure_receipt_spot_checks": {
+        "P10_2b": {
+          "target_sha256": "f0694ddc1f4b05601bd206e78c3403bb167a7a2bc210afa4b91ba9babab634b4",
+          "S": 20202849120729202532,
+          "C": 10839,
+          "W": 8213835999168,
+          "rw_lt_power": 964,
+          "open_proof_assumptions": 0,
+          "status": "CLEAN"
+        },
+        "Q2": {
+          "head_sha256": "d812e55e11da8960",
+          "S_le": 732942236,
+          "rw_lt_power": 602,
+          "open_proof_assumptions": 0,
+          "status": "CLEAN"
+        },
+        "reconnected_portfolio_950005c7_d122008b": {
+          "head_sha256": "950005c7e90650bdfc6e42b6765009669cc622816f23b7864713c2fb05006832",
+          "native_lines": 20906,
+          "partial_nodes": 4865196501,
+          "partial_context": 16384,
+          "partial_width": 26057247353,
+          "partial_one_sided_lt_power": 736,
+          "scope_note": "Partial subtotal excluding archived physical-model <2^356 indexed ordered ceiling and external reranked five-premise Gram-beta optimizer",
+          "status": "CLEAN_WHEN_SCOPED_AS_PARTIAL"
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "PB-M2-B01",
+      "severity": "BLOCKING",
+      "category": "protocol_b_reporting_and_open_premises",
+      "title": "Manuscript claims underlying R2 & E11-05 mathematical/Lean proofs are verified and asserts ATR_0 |- sigma_6 unconditionally, contradicting RESEARCH_STATUS.md (codex/transfer-20261206) (65121f26) and Protocol B weakest-state reporting",
+      "locations": [
+        "manuscript/main.tex:12",
+        "manuscript/sections/sec_f1_f4_assembly_and_tree3.md:54-65",
+        "manuscript/sections/sec_e1_e11_geometry_and_spindle.md:46-60,96",
+        "manuscript/sections/sec_c1_c9_rotation_and_rigidity.md:83-90",
+        "RESEARCH_STATUS.md (codex/transfer-20261206):3,7,17,27"
+      ],
+      "evidence": "main.tex Abstract states R2 and E11-05 are open only as literal tree3_rw_bar serializations 'whose underlying mathematical proofs and Lean 4 semantics are verified', and Theorem 8.5(i) asserts 'ATR_0 |- sigma_6' unconditionally. In contrast, RESEARCH_STATUS.md (codex/transfer-20261206) (65121f26, Dec 7 2:53 a.m.) reports that 15 four-cycles and 12 five-cycles of the 37 transition cycles remain open as possible accumulating cycles, obtaining the recurrent geometric configuration from longer cycles remains open, the nonordinary spectral invariance condition remains open, and the reranked Gram-beta optimizer + physical compatibility hypotheses remain open. Moreover, under Protocol B all 9 load-bearing steps currently have state 'Argued' (0 Outside reviewed), which is not disclosed in the manuscript abstract/release manifest.",
+      "remediation": "Expose the unresolved analytic/geometric premises as explicit conditions in Theorem 8.5(i) and Section 8.5, remove the blanket claim in main.tex/Section 8.5 that all underlying R2 & E11-05 mathematical/Lean proofs are complete, align with RESEARCH_STATUS.md (65121f26), and surface the weakest Protocol B review state ('Argued') and Protocol C contracts prominently."
+    },
+    {
+      "id": "PB-M2-B02",
+      "severity": "BLOCKING",
+      "category": "formal_lean_assembly_seam",
+      "title": "Five disconnected Protocol C Lean islands (zero cross-agent imports) and ProtocolC/A1Decoder.lean missing from closure/protocol_c_lean/ (origin/main)",
+      "locations": [
+        "closure/protocol_c_lean/ProtocolC/ (origin/main)",
+        "closure/protocol_c_lean/ProtocolC/A1Decoder.lean (present only in local scratch)",
+        "closure/protocol_c_lean/ProtocolC/TargetIFormula.lean",
+        "closure/protocol_c_lean/ProtocolC/FriedmanBridge.lean:700-818"
+      ],
+      "evidence": "PC-1 (A1Decoder.lean) is missing from closure/protocol_c_lean/ProtocolC/ (origin/main). Across the 9 Lean modules on origin/main, PC-2 (TargetCalculus/TargetIFormula), PC-3 (CalculusConversion and ReceiptComposition, not even importing each other), PC-4 (VerifiedReplay/LiveShardChecks), and PC-5 (Tree3Def/PublishedAssumptions/FriedmanBridge) define separate Term/Form/RWProof/tower types with zero cross-island imports. No Lean theorem yet instantiates FriedmanBridge.RWProofSystem with TargetCalculus.RWProof or proves TargetCalculus.I_sat_arith u <-> A1Decoder.I_sat u.",
+      "remediation": "Sync A1Decoder.lean into closure/protocol_c_lean/ProtocolC/ (origin/main) and add a kernel-checked AssemblyBridge.lean proving (1) TargetCalculus.I_sat_arith u <-> A1Decoder.I_sat u, (2) instantiation of FriedmanBridge.RWProofSystem by TargetCalculus.RWProof / rwLen / exists_u_I_form, and (3) end-to-end composition with A1Decoder.a1_decoder_sound."
+    },
+    {
+      "id": "PB-M2-B03",
+      "severity": "BLOCKING",
+      "category": "formula_language_seam_mismatch",
+      "title": "B1-03 -> B2-03 language mismatch: negated_a1_exists_u_I_u pin records 12,935-char <-language (77f93c82) while B1-03 consequent and B2-03 contraposition use 22,991-char =-language (628023bb)",
+      "locations": [
+        "neon_tracks/track_03_b1_b3/price_b1_b3_derivations.py:1255-1266,1299-1302,1390",
+        "neon_tracks/track_03_b1_b3/derivation_package.json (B1-03, B2-03)",
+        "neon_tracks/track_10_e11_f/assemble_f1_f4_tree3.py:471,579",
+        "manuscript/sections/sec_b1_b6_law_and_spectral.md:28"
+      ],
+      "evidence": "B1-03 (71308ec2, 1,024,870 chars) proves G_raw -> exists_u_I_form where exists_u_I_form is the 22,991-char =-language lowered sentence (628023bb). price_b1_b3_derivations.py line 1390 executes prove_b2_03_contraposition(G_raw, a1_ded_ast) on 628023bb (negation is 22,992 chars in =-language). Yet lines 1261-1266, derivation_package.json, assemble_f1_f4_tree3.py:471, and sec_b1_b6:28 declare B2-03's external antecedent pin negated_a1_exists_u_I_u as '!' + exists_u_I_lt (77f93c82, 12,935 chars in <-language), while tree3_direct_witness_order_translation.py is only applied at the F1 exit.",
+      "remediation": "Pin negated_a1_exists_u_I_u inside Track 03 / F1 to the exact =-language negation !exists_u_I_form (22,992 chars, negation of 628023bb) matching B1-03 and prove_b2_03_contraposition bit-for-bit, and keep tree3_direct_witness_order_translation.py explicitly at the =-language (628023bb) <-> <-language (6f73d38e) exit seam."
+    },
+    {
+      "id": "PB-M2-B04",
+      "severity": "BLOCKING",
+      "category": "parameter_and_bound_mismatch",
+      "title": "PC-3 ReceiptComposition.lean::r1_concrete_headroom uses wrong R1 (C, W) parameters (C = 87, W = 33,308,712, <2^630) instead of actual closed R1 (C = 210,715, W = 317,387,904,931,840, <2^980)",
+      "locations": [
+        "closure/protocol_c_lean/ProtocolC/ReceiptComposition.lean:34,1152-1167",
+        "closure/protocol_c_lean/PC3_REPORT.md:113",
+        "closure/r1_replay/r1_independent_replay_report.md:99-105"
+      ],
+      "evidence": "r1_concrete_headroom assumes C + 14 < 2^7 (= 128) and W + 64 < 2^26 (= 67,108,864), commenting 'covering R1's verified closed receipt S = 2,909,950,679,170, C = 87, W = 33,308,712' and proving oneSidedBound < 2^630. Actual verified closed R1 has S = 2,909,950,679,170 (< 2^42), C = 210,715 (< 2^18; 87 was PR rank, not context C), W = 317,387,904,931,840 (< 2^49), and actual oneSidedBound = 980 bits (< 2^980). Thus r1_concrete_headroom's hypotheses are false for actual R1.",
+      "remediation": "Update r1_concrete_headroom to hS : S < 2^42, hC : C + 14 < 2^18, hW : W + 64 < 2^49; oneSidedBound_lt_pow2 then gives 8 + 3*42 + 4*max(20 + 4*49, 9 + 18 + 49) = 998 < 1000, proving oneSidedBound S C W < 2^998 < 2^1000 < tower 5 for actual closed R1."
+    },
+    {
+      "id": "PB-M2-M01",
+      "severity": "MAJOR",
+      "category": "metric_convention_and_placeholder_scope",
+      "title": "PC-4 VerifiedReplay.lean dedRWCost is shared-DAG AST node cost (not unshared tree3_rw_bar ASCII length), and LiveShardChecks Shard 4 uses placeholder f1Formula k plus stale R1 cap 2^64 and 4,564/528 PR-rank metadata",
+      "locations": [
+        "closure/protocol_c_lean/ProtocolC/VerifiedReplay.lean:2335-2368",
+        "closure/protocol_c_lean/export_lean_cert.py:413,462-464,702",
+        "closure/protocol_c_lean/PC4_REPORT.md:94-95"
+      ],
+      "evidence": "VerifiedReplay.dedRWCost sums AST-node sizes over shared DedDAG lines (ignoring unary variable width v(k) = k+2 and tree unsharing), and RWProof.cut adds costs linearly; this is not equivalent to TargetCalculus.rwLen or ReceiptComposition.oneSidedBound. Moreover, export_lean_cert.py encodes F1 obligations as placeholder identities f1Formula k (k + 0 = k) and assigns the R1 node label 'r1_pr_rank_audit_4564_programs' with hardcoded rw_symbols = 1 << 64 instead of actual closed R1's < 2^980 RW bound and audited PR rank 87.",
+      "remediation": "Clarify or rename VerifiedReplay.RWProof / dedRWCost to distinguish shared-DAG deduction cost from unshared tree3_rw_bar ASCII length (or prove an explicit conversion bound into ReceiptComposition.oneSidedBound), and update export_lean_cert.py's R1 node to actual 980-bit RW bound and audited PR rank 87."
+    },
+    {
+      "id": "PB-M2-M02",
+      "severity": "MAJOR",
+      "category": "stale_manifest_artifact_and_path_hygiene",
+      "title": "manuscript/GATE_RESULT.md is from pre-R1-closure snapshot (still says R1 OPEN, lists 5 stale file hashes/sizes, and contains 10 hardcoded local machine paths)",
+      "locations": [
+        "manuscript/GATE_RESULT.md:3,7,17,19,39-47,59,63,68-70",
+        "manuscript/RELEASE_MANIFEST.json:2-19,21-34,51-59,91-99"
+      ],
+      "evidence": "RELEASE_MANIFEST.json (2026-12-07T03:13:15Z, r1-closed-20261206-1913) marks R1 CLOSED and includes manuscript/GATE_RESULT.md. However, GATE_RESULT.md (2026-12-07T02:14:56Z) still marks R1 OPEN, cites pre-R1 raw_assembled_ordered (119b instead of 154b), records stale byte counts/SHA-256s for main.tex (5381 vs 5507), main.pdf (1143856 vs 1144244), manuscript.md (251738 vs 251527), sec_b1_b6, and sec_f1_f4, and contains 10 hardcoded Windows/toolchain paths.",
+      "remediation": "Re-run Gate 1 on the post-R1 snapshot (updating GATE_RESULT.md hashes, R1 status, and 154b ordered count) and strip all hardcoded local paths before updating RELEASE_MANIFEST.json."
+    },
+    {
+      "id": "PB-M2-M03",
+      "severity": "MAJOR",
+      "category": "receipt_metadata_ambiguity",
+      "title": "closure/r1_replay/r1_pr_rank_audit.json reports overall max_rank = 528 (4,564 programs incl. excluded exploratory files) without isolating audited closed R1 PR rank = 87",
+      "locations": [
+        "closure/r1_replay/r1_pr_rank_audit.json:130-137",
+        "closure/r1_replay/r1_independent_replay_report.md:14,127-137"
+      ],
+      "evidence": "r1_pr_rank_audit.json overall summary lists count=4564, max_rank=528 because it scanned the 35 exploratory tree3-r1-original-* files. r1_independent_replay_report.md proved 0 references to those files in the 1,511-module transitive closure of closed R1, giving exact audited max PR rank 87 (bare PR rank 85). Downstream export_lean_cert.py read r1_pr_rank_audit.json and mixed 4,564/528 with R1-closed.",
+      "remediation": "Add explicit closed_r1_reachable (max_rank=87, bare_pr_rank=85) vs exploratory_directory_scan (count=4564, max_rank=528) fields in r1_pr_rank_audit.json."
+    },
+    {
+      "id": "PB-M2-M04",
+      "severity": "MAJOR",
+      "category": "portability_and_path_hygiene",
+      "title": "21 legacy Python scripts in closure/ (origin/main) contain hardcoded local workstation paths",
+      "locations": [
+        "closure/r1_replay (5 scripts)",
+        "closure/r2_b6_cap_rows (3 scripts)",
+        "closure/r2_swap_contraction (2 scripts)",
+        "closure/r2_compiled_successor (8 scripts)",
+        "closure/e11_spindle_cut (3 scripts)"
+      ],
+      "evidence": "Regex scan for hardcoded local paths found 21 scripts across 5 closure shard directories (protocol_c_lean had 0 matches).",
+      "remediation": "Replace hardcoded local paths with repo-relative discovery and environment variable overrides (ASTRA_UDC / HADWIGER_UDC)."
+    },
+    {
+      "id": "PB-M2-M05",
+      "severity": "MAJOR",
+      "category": "protocol_c_clause3_literature_audit",
+      "title": "Manuscript still cites non-peer-reviewed FOM #271-#273 postings, 2007 Aehlig-Beckmann preprint, and unverified JCT-A theorem numbering for Friedman (2001)",
+      "locations": [
+        "manuscript/main.tex:29-51,68-71",
+        "manuscript/sections/sec_a1_a4_foundations_and_calculi.md:38,52,56",
+        "manuscript/sections/sec_r2_a2_size_control_and_startup.md:139-156",
+        "closure/protocol_c_lean/PROTOCOL_C_ASSUMPTIONS.md:18,36,41-46"
+      ],
+      "evidence": "PC-5's Protocol C Clause 3 audit (F-LIT-01, F-LIT-02, F-NONPUB-01) already excluded all FOM postings from Lean axioms, but the manuscript bibliography and Sections 1 & 3.5 have not yet been updated to (1) cite Aehlig-Beckmann (2010, APAL 161(6):711-736), (2) verify the exact Friedman (2001, JCT-A 95:102-144) theorem number against the published PDF, and (3) separate FOM #271-#273 historical commentary from project-proved startup/padding claims.",
+      "remediation": "Apply F-LIT-01, F-LIT-02, and F-NONPUB-01 manuscript edits in main.tex, sec_a1_a4, and sec_r2_a2."
+    },
+    {
+      "id": "PB-M2-m01",
+      "severity": "MINOR",
+      "category": "serialization_hygiene",
+      "title": "manuscript/RELEASE_MANIFEST.json has a UTF-8 BOM (0xEF 0xBB 0xBF)",
+      "locations": [
+        "manuscript/RELEASE_MANIFEST.json:1"
+      ],
+      "evidence": "Standard Python json.loads(path.read_text(encoding='utf-8')) fails with JSONDecodeError due to leading UTF-8 BOM (non-compliant with RFC 8259 Section 8.1).",
+      "remediation": "Re-encode RELEASE_MANIFEST.json as UTF-8 without BOM."
+    },
+    {
+      "id": "PB-M2-m02",
+      "severity": "MINOR",
+      "category": "metric_convention_documentation",
+      "title": "Document 4x factor between Receipt.one_sided() (2*N*L + L) vs Manuscript Eq. (1.2) L_RW^A3 (8*N*S + 2*S), and partial scope of d122008b / 950005c7 (< 2^736)",
+      "locations": [
+        "manuscript/sections/sec_a1_a4_foundations_and_calculi.md:75",
+        "closure/protocol_c_lean/ProtocolC/ReceiptComposition.lean:232-235",
+        "unit-distance-cutoff/tree3-incoming-reconnected-portfolio-price.json"
+      ],
+      "evidence": "Receipt.one_sided() uses (2*N*L + L) while Manuscript Eq. (1.2) uses (8*N*S + 2*S); both are consistent (oneSidedBound <= L_RW_A3_param is formally proved in ReceiptComposition.lean). Likewise, 950005c7 / d122008b's < 2^736 is a partial one-sided subtotal excluding the archived physical-model < 2^356 indexed ordered ceiling and external five_actual optimizer.",
+      "remediation": "Add a brief Symbol-Length Metric Glossary in Section 1.3 / Section 8.2 mapping ordCap, Receipt.one_sided(), L_RW^A3, TargetCalculus.rwLen, flatCodecBound, and partial vs closed receipt totals."
+    },
+    {
+      "id": "PB-M2-m03",
+      "severity": "MINOR",
+      "category": "md_tex_parity",
+      "title": "Minor .md vs .tex wording diff in sec_b1_b6_law_and_spectral Table 4.1 B1-03 row",
+      "locations": [
+        "manuscript/sections/sec_b1_b6_law_and_spectral.md:79",
+        "manuscript/sections/sec_b1_b6_law_and_spectral.tex"
+      ],
+      "evidence": "sec_b1_b6_law_and_spectral.md includes '($< 2^{980}$ ledger)' in the B1-03 Table 4.1 RW column while the .tex file writes only '\\le 981'.",
+      "remediation": "Synchronize the Table 4.1 B1-03 cell between .md and .tex."
+    },
+    {
+      "id": "PB-M2-m04",
+      "severity": "MINOR",
+      "category": "governance_draft_attribution",
+      "title": "Minor agent-label typos in PROTOCOL_B_C_GOVERNANCE_DRAFT.md REVIEW_LEDGER table (LB-01 and LB-07)",
+      "locations": [
+        "closure/protocol_c_lean/PROTOCOL_B_C_GOVERNANCE_DRAFT.md:86,92"
+      ],
+      "evidence": "LB-01 lists A1Decoder.lean as '(in progress, PC-4)' instead of PC-1 (completed in local scratch), and LB-07 lists CalculusConversion.lean as '(PC-2)' instead of PC-3.",
+      "remediation": "Correct LB-01 to PC-1 and LB-07 to PC-3 when promoting the governance draft to repo-root REVIEW_LEDGER.md."
+    },
+    {
+      "id": "PB-M2-C01",
+      "severity": "CLEAN",
+      "category": "a1_formula_serialization",
+      "title": "PC-2 TargetIFormula.lean matches Python tree3_independent_coordinates.py and R1 B1-03 consequent bit-for-bit",
+      "locations": [
+        "closure/protocol_c_lean/ProtocolC/TargetIFormula.lean",
+        "closure/protocol_c_lean/PC2_REPORT.md:71-75",
+        "closure/r1_replay/r1_independent_replay_report.md:79-81"
+      ],
+      "evidence": "Exact byte-length and SHA-256 identity verified for exists_u_I_lt (12,934 chars, 6f73d38e...), exists_u_I_form (22,991 chars, 628023bb..., matching R1 B1-03 consequent inside 71308ec2...), and nnf exists_u_I_form .pos (22,991 chars, 3d7ade98...).",
+      "remediation": "None required."
+    },
+    {
+      "id": "PB-M2-C02",
+      "severity": "CLEAN",
+      "category": "a1_semantics_convention_match",
+      "title": "PC-1 A1Decoder.I_sat and PC-2 TargetIFormula.I_sat_arith match quantifier-for-quantifier and convention-for-convention",
+      "locations": [
+        "closure/protocol_c_lean/ProtocolC/A1Decoder.lean:46-139",
+        "closure/protocol_c_lean/ProtocolC/TargetIFormula.lean:554-660"
+      ],
+      "evidence": "Identical Godel beta divisor 1 + (i+1)*stride = (i+1)*stride + 1, identical power tables, identical flat cell addressing ((i*(m+2)+j)*9+slot), identical Horner recurrence pos + (ep*nneg + b*nfac) = neg + (ep*npos + p*nfac) giving G_0 = q^(m+1) and F_0 = q^m p_i(v/q), identical near-unit-distance inequality 32*(h*q), and identical 128*(h*T) < q.",
+      "remediation": "Formalize the trivial biconditional in AssemblyBridge.lean (tracked under PB-M2-B02)."
+    },
+    {
+      "id": "PB-M2-C03",
+      "severity": "CLEAN",
+      "category": "tower_and_ord_metric_identity",
+      "title": "Exponential tower e_k, iterated exponentiation, ordCap, and flatCodecBound match identically across manuscript and Lean",
+      "locations": [
+        "manuscript/sections/sec_a1_a4_foundations_and_calculi.md:25,78",
+        "manuscript/sections/sec_f1_f4_assembly_and_tree3.md:16",
+        "closure/protocol_c_lean/ProtocolC/CalculusConversion.lean",
+        "closure/protocol_c_lean/ProtocolC/ReceiptComposition.lean",
+        "closure/protocol_c_lean/ProtocolC/VerifiedReplay.lean",
+        "closure/protocol_c_lean/ProtocolC/FriedmanBridge.lean"
+      ],
+      "evidence": "All six locations define e_0 = 1, e_{k+1} = 2^(e_k) identically; ordCap = S*2048*(C+6)^3*(W+16) and flatCodecBound = 4*L + n + (n-1)*bitlength(n) match bit-for-bit between Python and Lean.",
+      "remediation": "None required."
+    },
+    {
+      "id": "PB-M2-C04",
+      "severity": "CLEAN",
+      "category": "manuscript_manifest_and_section_sync",
+      "title": "RELEASE_MANIFEST.json 21/21 file digests and manuscript.md 8/8 section inclusions verified exact",
+      "locations": [
+        "manuscript/RELEASE_MANIFEST.json",
+        "manuscript/manuscript.md",
+        "manuscript/sections/*.md"
+      ],
+      "evidence": "21/21 manifest entries match on-disk bytes and SHA-256 digests (0 mismatches); all 8 sections/*.md files appear verbatim in manuscript.md.",
+      "remediation": "None required (aside from removing BOM in PB-M2-m01 and refreshing stale GATE_RESULT.md in PB-M2-M02)."
+    },
+    {
+      "id": "PB-M2-C05",
+      "severity": "CLEAN",
+      "category": "r1_closed_arithmetic_and_rollup",
+      "title": "Closed R1 (B1-03) replay arithmetic and 99-obligation F2 subtotal rollup verified consistent",
+      "locations": [
+        "closure/r1_replay/r1_independent_replay_report.md",
+        "neon_tracks/track_03_b1_b3/derivation_package.json",
+        "manuscript/sections/sec_f1_f4_assembly_and_tree3.md:20-43"
+      ],
+      "evidence": "n = 2,909,950,679,170, C = 210,715, W = 317,387,904,931,840 -> <2^154 ordered, <2^980 RW, <2^982 flat, max PR rank 87, open_proof_assumptions = 0, preserving max_parameter_bit_length = 992, h = 5, L_subtotal <= e_27 << e_1000 (973 tower levels headroom).",
+      "remediation": "None required."
+    },
+    {
+      "id": "PB-M2-C06",
+      "severity": "CLEAN",
+      "category": "closure_shard_receipts_and_honesty",
+      "title": "Recent R2/E11 closure shards (P10-2b <2^964, Q2 <2^602, d122008b/950005c7 <2^736 partial) are internally consistent and honestly scoped",
+      "locations": [
+        "closure/e11_spindle_cut/PHASE10_SUMMARY.md",
+        "closure/r2_b6_cap_rows/PHASE16_SUMMARY.md",
+        "closure/r2_b6_cap_rows/PHASE17_SUMMARY.md",
+        "closure/r2_swap_contraction/PHASE3_SUMMARY.md",
+        "closure/r2_compiled_successor/PHASE5_SUMMARY.md",
+        "RESEARCH_STATUS.md (codex/transfer-20261206):13-32"
+      ],
+      "evidence": "All checked closure shards report open_proof_assumptions = 0 after composition, explicitly enumerate remaining mathematical/semantic premises (MISS-1..MISS-5 in P10-2b; col 84 totality-only & col 187 conditional extensional-only in Q2; partial subtotal & external five_actual optimizer in 950005c7), and refuse synthetic proxy claims.",
+      "remediation": "None required."
+    },
+    {
+      "id": "PB-M2-C07",
+      "severity": "CLEAN",
+      "category": "lean_kernel_hygiene",
+      "title": "closure/protocol_c_lean (origin/main) has 0 sorry, 0 native_decide, 0 hardcoded paths, and only 2 peer-reviewed published axioms (PA-01, PA-02)",
+      "locations": [
+        "closure/protocol_c_lean/ProtocolC/*.lean",
+        "closure/protocol_c_lean/PROTOCOL_C_ASSUMPTIONS.md"
+      ],
+      "evidence": "All 9 Lean modules in closure/protocol_c_lean/ (origin/main) compile cleanly under Lean v4.30.0-rc2 (Init only) with 0 sorry, 0 native_decide, 0 hardcoded paths, and ONLY kruskal_tree_theorem_1960 and friedman_2001_n4_lower_bound as non-standard axioms (zero FOM mailing-list axioms).",
+      "remediation": "None required."
+    }
+  ]
+}

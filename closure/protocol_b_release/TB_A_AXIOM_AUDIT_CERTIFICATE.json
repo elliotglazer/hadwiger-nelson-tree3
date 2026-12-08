@@ -1,0 +1,1308 @@
+{
+  "schema_version": "tb_a_axiom_audit_certificate_v1",
+  "generated_utc": "2026-12-07T12:57:23Z",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "trust_boundary": "A (Pure Init \u2014 zero Mathlib imports, direct or transitive)",
+  "all_passed": true,
+  "total_tb_a_modules_audited": 39,
+  "total_user_public_theorems_checked": 1993,
+  "total_kernel_theorems_checked": 5220,
+  "standard_only_module_count": 34,
+  "published_axiom_modules": {
+    "kruskal_1960_PA01": [
+      "PublishedAssumptions",
+      "FriedmanBridge",
+      "CombStartup",
+      "ThreeLetterCombBridge",
+      "PureIntegration"
+    ],
+    "friedman_2001_n3_PA02a": [
+      "ThreeLetterCombBridge"
+    ],
+    "friedman_2001_legacy_n4_PA02": [
+      "FriedmanBridge",
+      "CombStartup",
+      "PureIntegration"
+    ]
+  },
+  "forbidden_axiom_hits": 0,
+  "unexpected_axiom_hits": 0,
+  "global_user_theorem_axiom_set_breakdown": {
+    "(none)": 268,
+    "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 5,
+    "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 3,
+    "Classical.choice, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound, Quot.sound, propext": 3,
+    "Classical.choice, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 10,
+    "Classical.choice, ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound, Quot.sound, propext": 1,
+    "Classical.choice, Quot.sound, propext": 266,
+    "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 2,
+    "Quot.sound": 2,
+    "Quot.sound, propext": 1100,
+    "propext": 333
+  },
+  "global_kernel_theorem_axiom_set_breakdown": {
+    "(none)": 2359,
+    "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 5,
+    "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 3,
+    "Classical.choice, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound, Quot.sound, propext": 3,
+    "Classical.choice, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 10,
+    "Classical.choice, ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound, Quot.sound, propext": 1,
+    "Classical.choice, Quot.sound, propext": 343,
+    "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 2,
+    "Quot.sound": 3,
+    "Quot.sound, propext": 1634,
+    "propext": 857
+  },
+  "modules": [
+    {
+      "module": "A2ControlledDescent",
+      "kernel_theorems_checked": 581,
+      "user_public_theorems_checked": 152,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 8,
+        "Classical.choice, Quot.sound, propext": 11,
+        "Quot.sound, propext": 104,
+        "propext": 29
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 170,
+        "Classical.choice, Quot.sound, propext": 19,
+        "Quot.sound, propext": 261,
+        "propext": 131
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.164,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/A2ControlledDescent.lean",
+      "lines": 4052,
+      "sha256": "741de8f9be5efaa410893f9dc9881481945c6eeaab1e511d0a2d0427f615db18",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 22.6
+    },
+    {
+      "module": "AlgebraicPlaneAndPolynomialArith",
+      "kernel_theorems_checked": 108,
+      "user_public_theorems_checked": 52,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "Quot.sound, propext": 48,
+        "propext": 4
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 51,
+        "Quot.sound, propext": 49,
+        "propext": 8
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.595,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/AlgebraicPlaneAndPolynomialArith.lean",
+      "lines": 1197,
+      "sha256": "712fe8875d7408ae57c5ba4ab20da822a3abac44f6e424882c299d3e236fb6d1",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 12.163
+    },
+    {
+      "module": "B4GramPSDArithmetic",
+      "kernel_theorems_checked": 63,
+      "user_public_theorems_checked": 60,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 1,
+        "Classical.choice, Quot.sound, propext": 12,
+        "Quot.sound, propext": 39,
+        "propext": 8
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 4,
+        "Classical.choice, Quot.sound, propext": 12,
+        "Quot.sound, propext": 39,
+        "propext": 8
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.339,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/B4GramPSDArithmetic.lean",
+      "lines": 806,
+      "sha256": "980849a981e989e3bf7107bd1db95a799f13875e6a3aa6c711178a52c2bad52e",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 4.552
+    },
+    {
+      "module": "CalculusConversion",
+      "kernel_theorems_checked": 231,
+      "user_public_theorems_checked": 78,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 18,
+        "Classical.choice, Quot.sound, propext": 7,
+        "Quot.sound, propext": 48,
+        "propext": 5
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 121,
+        "Classical.choice, Quot.sound, propext": 7,
+        "Quot.sound, propext": 49,
+        "propext": 54
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.726,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/CalculusConversion.lean",
+      "lines": 1270,
+      "sha256": "19959423ddd228ae7e2809db6e9fe3ef3328194f40cc2301e8e63b2a07ffc049",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 9.094
+    },
+    {
+      "module": "A4LemmaPool",
+      "kernel_theorems_checked": 44,
+      "user_public_theorems_checked": 37,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 27,
+        "Classical.choice, Quot.sound, propext": 3,
+        "Quot.sound, propext": 6,
+        "propext": 1
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 33,
+        "Classical.choice, Quot.sound, propext": 3,
+        "Quot.sound, propext": 6,
+        "propext": 2
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.341,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/A4LemmaPool.lean",
+      "lines": 417,
+      "sha256": "971c54a2490292a0c2bbba3fe2831ffae2ffcebeb012aa1e29315f8d25dc903f",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 2.747
+    },
+    {
+      "module": "CutEliminationComplexity",
+      "kernel_theorems_checked": 49,
+      "user_public_theorems_checked": 38,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 10,
+        "Classical.choice, Quot.sound, propext": 1,
+        "Quot.sound, propext": 22,
+        "propext": 5
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 20,
+        "Classical.choice, Quot.sound, propext": 1,
+        "Quot.sound, propext": 22,
+        "propext": 6
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.166,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/CutEliminationComplexity.lean",
+      "lines": 501,
+      "sha256": "6573e25fdd799c870f09874e259b0d91f1b018c29b1bd0069b5558e92811eaea",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 2.364
+    },
+    {
+      "module": "DiscreteGraphColoringAndTuran",
+      "kernel_theorems_checked": 52,
+      "user_public_theorems_checked": 40,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 6,
+        "Quot.sound, propext": 31,
+        "propext": 3
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 17,
+        "Quot.sound, propext": 31,
+        "propext": 4
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.016,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/DiscreteGraphColoringAndTuran.lean",
+      "lines": 961,
+      "sha256": "74ce74e73aba644a94f076455ee45ed35180094a8c1346550a65b4bd5503ba15",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 4.37
+    },
+    {
+      "module": "E11DiscreteGridArithmetic",
+      "kernel_theorems_checked": 87,
+      "user_public_theorems_checked": 59,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 6,
+        "Classical.choice, Quot.sound, propext": 7,
+        "Quot.sound, propext": 42,
+        "propext": 4
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 31,
+        "Classical.choice, Quot.sound, propext": 8,
+        "Quot.sound, propext": 42,
+        "propext": 6
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.441,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/E11DiscreteGridArithmetic.lean",
+      "lines": 1250,
+      "sha256": "028b7a53b56b8ff5ee5b416a4000161ebcdc16c5d8c8ca5ee5d752acb3efe1cf",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 7.898
+    },
+    {
+      "module": "FiniteProbabilityAndMomentInequalities",
+      "kernel_theorems_checked": 56,
+      "user_public_theorems_checked": 53,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 4,
+        "Quot.sound, propext": 42,
+        "propext": 7
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 7,
+        "Quot.sound, propext": 42,
+        "propext": 7
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.421,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/FiniteProbabilityAndMomentInequalities.lean",
+      "lines": 1049,
+      "sha256": "3f2761e5613e4333085733cb7b04ddc24530c674264e26554b7923e409f3e0d9",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 5.145
+    },
+    {
+      "module": "FiniteSequenceCodingAndPA",
+      "kernel_theorems_checked": 150,
+      "user_public_theorems_checked": 109,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 3,
+        "Quot.sound, propext": 104,
+        "propext": 2
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 42,
+        "Quot.sound": 1,
+        "Quot.sound, propext": 105,
+        "propext": 2
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.126,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/FiniteSequenceCodingAndPA.lean",
+      "lines": 1216,
+      "sha256": "18393ccf8cf8f16b5d580a2ae93e247bf44b2d9374f0bc714ab70264a8d2e4c8",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 5.184
+    },
+    {
+      "module": "GolombAndDeGreyCores",
+      "kernel_theorems_checked": 36,
+      "user_public_theorems_checked": 32,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 9,
+        "Quot.sound, propext": 9,
+        "propext": 14
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 11,
+        "Quot.sound, propext": 10,
+        "propext": 15
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.926,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/GolombAndDeGreyCores.lean",
+      "lines": 812,
+      "sha256": "122c414e2d7c84a2d1aad6e22677af590d119cfae950de8d6e64aff0fd16e741",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 12.688
+    },
+    {
+      "module": "LinearProgramDualityAndFarkas",
+      "kernel_theorems_checked": 57,
+      "user_public_theorems_checked": 54,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 5,
+        "Quot.sound, propext": 37,
+        "propext": 12
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 8,
+        "Quot.sound, propext": 37,
+        "propext": 12
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.165,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/LinearProgramDualityAndFarkas.lean",
+      "lines": 794,
+      "sha256": "8611a03b50f3d6cccfa571685ce37d3cfa86f8dfb61bdc44c90f383d06db41a1",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 3.266
+    },
+    {
+      "module": "ObligationDAG99",
+      "kernel_theorems_checked": 89,
+      "user_public_theorems_checked": 35,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 12,
+        "Classical.choice, Quot.sound, propext": 2,
+        "Quot.sound, propext": 12,
+        "propext": 9
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 61,
+        "Classical.choice, Quot.sound, propext": 2,
+        "Quot.sound, propext": 12,
+        "propext": 14
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.132,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/ObligationDAG99.lean",
+      "lines": 1154,
+      "sha256": "cce69f5b16582e4f68eaf9d9d142572460bb3f680cd6cd9940f227f2ad67f0c9",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 11.441
+    },
+    {
+      "module": "RationalIntervalArithmetic",
+      "kernel_theorems_checked": 120,
+      "user_public_theorems_checked": 97,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 15,
+        "Quot.sound, propext": 58,
+        "propext": 24
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 33,
+        "Quot.sound, propext": 61,
+        "propext": 26
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.25,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/RationalIntervalArithmetic.lean",
+      "lines": 1345,
+      "sha256": "174306bee247e037d603d4ca742372827927aaffc0d8eb9ba6075ccfffe62aee",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 4.027
+    },
+    {
+      "module": "ReceiptComposition",
+      "kernel_theorems_checked": 151,
+      "user_public_theorems_checked": 75,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 20,
+        "Classical.choice, Quot.sound, propext": 6,
+        "Quot.sound, propext": 42,
+        "propext": 7
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 83,
+        "Classical.choice, Quot.sound, propext": 6,
+        "Quot.sound, propext": 44,
+        "propext": 18
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.858,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/ReceiptComposition.lean",
+      "lines": 1230,
+      "sha256": "e1b4582f54d14baa3e3d79f179afc3a4875da233b982b02b2b06ae8f60a16848",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 9.799
+    },
+    {
+      "module": "SpernerAndCycleCombinatorics",
+      "kernel_theorems_checked": 58,
+      "user_public_theorems_checked": 50,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 10,
+        "Classical.choice, Quot.sound, propext": 3,
+        "Quot.sound, propext": 20,
+        "propext": 17
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 17,
+        "Classical.choice, Quot.sound, propext": 3,
+        "Quot.sound, propext": 20,
+        "propext": 18
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.765,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/SpernerAndCycleCombinatorics.lean",
+      "lines": 818,
+      "sha256": "5eeacf67145f28a9505481f1abbf964e61b394bc83654dc211f8962630e847bd",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 30.835
+    },
+    {
+      "module": "TargetCalculus",
+      "kernel_theorems_checked": 561,
+      "user_public_theorems_checked": 55,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 4,
+        "Classical.choice, Quot.sound, propext": 24,
+        "Quot.sound, propext": 22,
+        "propext": 5
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 283,
+        "Classical.choice, Quot.sound, propext": 24,
+        "Quot.sound, propext": 187,
+        "propext": 67
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.69,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/TargetCalculus.lean",
+      "lines": 2531,
+      "sha256": "a8644fce1f05545a533c2fc365137070261378216c1a3deb3efd059a4b9f39a9",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 15.153
+    },
+    {
+      "module": "AlphaNormalizationNoShadow",
+      "kernel_theorems_checked": 144,
+      "user_public_theorems_checked": 37,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "Quot.sound, propext": 23,
+        "propext": 14
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 95,
+        "Quot.sound, propext": 35,
+        "propext": 14
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.21,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/AlphaNormalizationNoShadow.lean",
+      "lines": 820,
+      "sha256": "e29424de05f8c62931d344413761cf3325220a9c6ddcac2264177998bfd94f1f",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 5.851
+    },
+    {
+      "module": "AlphaNormProofLifting",
+      "kernel_theorems_checked": 279,
+      "user_public_theorems_checked": 87,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 6,
+        "Classical.choice, Quot.sound, propext": 7,
+        "Quot.sound, propext": 41,
+        "propext": 33
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 160,
+        "Classical.choice, Quot.sound, propext": 29,
+        "Quot.sound, propext": 41,
+        "propext": 49
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.75,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/AlphaNormProofLifting.lean",
+      "lines": 2120,
+      "sha256": "3eda363e2ebea40436cecc102e31ca185a18c6938b59456dc18e97ca2c3d2255",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 13.509
+    },
+    {
+      "module": "AlphaInteropRegression3280",
+      "kernel_theorems_checked": 32,
+      "user_public_theorems_checked": 13,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 1,
+        "Classical.choice, Quot.sound, propext": 1,
+        "Quot.sound, propext": 11
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 1,
+        "Classical.choice, Quot.sound, propext": 1,
+        "Quot.sound, propext": 11,
+        "propext": 19
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.279,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/AlphaInteropRegression3280.lean",
+      "lines": 436,
+      "sha256": "b9e6cb4d50a3811dbaf463e2c3ea74a75277eed7daa6fe6fbef801aa164975d2",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 5.245
+    },
+    {
+      "module": "FirstOrderSyntaxAndSubstitution",
+      "kernel_theorems_checked": 164,
+      "user_public_theorems_checked": 57,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "Classical.choice, Quot.sound, propext": 17,
+        "Quot.sound, propext": 27,
+        "propext": 13
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 107,
+        "Classical.choice, Quot.sound, propext": 17,
+        "Quot.sound, propext": 27,
+        "propext": 13
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.377,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/FirstOrderSyntaxAndSubstitution.lean",
+      "lines": 938,
+      "sha256": "f7560347de21070f6f5877a0f6bb51715175bae3fdea825cca70981cd10ff7b8",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 6.514
+    },
+    {
+      "module": "M1FactoredHalt",
+      "kernel_theorems_checked": 184,
+      "user_public_theorems_checked": 59,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 19,
+        "Classical.choice, Quot.sound, propext": 7,
+        "Quot.sound, propext": 29,
+        "propext": 4
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 130,
+        "Classical.choice, Quot.sound, propext": 7,
+        "Quot.sound, propext": 29,
+        "propext": 18
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 4.108,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/M1FactoredHalt.lean",
+      "lines": 1052,
+      "sha256": "5a66fb0e49af59d3911d8134719d12646c5da361c4ab514d71c00128c213b5d9",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 5.906
+    },
+    {
+      "module": "TargetIFormula",
+      "kernel_theorems_checked": 155,
+      "user_public_theorems_checked": 23,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 1,
+        "Classical.choice, Quot.sound, propext": 7,
+        "Quot.sound, propext": 12,
+        "propext": 3
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 80,
+        "Classical.choice, Quot.sound, propext": 7,
+        "Quot.sound, propext": 39,
+        "propext": 29
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.85,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/TargetIFormula.lean",
+      "lines": 1044,
+      "sha256": "18a875aa0ba4d2ee709514ef513122a5728b5e4a5a283fcab792059b0cc3ba5d",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 11.451
+    },
+    {
+      "module": "DirectWitnessOrderTranslation",
+      "kernel_theorems_checked": 163,
+      "user_public_theorems_checked": 47,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 2,
+        "Classical.choice, Quot.sound, propext": 20,
+        "Quot.sound, propext": 25
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 78,
+        "Classical.choice, Quot.sound, propext": 44,
+        "Quot.sound, propext": 41
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.989,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/DirectWitnessOrderTranslation.lean",
+      "lines": 2395,
+      "sha256": "c763f07cd758b260f25af553d528b433f49b9d2460ad5fe216a2c6ca7b543198",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 29.123
+    },
+    {
+      "module": "RWToClosedH0",
+      "kernel_theorems_checked": 255,
+      "user_public_theorems_checked": 89,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 5,
+        "Classical.choice, Quot.sound, propext": 22,
+        "Quot.sound, propext": 25,
+        "propext": 37
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 64,
+        "Classical.choice, Quot.sound, propext": 44,
+        "Quot.sound, propext": 91,
+        "propext": 56
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.931,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/RWToClosedH0.lean",
+      "lines": 2861,
+      "sha256": "50ac159cff0ecb5903f10a35d019aaa9a3778ff638be302dee8870e4e9423bf0",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 32.951
+    },
+    {
+      "module": "Tree3Def",
+      "kernel_theorems_checked": 45,
+      "user_public_theorems_checked": 26,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 5,
+        "Classical.choice, Quot.sound, propext": 6,
+        "Quot.sound, propext": 15
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 23,
+        "Classical.choice, Quot.sound, propext": 6,
+        "Quot.sound, propext": 15,
+        "propext": 1
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 2.878,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/Tree3Def.lean",
+      "lines": 772,
+      "sha256": "13fbb9e8d02d26816736747c95cc1bb45a1d41ae21628b5ae90476fd9f72a82e",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 7.153
+    },
+    {
+      "module": "AuditManifestCert",
+      "kernel_theorems_checked": 43,
+      "user_public_theorems_checked": 14,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 5,
+        "Classical.choice, Quot.sound, propext": 3,
+        "Quot.sound, propext": 6
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 29,
+        "Classical.choice, Quot.sound, propext": 3,
+        "Quot.sound, propext": 6,
+        "propext": 5
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.06,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/AuditManifestCert.lean",
+      "lines": 492,
+      "sha256": "f77b777de2a92517ed883c5317bbe750394a8fc29dec9306728d83fbdd660926",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 2.167
+    },
+    {
+      "module": "PublishedAssumptions",
+      "kernel_theorems_checked": 11,
+      "user_public_theorems_checked": 11,
+      "declared_axioms": [
+        "ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960",
+        "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 1,
+        "Classical.choice, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 10
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 1,
+        "Classical.choice, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 10
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.123,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/PublishedAssumptions.lean",
+      "lines": 368,
+      "sha256": "032fc21a1fa3ee391808e91646be7e474abee32534daa08beadee9ba9e285fc8",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 1.56
+    },
+    {
+      "module": "FriedmanBridge",
+      "kernel_theorems_checked": 70,
+      "user_public_theorems_checked": 54,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound",
+        "ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 15,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 1,
+        "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 2,
+        "Quot.sound, propext": 36
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 27,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 1,
+        "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 2,
+        "Quot.sound, propext": 39,
+        "propext": 1
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.578,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/FriedmanBridge.lean",
+      "lines": 819,
+      "sha256": "e59e13d6507091ac9ec28cc15efe37f3378fdfd7164b0e9bd3b3ea5caeabd13a",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 4.443
+    },
+    {
+      "module": "A2LifetimeRank28",
+      "kernel_theorems_checked": 355,
+      "user_public_theorems_checked": 114,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 17,
+        "Classical.choice, Quot.sound, propext": 8,
+        "Quot.sound, propext": 85,
+        "propext": 4
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 158,
+        "Classical.choice, Quot.sound, propext": 8,
+        "Quot.sound, propext": 151,
+        "propext": 38
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.607,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/A2LifetimeRank28.lean",
+      "lines": 3210,
+      "sha256": "6b51babcfaea4632eedb841fde492c9a4215f729cda06d9215db4b75efc2d806",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 33.669
+    },
+    {
+      "module": "CombStartup",
+      "kernel_theorems_checked": 137,
+      "user_public_theorems_checked": 64,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound",
+        "ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 2,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 1,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 1,
+        "Classical.choice, Quot.sound, propext": 16,
+        "Quot.sound, propext": 36,
+        "propext": 8
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 51,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 1,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 1,
+        "Classical.choice, Quot.sound, propext": 16,
+        "Quot.sound, propext": 46,
+        "propext": 22
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.575,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/CombStartup.lean",
+      "lines": 2073,
+      "sha256": "39ca6b23e3b05ab54d6c3f8c722b067af256306909a520a32315d5c93b2d2b01",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 20.352,
+      "legacy_n4_wrapper_theorems": [
+        "ProtocolC.CombStartup.rw_proof_implies_valid_tree3_seq_witness_discharged",
+        "ProtocolC.CombStartup.rw_proof_implies_witness_lt_TREE3_discharged"
+      ]
+    },
+    {
+      "module": "ThreeLetterCombBridge",
+      "kernel_theorems_checked": 10,
+      "user_public_theorems_checked": 9,
+      "declared_axioms": [
+        "ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960",
+        "ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "Classical.choice, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound, Quot.sound, propext": 3,
+        "Classical.choice, ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound, Quot.sound, propext": 1,
+        "Classical.choice, Quot.sound, propext": 1,
+        "Quot.sound, propext": 4
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 1,
+        "Classical.choice, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound, Quot.sound, propext": 3,
+        "Classical.choice, ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound, Quot.sound, propext": 1,
+        "Classical.choice, Quot.sound, propext": 1,
+        "Quot.sound, propext": 4
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.732,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/ThreeLetterCombBridge.lean",
+      "lines": 245,
+      "sha256": "4b9f33a4fc9b20d0a3dbea56bdaae8cf021671c61df3f7fe66e8158223f7cf97",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 1.461
+    },
+    {
+      "module": "VerifiedReplay",
+      "kernel_theorems_checked": 403,
+      "user_public_theorems_checked": 63,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 8,
+        "Classical.choice, Quot.sound, propext": 20,
+        "Quot.sound": 2,
+        "Quot.sound, propext": 21,
+        "propext": 12
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 236,
+        "Classical.choice, Quot.sound, propext": 20,
+        "Quot.sound": 2,
+        "Quot.sound, propext": 21,
+        "propext": 124
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.288,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/VerifiedReplay.lean",
+      "lines": 2646,
+      "sha256": "b964b3c8d72963dbd6f4b01f66de49bf29d3f01032d64cec164458f8066a25f1",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 15.671
+    },
+    {
+      "module": "LiveShardChecks",
+      "kernel_theorems_checked": 21,
+      "user_public_theorems_checked": 21,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "Classical.choice, Quot.sound, propext": 4,
+        "Quot.sound, propext": 1,
+        "propext": 16
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "Classical.choice, Quot.sound, propext": 4,
+        "Quot.sound, propext": 1,
+        "propext": 16
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.186,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/LiveShardChecks.lean",
+      "lines": 806,
+      "sha256": "d74a4e0447c2a3394d718b7919fcd190a820c0f565637ee48e7ffd17432ec731",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 16.923
+    },
+    {
+      "module": "PureIntegration",
+      "kernel_theorems_checked": 123,
+      "user_public_theorems_checked": 32,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound",
+        "ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 3,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 2,
+        "Classical.choice, Quot.sound, propext": 4,
+        "Quot.sound, propext": 7,
+        "propext": 16
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 84,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960, Quot.sound, propext": 3,
+        "Classical.choice, ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound, Quot.sound, propext": 2,
+        "Classical.choice, Quot.sound, propext": 4,
+        "Quot.sound, propext": 10,
+        "propext": 20
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.059,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/PureIntegration.lean",
+      "lines": 784,
+      "sha256": "2069da821eb606d4d6f2e7964f780d4557ed9448f947a5d99d2520e23a0fbe27",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 2.811
+    },
+    {
+      "module": "RealShardReplay",
+      "kernel_theorems_checked": 25,
+      "user_public_theorems_checked": 19,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 1,
+        "Classical.choice, Quot.sound, propext": 10,
+        "Quot.sound, propext": 2,
+        "propext": 6
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 4,
+        "Classical.choice, Quot.sound, propext": 10,
+        "Quot.sound, propext": 2,
+        "propext": 9
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.526,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/RealShardReplay.lean",
+      "lines": 1288,
+      "sha256": "ee1a1249836a8a50d0828f3a45d07e8429acc7be2e0f39eabc39ea1afe52cb48",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 22.409
+    },
+    {
+      "module": "SHA256Cert",
+      "kernel_theorems_checked": 26,
+      "user_public_theorems_checked": 20,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "Classical.choice, Quot.sound, propext": 18,
+        "Quot.sound, propext": 1,
+        "propext": 1
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 2,
+        "Classical.choice, Quot.sound, propext": 18,
+        "Quot.sound, propext": 1,
+        "propext": 5
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.317,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/SHA256Cert.lean",
+      "lines": 739,
+      "sha256": "5247e93ee58b22b38f92b77651f73f57e24689124abcfbdb5f5283be15053ae1",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 41.355
+    },
+    {
+      "module": "TargetFormulaSHA256Full",
+      "kernel_theorems_checked": 15,
+      "user_public_theorems_checked": 6,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "Classical.choice, Quot.sound, propext": 5,
+        "propext": 1
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 3,
+        "Classical.choice, Quot.sound, propext": 5,
+        "propext": 7
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.36,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/TargetFormulaSHA256Full.lean",
+      "lines": 1221,
+      "sha256": "32288b1ed68d434f7de73c40a5c9fa2b38555ae3731d17a721ad2654efcf2633",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 43.971
+    },
+    {
+      "module": "WKLAndFiniteColoring",
+      "kernel_theorems_checked": 67,
+      "user_public_theorems_checked": 52,
+      "declared_axioms": [],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "user_theorem_axiom_set_breakdown": {
+        "(none)": 22,
+        "Classical.choice, Quot.sound, propext": 14,
+        "Quot.sound, propext": 7,
+        "propext": 9
+      },
+      "all_kernel_theorem_axiom_set_breakdown": {
+        "(none)": 33,
+        "Classical.choice, Quot.sound, propext": 14,
+        "Quot.sound, propext": 7,
+        "propext": 13
+      },
+      "forbidden_hits": [],
+      "unexpected_hits": [],
+      "passed": true,
+      "elapsed_sec": 3.021,
+      "rel_path": "closure/protocol_c_lean/ProtocolC/WKLAndFiniteColoring.lean",
+      "lines": 805,
+      "sha256": "3d5d11eab87ffa105a9678924c7bbaaf7c65f73891551554eb04f8e743bdc5d0",
+      "olean_source": "temp_overlay_compile_j1",
+      "compile_sec": 2.514
+    }
+  ],
+  "allowlist_policy": {
+    "standard_kernel_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "published_n3_axioms": [
+      "ProtocolC.PublishedAssumptions.kruskal_tree_theorem_1960",
+      "ProtocolC.PublishedAssumptions.friedman_2001_n3_lower_bound",
+      "ProtocolC.ThreeLetterCombBridge.friedman_2001_n3_lower_bound"
+    ],
+    "legacy_n4_axiom_allowed_on_legacy_bridge_wrappers_only": "ProtocolC.PublishedAssumptions.friedman_2001_n4_lower_bound",
+    "comb_startup_legacy_n4_wrapper_note": "62/64 user public theorems in CombStartup (including comb_startup_and_padding_contract) use strictly standard Lean axioms ONLY; only its 2 legacy FriedmanBridge wrapper theorems ['ProtocolC.CombStartup.rw_proof_implies_valid_tree3_seq_witness_discharged', 'ProtocolC.CombStartup.rw_proof_implies_witness_lt_TREE3_discharged'] transitively reference friedman_2001_n4_lower_bound, and are superseded for all d <= 7197 by ThreeLetterCombBridge (n(3)-only)."
+  }
+}

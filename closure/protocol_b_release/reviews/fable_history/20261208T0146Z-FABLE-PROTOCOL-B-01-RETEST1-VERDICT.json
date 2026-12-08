@@ -1,0 +1,68 @@
+{
+  "verdict": "REJECT",
+  "summary": "Edition 2 Protocol B Retest 1 of the paper proof at main 5426be8ca7901b6d9a5b3fa7844b9ba094443639 (request relay c632962), one commit after 53435364. Verified at the pin: main.pdf SHA-256 0832bec2...1463 (82 pages, no unresolved references), manifest 21/21, Stage 1 closure digest 1ade7b37...6e71 unchanged (51 modules, 5 comment-only), strict gate exit 2 with A1/A2/B/C PASS and Gate D OPEN (3 blockers), 56/56 tests, 14/14 gate mutations rejected, no .lean file changed, no reviewer-directed text in the diff. Read the diff of the .tex sources, status documents, gate script and test. Re-derived the rewritten Lemmas 4.6(2), 4.7, 5.1(1), 5.2(2), 5.3(1), 5.7, 5.11(2), 7.1, the bridge in 7.6(i) and the identity in Theorem 7.10(i) and found them correct. Checked Theorem 8.3(ii) and (iii) against TargetCalculus.lean and Lemma 7.3(iii) numerically on 604,800 cases. Dispositions: FABLE-015, 016, 019, 020 and 022 RESOLVED; FABLE-017 and FABLE-018 OPEN; FABLE-021 OPEN on one citation. New findings: FABLE-023 (BLOCKING) and FABLE-024 (NON_BLOCKING). REJECT because prior findings remain open and there is a new blocking finding. Theorem 8.3 still asserts its four size parameters without derivation, and steps that the main theorem depends on in Sections 5 and 7 have no proof. The Stage 1 ACCEPT at c406de11 is unaffected. Lean was not run in this round.",
+  "findings": [
+    {
+      "id": "FABLE-023",
+      "severity": "BLOCKING",
+      "location": "manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:142",
+      "summary": "Steps that the main theorem depends on are still stated without proof. (a) manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:303 and :326 take the base case of the tower induction, that the pair law of the trivial factor gives C no mass, from the remark that beta is purely wild. beta(C) = 0 does not give this without an argument from rotation invariance (a point mass at a discontinuous character is a counterexample without invariance). The statement is true and the argument is short; the report gives it. (b) manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:142, elimination of bare 5-cycles, is one sentence whose terms (antipodal contacts, closed essential diagonal supports, finite 4-row exclusion) are undefined. (c) Line 143, elimination of bare 4-cycles, asserts one-sided arcsine inequalities and a limiting-velocity formula without deriving them, and line 150 gives the remaining steps of parts (i) to (iv) as a list of topics. (d) Lines 157 and 165 settle the recurring 4-cycle and 5-cycle cases by an exhaustion over 729 words whose rules (legal, failing parity) are not stated. (e) Line 66 proves Lemma 7.2(iii) in one sentence, and Lemma 7.6(i) uses it at line 148. At 53435364 steps (b) to (d) pointed to Lean modules; this pin removes the pointers and adds no argument. Lemma 7.6 and Lemma 7.7 with Theorems 7.8 and 7.10 are both needed for the contradiction."
+    },
+    {
+      "id": "FABLE-024",
+      "severity": "NON_BLOCKING",
+      "location": "manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:92",
+      "summary": "Smaller errors and stale values. (1) manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:92: the displayed first-order formula for F_j has its phase off by 2/6 of a turn; numerically the stated formula errs by about 0.318|h| and holds with j+2 in place of j. The constants at :95 to :98 are asserted; they held in my grid check, but the distortion bound does not follow from F' >= 1+|h|/8 alone. (2) manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:230 and :250 use basic clopen cylinders with indicators in the algebra A; X is connected and A consists of continuous functions. (3) manuscript/RELEASE_MANIFEST.json:143 still records the length bound as 2^342, and lines 23 to 30 list FABLE-015 to FABLE-022 under remediated_errata before any retest. (4) The new Remark 8.4 shifts the numbering: in the PDF the TREE(3) theorem is 8.5, the corollary 8.6 and the calibration 8.7, but README.md:5, RESEARCH_STATUS.md:7, closure/protocol_b_release/release_docs/PROJECT.md:13 and :33 and closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:23 and :28 still say Theorem 8.4, Corollary 8.5 and Theorem 8.5. (5) closure/protocol_b_release/release_docs/PROJECT.md:23 and closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:23 say the legacy n(4) axiom is used only in MainTheorem.lean; in my Stage 1 kernel log 20 audited theorems in five modules use it (MainTheorem 7, PureIntegration 5, StandardMathlibStatement 3, FriedmanBridge 3, CombStartup 2). (6) closure/FORMALIZATION_ROADMAP_MM0.md:5 says standard axioms only for a list that includes actual, which has no axioms receipt, and line 6 calls the paper proof gap-free. (7) manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:27 calls the two geometric arguments independent refutations; they are the two branches of the case split at manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:3 and both are needed. (8) manuscript/sections/sec_b1_b6_law_and_spectral.tex:57: the height bounds in the proof of Lemma 4.2(2) are quoted without derivation and read literally give a weaker constant than claimed; the claimed bound follows from the Liouville inequality. (9) manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:49 ends with undefined terms (greedy box selection, full-roster cover), and I found no use of Lemma 5.2(1). (10) manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:303 and :326 cite Lemma 5.7(3) for what is part (c) of that lemma. (11) RESEARCH_STATUS.md:46 and :52: the commit removes the word open from three technical phrases in the B6 text (open event, first open reading, two open sums), while the same paragraphs keep open observables and open-average readings."
+    }
+  ],
+  "prior_finding_dispositions": [
+    {
+      "id": "FABLE-015",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:108-110",
+      "rationale": "The ledger now has rows for FABLE-013, FABLE-014 and FABLE-015 at lines 108 to 110. Part (b) was fixed at 53435364, and my mutation D (open Nat Lean in) still fails Gate B at this pin."
+    },
+    {
+      "id": "FABLE-016",
+      "status": "RESOLVED",
+      "diff_citation": "README.md:5; RESEARCH_STATUS.md:5; closure/protocol_b_release/release_docs/PROJECT.md:4-5,12; closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:5,22-23,119; closure/protocol_b_release/verify_protocol_c_release_gate.py:1391-1450; closure/protocol_b_release/test_gate_b_and_d_hardening.py:679",
+      "rationale": "The status documents, ledger and gate no longer contradict the manuscript. Each records the paper proof as argued on paper and not yet outside reviewed, the abstract labels it the same way (manuscript/main.tex:16), and the gate exits 2 with three blockers including OPEN-OUTSIDE-REVIEW. The premise check now clears on a declared sentence in PROJECT.md and RESEARCH_STATUS.md, so it tests agreement between documents and gives no assurance about the mathematics. Whether the declaration is true is the subject of FABLE-017, FABLE-018 and FABLE-023. README.md and RESEARCH_STATUS.md are maintained by Codex (README.md:23); the commit rewrites both and says at README.md:25 that the owner authorised it. The shared relay codex/neon-relay at edcb7585 has no note about the change."
+    },
+    {
+      "id": "FABLE-017",
+      "status": "OPEN",
+      "diff_citation": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:47-103",
+      "rationale": "Fixed: the arithmetic-only Lean citation, the compiler route, the word verified, the w_loc <= 64 line and the roadmap's 2^286 are gone; item (v) at line 83 says no Lean term or CutDAG exists; item (ii), the additive cut-chain bound, is correct against closure/protocol_c_lean/ProtocolC/TargetCalculus.lean:2016-2018 and :2120-2123; item (iii) is correct against :2020-2053 and :2172-2176. Not fixed: the theorem still asserts its counts. Line 78 sets M <= 2^14, W <= 2^20, W_seq <= 2^27 and N_j <= 2^27 in one sentence, on the ground that the constants of the mathematics are small integers, with no lemma list, formal statement or step count. The bounds the paper derives for parts are above the figure asserted for the whole: manuscript/sections/sec_b1_b6_law_and_spectral.tex:78-89 (B1 to B3 RW length below 2^981), manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:118-129 (C1 to C4 below 2^992) and :357, :362, :363 (local widths 2^28 to 2^31 against W_seq <= 2^27), manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:169 (E5 to E10 below 2^90) and :213 (E1 to E11 below 2^120), against 2^80 for the whole proof. Remark 8.4 calls the rollup historical, but item (iv) at lines 73 and 74 lists those same theorems as blocks M2 and M3. Section 3, item 4 of the reviewer prompt requires a length bound to be coupled to an explicit typed RWProof and never to decoupled parameters; F-COST-01 and F-COST-02 (closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:80-81) record formal counterexamples to decoupled accounting and manuscript/RELEASE_MANIFEST.json:7 still lists them as open."
+    },
+    {
+      "id": "FABLE-018",
+      "status": "OPEN",
+      "diff_citation": "manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:183,198-206; manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:207",
+      "rationale": "Most of the list is fixed, and I re-derived the new arguments: Lemma 4.6(2) (manuscript/sections/sec_b1_b6_law_and_spectral.tex:131-161), Lemma 4.7(2) (:176, :197), Lemma 5.1(1) (manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:10, :24-43), Lemma 5.2(1) (:49, :64), Lemma 5.7 (:175-208), Lemma 5.11(2) (:313-323), Lemma 7.3(iii) (manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:76-102), Lemma 7.6(i) (:140, :148), Lemma 7.7(i) (:156, :163). Lemmas 4.1, 4.2 and 5.1(2) no longer rest on scripts. The four ACA_0 claims now have arguments (manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:90; manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:24-40, :64, :133). Still open: Theorem 7.10(i) now defines C and H and its identity is right, but the seven sites z_v are never stated (line 183 calls them nominal), so the margin H - C^2 >= 666/10^6 at line 206, obtained by an unshown interval evaluation, cannot be checked. Line 207 of the assembly section still calls Sections 4 to 8 a complete, self-contained proof with zero open mathematical hypotheses while the steps in FABLE-023 have no proof."
+    },
+    {
+      "id": "FABLE-019",
+      "status": "RESOLVED",
+      "diff_citation": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:18,211; manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:329-330; manuscript/sections/sec_e1_e11_geometry_and_spindle.tex:223; manuscript/main.tex:16",
+      "rationale": "The four passages now describe the Lean results as semantic checks of named statements and state the four limits: no combined R2 theorem, no graph endpoint, no axioms receipt for actual with 49 native_decide modules in the R2 closure, and that a Mathlib proof is not an ACA_0 derivation. The module count is 487 throughout the manuscript. codex/transfer-20261206 is still at 5dbd6ad4. A leftover in the roadmap is item (6) of FABLE-024."
+    },
+    {
+      "id": "FABLE-020",
+      "status": "RESOLVED",
+      "diff_citation": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:150,198,210; manuscript/main.tex:14,16; manuscript/sections/sec_a1_a4_foundations_and_calculi.tex:50; manuscript/sections/sec_r2_a2_size_control_and_startup.tex:246",
+      "rationale": "The proof of the TREE(3) theorem now cites UnconditionalMathlibEndToEnd.lean line 164, which in my Stage 1 kernel log depends on Kruskal and n(3) only, and the text says the closure declares three axioms of which the headline theorems use two. MainTheorem.lean no longer appears in the manuscript."
+    },
+    {
+      "id": "FABLE-021",
+      "status": "OPEN",
+      "diff_citation": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:16,27,72",
+      "rationale": "Fixed: the Simpson IV.2.2 and III.6 citations are gone; Yu (1993) and Brown, Giusto and Simpson (2002) are added with the right volume, pages and DOI (manuscript/main.tex:148, :160), which I checked against the publishers' records; the density theorem is now proved in Lemma 7.1. Not fixed: lines 16, 27 and 72 still cite Yu (1994) for one-dimensional dyadic differentiation. That paper supplies the L1 framework and the convergence theorems. The paper's own Lemma 7.1 argument proves the differentiation step, so cite the lemma."
+    },
+    {
+      "id": "FABLE-022",
+      "status": "RESOLVED",
+      "diff_citation": "manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:31-33,108; manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:10; manuscript/sections/sec_a1_a4_foundations_and_calculi.tex:14; closure/protocol_b_release/release_docs/PROJECT.md:19; closure/FORMALIZATION_ROADMAP_MM0.md:6,117,160",
+      "rationale": "The display now reads 16(32 + 12 + 49 - 3010/32)n^2 = -17n^2, which is right. Both passages now say the BI rule subsumes the Sigma^1_1 induction and no longer call the schemes equivalent. lowerLt 41 is cited to TargetIFormula.lean and TargetFormulaSHA256Full.lean. The roadmap no longer gives 2^286."
+    }
+  ]
+}

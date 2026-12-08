@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\input{preamble}
+
+\title{An Ordinary $\mathrm{TREE}(3)$ Upper Bound for a Finite Six-Chromatic Unit-Distance Graph on $(\mathbb{R}_{\mathrm{alg}})^2$ via Proof-Theoretic Extraction and Lean~4-Verified $\mathsf{ACA}_0 + \Pi^1_2\text{-BI}$ Bridge}
+\author{Hadwiger--Nelson Quantitative Extraction Collaboration}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove an unconditional upper bound strictly below ordinary $\mathrm{TREE}(3)$ on the vertex count, all algebraic coordinate degrees, and all absolute coefficients of the primitive integer minimal polynomials of a finite six-chromatic unit-distance graph $G' \subset (\mathbb{R}_{\mathrm{alg}})^2$, adapting and extracting a quantitative finite bound from OpenAI's proof that the Euclidean plane is not five-colourable~\cite{openai2026}. In particular, there exists a finite unit-distance graph $G' \subset (\mathbb{R}_{\mathrm{alg}})^2$ with $\chi(G') = 6$, $|V(G')| < \mathrm{TREE}(3)$, $\max_i \deg(z_i) < \mathrm{TREE}(3)$, and $\mathrm{ht}(p_{\min}) < \mathrm{TREE}(3)$ (Theorem~\ref{thm:f3_tree3}); as an immediate corollary, letting $A \subset \mathbb{R}_{\mathrm{alg}}$ denote the set of real algebraic numbers whose primitive integer minimal polynomial has degree and maximum absolute coefficient strictly below $\mathrm{TREE}(3)$, the induced unit-distance subgraph $G(A^2)$ satisfies $\chi(G(A^2)) \in \{6, 7\}$ (Corollary~\ref{cor:f3_algebraic_plane_subgraph}).
+
+The proof combines two tightly integrated layers. First, we establish an Edition~2 Protocol~B mathematical proof that $\mathsf{ACA}_0 + \text{natural-order }\Pi^1_2\text{-BI}$ along $(\mathbb{N}, <)$ proves the pinned $\Sigma^0_1$ direct-witness arithmetic sentence $\exists u\, I(u)$ ($12{,}934$ $<$-language characters, SHA-256 \texttt{6f73d38e...}; $22{,}991$ lowered $=$-language characters via \texttt{lowerLt~41} over $113$ atomic $<$-inequalities, SHA-256 \texttt{628023bb...}; NNF \texttt{3d7ade98...}) via Sections~4--8 (\texttt{B1--B6}, \texttt{C1--C9}, \texttt{D1--D4}, \texttt{E1--E11}, closing both branches of the \texttt{IsolatedOn} dichotomy via bare-cycle elimination and Moser-spindle placement). Every analytic, measure-theoretic, and ergodic ingredient is discharged inside $\mathsf{ACA}_0$ (direct convex splitting on $X$, separable $L^2$ orthogonal projection, Riesz representation, $\sigma$-compact $F_\sigma$ coset coordinates, continuous tent-kernel barycentres, $2\mathrm{D}$ Vitali $5\times$ square density, and $1\mathrm{D}$ $1$-Lipschitz dyadic differentiation), with natural-order $\Pi^1_2\text{-BI}$ on $(\mathbb{N}, <)$ localized solely to the variable-length $t$-stage \texttt{C4--C9} tower (Theorem~\ref{thm:f1_closure}). Directly from the literal constructors and length function of \texttt{TargetCalculus.RWProof}, Lemma~\ref{lem:f1_f4_tower_step}(ii) proves an exact $\mathsf{LK}_2^{\mathrm{BI}} \to \mathsf{TargetCalculus.RWProof}$ simulation ($\le 6\nu$ rules per step, $\le 4 W_{\mathrm{seq}} + 64$ characters per rule), and Theorem~\ref{thm:f2_tower} (\emph{Argued}) proves the existence of a closed, zero-shadowing, \texttt{checkDomain}-passing \texttt{TargetCalculus.RWProof} of literal unshared length $L_{\mathrm{full}} = \mathrm{rwLen}(p) \le \mathrm{tower}(1000) = e_{1000}$ via bounded-depth macro unfolding with relational Cantor pairing and an additive \texttt{RWProof.cut}-spine bound; a schematic macro-shape size model over $54$ acyclic definition shapes (\texttt{D01--D54}, both number and set sorts, depth $\le 9$, arithmetical \texttt{BI} kernel shape \texttt{D41} of schema length $24{,}192$) and $76$ lemma shapes (\texttt{L01--L76}, $38{,}714$ estimated $\mathsf{LK}_2^{\mathrm{BI}}$ steps, with DAG arithmetic and invariants checked by \texttt{closure/\allowbreak protocol\_b\_release/\allowbreak verify\_theorem\_8\_3\_inventory.py}) yields conservative size-model estimates of $< 2^{70}$ for the baseline model (including Section~1 Theorem~1.5(5)'s $247$ PR axioms), $< 2^{107} \ll 2^{65536} = e_5 \ll e_{1000}$ under a $16\times$-per-layer worst-case unfolding envelope ($W \le 2^{37}$, $\nu \le 2^{32}$, $K_j \le 2^{20}$ steps/lemma), and $< 2^{982} < 2^{1000} \ll e_5 \ll e_{1000}$ even under full legacy Track~03 \texttt{R1} replacement ($> 995$ exponential tower levels of slack below $e_{1000}$). Second, we apply our standalone, zero-contract Stage~1 Protocol~C Lean~4 extraction theorem (\texttt{ProtocolC/\allowbreak UnconditionalMathlibEndToEnd.lean}, line~164, and \texttt{ProtocolC/\allowbreak AlgebraicPlaneSubgraphCorollary.lean}, commit \texttt{c406de11}; backed by \texttt{ProtocolC/\allowbreak A2ControlledDescent.lean}, \texttt{ProtocolC/\allowbreak A2Discharged.lean}, \texttt{ProtocolC/\allowbreak A2LifetimeRank28.lean}, \texttt{ProtocolC/\allowbreak CombStartup.lean}, and \texttt{ProtocolC/\allowbreak ThreeLetterCombBridge.lean}), which proves $H_0 \to H_1 \to H_2$ Buchholz ordinal descent $< \varphi_2(0) < \Gamma_0$ and three-label comb-startup padding strictly below Friedman's peer-reviewed bound $n(3) > A_{7198}(158386)$ for all PR ranks $d \le 7197$, depending solely on the two peer-reviewed axioms Kruskal~\cite{kruskal1960} and Friedman's $n(3)$ bound~\cite{friedman2001}. Theorem~\ref{thm:f4_rm} also calibrates qualitative $\sigma_6$ in $\mathsf{ATR}_0$ ($\Gamma_0$) against quantitative extraction in $\mathsf{ACA}_0 + \Pi^1_2\text{-BI}$ ($\theta(\Omega^\omega)$), abstaining from any unprovability claim in $\mathsf{ATR}_0$.
+
+Under Edition~2 Protocol~B/C reporting discipline, the verification status is partitioned transparently into three tiers: (a)~the Stage~1 Protocol~C Lean~4 extraction bridge ($51$-module closure \texttt{1ade7b37...} at \texttt{c406de11}, declaring three allowlisted peer-reviewed axioms---Kruskal~\cite{kruskal1960}, Friedman $n(3)$~\cite{friedman2001}, and legacy Friedman $n(4)$~\cite{friedman2001}---with the primary headline extraction theorems depending solely on the first two) is \emph{Outside reviewed} (\texttt{ACCEPT} at \texttt{88ab11a8}); (b)~independent Lean~4 + Mathlib semantic checks on \texttt{codex/transfer-20261206} at \texttt{5dbd6ad4} check named individual statements (\texttt{Tree3W8OriginalSubtraction.source}, \texttt{Tree3D4C9ForcedSuccessor.forced}, and \texttt{Tree3GramC8OriginalSuccessor.actual} as three separate theorems with matching types, alongside $487$ clean local geometric modules with $0$ \texttt{sorry}, $0$ \texttt{axiom}, and $0$ \texttt{native\_decide} including \texttt{E8BareSquareObstruction.no\_path} and \texttt{Tree3D4FiniteLevelObstruction.finite\_obstruction}, subject to the four factual limits detailed in Section~\ref{subsec:f_open_boundaries}); (c)~the unconditional Protocol~B mathematical proof (Sections~4--8, including Theorems~\ref{thm:f1_closure}, \ref{thm:f2_tower}, \ref{thm:f3_tree3}, \ref{thm:f4_rm} and Corollary~\ref{cor:f3_algebraic_plane_subgraph}) is currently \emph{Argued} pending independent Protocol~B outside review; and (d)~Protocol~C Gate~D---constructing a literal closed \texttt{TargetCalculus.RWProof} term for \texttt{exists\_u\_I\_form} inside Lean~4---remains open machine-checked formalization (Protocol~C Gate~D) and is not required for the Protocol~B paper theorem.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\input{sections/sec_a1_a4_foundations_and_calculi}
+\input{sections/sec_r1_a2_local_correctness}
+\input{sections/sec_r2_a2_size_control_and_startup}
+\input{sections/sec_b1_b6_law_and_spectral}
+\input{sections/sec_c1_c9_rotation_and_rigidity}
+\input{sections/sec_d1_d4_modulus_and_masks}
+\input{sections/sec_e1_e11_geometry_and_spindle}
+\input{sections/sec_f1_f4_assembly_and_tree3}
+
+\begin{thebibliography}{99}
+
+\bibitem{kruskal1960}
+J.~B.~Kruskal,
+\emph{Well-Quasi-Ordering, the Tree Theorem, and Vazsonyi's Conjecture},
+Transactions of the American Mathematical Society \textbf{95}(2) (1960), 210--225,
+doi:\texttt{10.1090/S0002-9947-1960-0111704-1}.
+
+\bibitem{friedman2001}
+H.~M.~Friedman,
+\emph{Long Finite Sequences},
+Journal of Combinatorial Theory, Series~A \textbf{95}(1) (2001), 102--144,
+doi:\texttt{10.1006/jcta.2000.3154}.
+
+\bibitem{friedman2000notes}
+H.~M.~Friedman,
+\emph{Enormous Integers in Real Life},
+Unpublished lecture notes (June 2000 / November 2001), Section~8 (Theorem~8.4 for $n(4)$; cited for historical context only, not as a peer-reviewed axiom).
+
+\bibitem{fom271}
+H.~M.~Friedman,
+\emph{271:Clarification of Smith Article},
+FOM Mailing List Posting \#271 (22 March 2006; unreviewed historical note, not a peer-reviewed axiom),
+\url{https://fomarchive.ugent.be/2006-March/010244.html}.
+
+\bibitem{fom272}
+H.~M.~Friedman,
+\emph{272:Sigma01/optimal},
+FOM Mailing List Posting \#272 (24 March 2006; unreviewed historical note; comb-startup lemmas independently proved and repaired in Section~3.5 and \texttt{ProtocolC/CombStartup.lean}),
+\url{https://fomarchive.ugent.be/2006-March/010260.html}.
+
+\bibitem{fom273}
+H.~M.~Friedman,
+\emph{273:Sigma01/optimal/size},
+FOM Mailing List Posting \#273 (28 March 2006; unreviewed historical note, not a peer-reviewed axiom),
+\url{https://fomarchive.ugent.be/2006-March/010279.html}.
+
+\bibitem{fom273reply}
+H.~M.~Friedman,
+\emph{271:Clarification of Smith Article} (reply of 29 March 2006),
+FOM Mailing List Posting in thread \#271 (29 March 2006; unreviewed historical note, not a peer-reviewed axiom),
+\url{https://fomarchive.ugent.be/2006-March/010292.html}.
+
+\bibitem{buchholz1991}
+W.~Buchholz,
+\emph{Notation Systems for Infinitary Derivations},
+Archive for Mathematical Logic \textbf{30}(5--6) (1991), 277--296,
+doi:\texttt{10.1007/BF01621472}.
+
+\bibitem{rw1993}
+M.~Rathjen and A.~Weiermann,
+\emph{Proof-Theoretic Investigations on Kruskal's Theorem},
+Annals of Pure and Applied Logic \textbf{60}(1) (1993), 49--88,
+doi:\texttt{10.1016/0168-0072(93)90192-G}.
+
+\bibitem{ar2012}
+B.~Afshari and M.~Rathjen,
+\emph{Reverse Mathematics and Well-Ordering Principles: A Pilot Study},
+Annals of Pure and Applied Logic \textbf{160}(3) (2009), 231--237, and
+\emph{Ordinal analysis and the infinite Ramsey theorem},
+Lecture Notes in Computer Science \textbf{7318} (2012), 1--10,
+doi:\texttt{10.1007/978-3-642-30870-3\_1}.
+
+\bibitem{ab2010}
+K.~Aehlig and A.~Beckmann,
+\emph{On the Computational Complexity of Cut-Reduction},
+Annals of Pure and Applied Logic \textbf{161}(6) (2010), 711--736,
+doi:\texttt{10.1016/j.apal.2009.08.002} (superseding arXiv:0712.1499).
+
+\bibitem{gallier1991}
+J.~H.~Gallier,
+\emph{What's So Special About Kruskal's Theorem and the Ordinal $\Gamma_0$? A Survey of Some Results in Proof Theory},
+Annals of Pure and Applied Logic \textbf{53}(3) (1991), 199--260,
+doi:\texttt{10.1016/0168-0072(91)90022-E}.
+
+\bibitem{openai2026}
+OpenAI,
+\emph{The Euclidean plane is not five-colorable},
+23 September 2026 (released 6 October 2026; unreviewed preprint and source proof adapted for quantitative extraction in this project; bundled source archive \texttt{unit\_distance\_extraction\_handoff\_2026-11-28.zip}, member \texttt{sources/openai/build\_snapshot/main.tex}, SHA-256 \texttt{d18d92cb...}; not used as a Lean~4 axiom).
+
+\bibitem{degrey2018}
+A.~D.~N.~J.~de~Grey,
+\emph{The Chromatic Number of the Plane Is at Least 5},
+Geombinatorics \textbf{28}(1) (2018), 18--31 (arXiv:1804.02385).
+
+\bibitem{exooismailescu2020}
+G.~Exoo and D.~Ismailescu,
+\emph{The Chromatic Number of the Plane Is at Least 5---A New Proof},
+Discrete \& Computational Geometry \textbf{64}(1) (2020), 216--226,
+doi:\texttt{10.1007/s00454-019-00058-1} (arXiv:1805.00157).
+
+\bibitem{mosermoser1961}
+L.~Moser and W.~Moser,
+\emph{Solution to Problem 10},
+Canadian Mathematical Bulletin \textbf{4}(2) (1961), 187--189.
+
+\bibitem{sperner1928}
+E.~Sperner,
+\emph{Neuer Beweis f\"ur die Invarianz der Dimensionszahl und des Gebietes},
+Abhandlungen aus dem Mathematischen Seminar der Universit\"at Hamburg \textbf{6} (1928), 265--272.
+
+\bibitem{besicovitch1945}
+A.~S.~Besicovitch,
+\emph{A General Form of the Covering Principle and Relative Differentiation of Additive Functions, I--II},
+Proceedings of the Cambridge Philosophical Society \textbf{41} (1945), 103--110; \textbf{42} (1946), 1--10.
+
+\bibitem{simpson2009}
+S.~G.~Simpson,
+\emph{Subsystems of Second Order Arithmetic}, 2nd ed.,
+Cambridge University Press, Cambridge (2009).
+
+\bibitem{yusimpson1990}
+X.~Yu and S.~G.~Simpson,
+\emph{Measure Theory and Weak K\"onig's Lemma},
+Archive for Mathematical Logic \textbf{30}(3) (1990), 171--180,
+doi:\texttt{10.1007/BF01621469}.
+
+\bibitem{yu1993}
+X.~Yu,
+\emph{Riesz Representation Theorem, Borel Measures and Subsystems of Second-Order Arithmetic},
+Annals of Pure and Applied Logic \textbf{59}(1) (1993), 65--78,
+doi:\texttt{10.1016/0168-0072(93)90232-3}.
+
+\bibitem{yu1994}
+X.~Yu,
+\emph{Lebesgue Convergence Theorems and Reverse Mathematics},
+Mathematical Logic Quarterly \textbf{40}(1) (1994), 1--13,
+doi:\texttt{10.1002/malq.19940400102}.
+
+\bibitem{bgs2002}
+D.~K.~Brown, M.~Giusto, and S.~G.~Simpson,
+\emph{Vitali's Theorem and WWKL},
+Archive for Mathematical Logic \textbf{41}(2) (2002), 191--206,
+doi:\texttt{10.1007/s001530100100}.
+
+\bibitem{avigadsimic2006}
+J.~Avigad and K.~Simic,
+\emph{Fundamental Notions of Analysis in Subsystems of Second-Order Arithmetic},
+Annals of Pure and Applied Logic \textbf{139}(1--3) (2006), 138--184,
+doi:\texttt{10.1016/j.apal.2005.03.004}.
+
+\end{thebibliography}
+
+\end{document}

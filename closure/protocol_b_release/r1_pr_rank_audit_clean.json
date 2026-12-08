@@ -1,0 +1,167 @@
+{
+  "audit_id": "PB-M2-M03-CLEAN-R1-PR-RANK",
+  "purpose": "Cleanly separate audited closed R1 (B1-03) PR rank (87) from unreferenced exploratory tree3-r1-original-* files (max_rank = 528)",
+  "closed_r1_output_head": {
+    "file": "tree3-r1-closed-raw-g-to-a1-head.json",
+    "file_sha256": "7639fced319a454084f934d142addef40584c518c68c1ffdfd2719a94208ef2a",
+    "external_pr_ranks_count": 0,
+    "price_file": "tree3-r1-closed-raw-g-to-a1-price.json",
+    "price_file_sha256": "05d2b53c119c54c40767404a06ecd75c43885162531b3503f383cd3f9a7f3ac6",
+    "open_proof_assumptions": 0,
+    "sequent_nodes_le": 2909950679170,
+    "context": 210715,
+    "width": 317387904931840,
+    "rw_lt_power": 980
+  },
+  "closed_r1_reachable": {
+    "audited_max_pr_rank": 87,
+    "bare_pr_function_max_rank": 85,
+    "graph_name_predicate_max_rank": 87,
+    "ast_cross_check_passed": "25/25",
+    "transitive_closure_module_count": 1511,
+    "exploratory_r1_original_module_refs": 0,
+    "exploratory_r1_original_string_refs": 0,
+    "bare_catalogues": [
+      {
+        "label": "G_raw core (235)",
+        "count": 235,
+        "max_rank": 55,
+        "max_rec_depth": 6,
+        "max_comp_depth": 45,
+        "max_ops": 216,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p2.0;r1.1.6;p3.2;c3.7.8;r2.5.9;c2.4.10;c3.0.8;r2.5.1"
+      },
+      {
+        "label": "layout('horner') (265)",
+        "count": 265,
+        "max_rank": 55,
+        "max_rec_depth": 6,
+        "max_comp_depth": 45,
+        "max_ops": 216,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p2.0;r1.1.6;p3.2;c3.7.8;r2.5.9;c2.4.10;c3.0.8;r2.5.1"
+      },
+      {
+        "label": "layout('bernstein') bare PR functions (945)",
+        "count": 945,
+        "max_rank": 85,
+        "max_rec_depth": 7,
+        "max_comp_depth": 71,
+        "max_ops": 312,
+        "witness_prefix": "z1;p1.0;s1;p3.2;c3.2.3;r2.1.4;p3.0;c3.5.3.6;r2.0.7;c1.2.0;c3.8.3.6;r2.9.10;c1.2."
+      }
+    ],
+    "reachable_tree3_raw_heads_with_ranks": 14,
+    "reachable_tree3_r1_non_original_heads_with_ranks": 0,
+    "top_reachable_rank_maps": [
+      {
+        "label": "tree3-raw-reader-schedule-extension.json",
+        "count": 1087,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 1087
+      },
+      {
+        "label": "tree3-raw-bernstein-private-extension-five-head.json",
+        "count": 993,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 993
+      },
+      {
+        "label": "tree3-raw-bernstein-private-extension-equality-head.json",
+        "count": 969,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 969
+      },
+      {
+        "label": "tree3-raw-bernstein-private-extension-head.json",
+        "count": 969,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 969
+      },
+      {
+        "label": "tree3-raw-reader-cantor-head-common-head.json",
+        "count": 954,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 954
+      },
+      {
+        "label": "tree3-raw-reader-cantor-tail-common-head.json",
+        "count": 954,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 954
+      },
+      {
+        "label": "tree3-raw-reader-common-extension.json",
+        "count": 954,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 954
+      },
+      {
+        "label": "tree3-raw-reader-component-common-head.json",
+        "count": 954,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 954
+      },
+      {
+        "label": "tree3-raw-reader-component-head.json",
+        "count": 952,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 952
+      },
+      {
+        "label": "tree3-raw-reader-cantor-head-head.json",
+        "count": 949,
+        "max_rank": 87,
+        "max_rec_depth": 7,
+        "max_comp_depth": 73,
+        "max_ops": 314,
+        "witness_prefix": "s1;z0;c0.0.1;z2;r1.2.3;p1.0;p3.2;c3.0.6;r2.5.7;p2.0;r1.1.9;c3.10.6;r2.5.11;p2.1;",
+        "n_ranks": 949
+      }
+    ]
+  },
+  "exploratory_directory_scan_excluded": {
+    "referenced_by_closed_r1": false,
+    "exclusion_proof": "0 modules and 0 string references in transitive import closure of all 20 upstream + 13 downstream + 6 archive closed-R1 root scripts",
+    "file_prefix": "tree3-r1-original-*.json",
+    "heads_with_ranks_count": 35,
+    "max_rank_exploratory_only": 528,
+    "note": "Do NOT report exploratory_max (528) as closed R1 PR rank; closed R1 audited max PR rank is 87."
+  },
+  "unique_serialized_pr_programs_evaluated": 4246
+}

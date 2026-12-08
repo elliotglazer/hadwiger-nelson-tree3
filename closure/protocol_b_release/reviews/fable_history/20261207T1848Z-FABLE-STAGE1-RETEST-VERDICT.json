@@ -1,0 +1,80 @@
+{
+  "verdict": "REJECT",
+  "summary": "Stage 1 retest by Fable (Anthropic) of elliotglazer/hadwiger at the remediation pin f666d78cb203890374c9365208e85c45e4ae5fef, against the Stage 1 review of 983465d2. Checks run by the reviewer: release gate at the pin exits 2 (Gates A1/A2/B/C PASS, files=798, lean_files=128, stmt_hash_mismatch=0, manifest=21/21, Gate D OPEN with 3 computed blockers); 40/40 tests pass (15+6+19); the 51-module import closure of the 14 Stage 1 targets is unchanged from 983465d2 except for comments and docstrings in 3 files (digest of the comment-stripped closure 1ade7b37... at both commits; toolchain, manifest and lakefile unchanged), so the kernel results of the 983465d2 run carry over; Lean was not rerun at the pin. The seven Gate B mutations of FABLE-005 now fail the gate; six new variants still pass. The OpenAI citation is present in main.tex, the section sources and the 68-page PDF; the five bibliography titles are corrected. Astra's transfer evidence index verifies (31 of 31 entries by blob, size and SHA-256). Astra's all-constants sweep table agrees with the reviewer's 776 #print axioms results on all 776; the sweep itself is Astra's internal run and was not rerun by the reviewer. No reviewer-directed text was found in the diff; the documents keep the state Argued and Gate D open. Dispositions: FABLE-001 (blocking), 002, 004, 006, 007, 010 and 011 RESOLVED; FABLE-003, 005, 008 and 009 are partly fixed and remain OPEN, each with a short list of remaining lines; one new NON_BLOCKING finding FABLE-012. REJECT follows from the open prior findings under the Edition 2 rules. No blocking finding remains and no defect was found in the Lean bridge.",
+  "findings": [
+    {
+      "id": "FABLE-012",
+      "severity": "NON_BLOCKING",
+      "location": "closure/protocol_b_release/verify_protocol_c_release_gate.py:906",
+      "summary": "Gate D's new positive path is not robust. (a) parse_print_axioms_output accepts the endpoint if any line of stdout says it 'does not depend on any axioms', and otherwise reads only the first 'depends on axioms' line: with a genuine line listing a custom axiom plus one injected line it returns True (reproduced by calling the function; whether an imported module can print such a line, for example from an initialize block, was not tested because the reviewer has no Lean). (b) The check file (lines 891-904) only states the existential; it does not pass the endpoint through the bridge theorem, and its statement is elaborated in an environment that the endpoint module controls (instances, notation, macros). (c) TERMINAL_BRIDGE_ALLOWED_AXIOMS (line 878) is defined and never used, so --strict-release does not kernel-check the axioms of the bridge theorems. (d) _check_outside_review_verdicts (line 1045) trusts verdict JSON files in the repository without binding them to the reviewer's posted originals. No endpoint exists, Gate D reports OPEN, and nothing is currently overclaimed. Fix before Stage 2: require exactly one result line for the target, apply the bridge to the endpoint in the check, print and check the bridge theorem's axioms, and record the SHA-256 and relay commit of each reviewer verdict."
+    }
+  ],
+  "prior_finding_dispositions": [
+    {
+      "id": "FABLE-001",
+      "status": "RESOLVED",
+      "diff_citation": "manuscript/main.tex:102",
+      "rationale": "\\bibitem{openai2026} added at main.tex:102-105; the abstract (main.tex:12) and Section 4 (sec_b1_b6_law_and_spectral.tex:3) state that the arguments adapt OpenAI's proof; the rebuilt 68-page PDF cites it as [13] in the abstract, Section 4, Lemma 4.1 and the bibliography. SRC-11 added (REVIEW_LEDGER.md:47); F-LIT-03 corrected in REVIEW_LEDGER.md:71, closure_CORRECTIONS.md:103, BLIND_DEPENDENCY_RECONSTRUCTION.md:31, PROTOCOL_C_ASSUMPTIONS.md:39 and MANUSCRIPT_ERRATA_PATCH_PLAN.md:7. The quoted archive digest d18d92cb... was confirmed. Note: blind_dependency_inventory.json has no entry for the OpenAI source."
+    },
+    {
+      "id": "FABLE-002",
+      "status": "RESOLVED",
+      "diff_citation": "manuscript/main.tex:48",
+      "rationale": "The five titles are corrected at main.tex:48, :54, :60, :66 and :86 and appear corrected in the PDF as entries [4] to [7] and [10]. REVIEW_LEDGER.md:41 and :72 record the correction."
+    },
+    {
+      "id": "FABLE-003",
+      "status": "OPEN",
+      "diff_citation": "closure/protocol_b_release/release_docs/PROJECT.md:5",
+      "rationale": "Mostly fixed: file, module and line counts in PROJECT.md and REVIEW_LEDGER.md equal the gate output at the pin (798, 128 Lean files, 159,075 lines, manifest 21/21, 68 pages); closure_ARTIFACT-INDEX.md lists all 127 modules with matching hash prefixes; PROTOCOL_C_GATE_SNAPSHOT.md equals a fresh snapshot up to row order; PB_GATE22_LIVE_AUDIT_REPORT.md covers the modules that were missing. Still out of date at the pin: the documents state as_of = c216c092 and report 38/38 tests and 13/13 hardening tests (PROJECT.md:5; REVIEW_LEDGER.md:24, :61, :100, :107), while the pin has 40 tests, 15 of them in the hardening suite, and a changed Gate D. The audit figure of 10,495 filtered theorems was not checked by the reviewer."
+    },
+    {
+      "id": "FABLE-004",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/verify_protocol_c_release_gate.py:1107",
+      "rationale": "OPEN_RELEASE_GATES is gone; evaluate_gate_d (line 1107) computes three blockers and --strict-release returns 0 only when none is open (line 1520). At the pin it returns 2 with OPEN-CLOSED-ENDPOINT, OPEN-MATHEMATICAL-PREMISES and OPEN-OUTSIDE-REVIEW. The endpoint check needs a Lean run and reports OPEN when the file or lake is missing. The stale A2-wiring, n(4) and two-contract texts are gone from main.tex:12 and release_docs/AGENTS.md. Two of the three checks read prose and files written by the project, and the positive path has never run on a real endpoint; see FABLE-012."
+    },
+    {
+      "id": "FABLE-005",
+      "status": "OPEN",
+      "diff_citation": "closure/protocol_b_release/verify_protocol_c_release_gate.py:316",
+      "rationale": "The seven original mutations now fail Gate B, the allowlist is keyed by path, the scan is recursive and the three statements are pinned by SHA-256. Six further variants still pass with exit 0: (8) an allowlisted axiom continued after a blank line, for example a trailing '∧ False', because _extract_statement_slice (line 316) stops at the first blank line; (12) the same after a comment line; (9) 'decide (native := true)'; (10) 'bv_decide'; (11) an axiom added by addDecl inside run_cmd; (13) an axiom placed after a quoted name that contains '--', which desynchronises the lexer. The reviewer could not compile these variants. --run-kernel-audit is optional and is not implied by --strict-release, so the release decision can still rest on the lexical scan alone."
+    },
+    {
+      "id": "FABLE-006",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/release_docs/PROJECT.md:54",
+      "rationale": "PROJECT.md:54 now says that ci_workflows/ holds staged templates not installed under .github/workflows, that commits are pushed directly, and that cross-family review runs through the relay branches. REVIEW_LEDGER.md:5 and :24 use matching wording."
+    },
+    {
+      "id": "FABLE-007",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:11",
+      "rationale": "REVIEW_LEDGER.md:11, PB_GATE22_LIVE_AUDIT_REPORT.md:64 and sec_f1_f4_assembly_and_tree3.tex:127 name branch codex/transfer-20261206, index commit 926a816b and evidence commit cb577b04. The reviewer verified the index: 31 of 31 entries match by blob, size and SHA-256, and it covers all 28 file names that were absent from main. The new row REVIEW_LEDGER.md:95 names branch, commits and paths for four further files, which exist at 9551be75. PB_GATE21_LIVE_AUDIT_REPORT.md is kept unchanged as a dated report and still uses the old phrase."
+    },
+    {
+      "id": "FABLE-008",
+      "status": "OPEN",
+      "diff_citation": "closure/protocol_c_lean/ProtocolC/UnconditionalMathlibEndToEnd.lean:15",
+      "rationale": "Fixed where cited: the module note at UnconditionalMathlibEndToEnd.lean:15-19, the docstrings at :148 and :208, and A2Discharged.lean:5687. The same wording remains, with no scope note, at A2Discharged.lean:5668, UnconditionalCutDAGToTree3.lean:2, :507, :533, :586, :672 and :677, and UnconditionalAlphaCutDAGMathlib.lean:7. These are comment-only edits."
+    },
+    {
+      "id": "FABLE-009",
+      "status": "OPEN",
+      "diff_citation": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:3",
+      "rationale": "Fixed at sec_f1_f4_assembly_and_tree3.tex:3, :8 and :90. Three sentences in the same section still call R2 and E11-05 'open serialization interfaces': lines 10, 38 and 63, with copies at sec_f1_f4_assembly_and_tree3.md:8, :20, :29, manuscript.md:912, :924, :933 and in the PDF. The Stage 1 report cited only three of the six occurrences."
+    },
+    {
+      "id": "FABLE-010",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:25",
+      "rationale": "Rows LB-11 to LB-14 at REVIEW_LEDGER.md:25-28 cover HadwigerNelsonClassicalBounds, SemanticGlue, TargetFormulaSHA256Full and AlgebraicPlaneSubgraphCorollary, each in state Argued."
+    },
+    {
+      "id": "FABLE-011",
+      "status": "RESOLVED",
+      "diff_citation": "closure/protocol_c_lean/ProtocolC/ThreeLetterCombBridge.lean:37",
+      "rationale": "The docstring at ThreeLetterCombBridge.lean:37-41 now records Theorem 6.8 for the 8 October 1998 preprint, a secondary citation of 6.9, and that the journal text has not been read. That is an accurate record and asserts nothing unverified. The reviewer again could not open the journal article. Two secondary sources give Theorem 6.9 for this bound: C. Taylor, 'True But Not Provable' (2013), Theorem 5.7, whose reference is the JCT-A article, and Vielhaber et al., arXiv:2303.02855, in a section on Friedman's 2001 paper. Confirm against the journal PDF when someone has access."
+    }
+  ]
+}

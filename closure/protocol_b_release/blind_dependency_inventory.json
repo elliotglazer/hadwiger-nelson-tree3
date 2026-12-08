@@ -1,0 +1,669 @@
+{
+  "milestone_check": "PB-M1",
+  "protocol_standard": "Protocol_B (Framework Edition 2, Nov 13, 2026) \u2014 Blind Dependency Reconstruction & Protocol_C Clause 3 Literature Audit",
+  "methodology": {
+    "phase_1_blind_inputs": [
+      "manuscript/sections/sec_a1_a4_foundations_and_calculi.md",
+      "manuscript/sections/sec_r1_a2_local_correctness.md",
+      "manuscript/sections/sec_r2_a2_size_control_and_startup.md",
+      "manuscript/sections/sec_b1_b6_law_and_spectral.md",
+      "manuscript/sections/sec_c1_c9_rotation_and_rigidity.md",
+      "manuscript/sections/sec_d1_d4_modulus_and_masks.md",
+      "manuscript/sections/sec_e1_e11_geometry_and_spindle.md",
+      "manuscript/sections/sec_f1_f4_assembly_and_tree3.md"
+    ],
+    "phase_1_withheld_until_phase_3": [
+      "protocol_c_lean/PROTOCOL_C_ASSUMPTIONS.md",
+      "protocol_c_lean/PROTOCOL_B_C_GOVERNANCE_DRAFT.md"
+    ],
+    "phase_2_method": "Independent web bibliographic verification of every cited paper, preprint, FOM posting, theorem number, journal issue/pages, and hierarchy normalization.",
+    "phase_3_reconciliation_targets": [
+      "protocol_c_lean/PROTOCOL_C_ASSUMPTIONS.md",
+      "protocol_c_lean/PROTOCOL_B_C_GOVERNANCE_DRAFT.md"
+    ]
+  },
+  "phase_1_and_2_cited_and_implicit_literature": [
+    {
+      "id": "EXT-01",
+      "manuscript_citation": "[Friedman 2006, FOM #272; Long Finite Sequences, Theorem 8.4]",
+      "locations": [
+        "sec_r2_a2_size_control_and_startup.md:139,147"
+      ],
+      "verified_published_source": "H. M. Friedman, 'Long Finite Sequences', Journal of Combinatorial Theory, Series A, Vol. 95, No. 1 (July 2001), pp. 102-144.",
+      "secondary_unreviewed_source_conflated": "H. M. Friedman, 'Enormous Integers in Real Life' (unpublished lecture notes, June 2000), Section 8, Theorem 8.4 ('n(4) > A...A(1), where there are A(187196) A's'); and FOM #272 (Mar 24, 2006).",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": true,
+      "hypotheses_and_normalizations": "4-letter alphabet block-bad sequences avoiding x_i...x_{2i} <=_subseq x_j...x_{2j} (1 <= i < j <= floor(n/2)); Ackermann hierarchy A_1(t)=2t, A_{k+1}(t)=A_k^t(1), B(t)=A_t(t); only corollary n(4) > B^5(1) is consumed by Lemma 3.10 / Theorem 3.11.",
+      "finding_id": "F-LIT-01",
+      "status": "CITATION_THEOREM_NUMBER_MISMATCH_RESOLVED",
+      "notes": "Theorem 8.4 is verbatim from Friedman's June 2000 lecture notes 'Enormous Integers in Real Life', NOT Theorem 8.4 of the published JCT-A 95(1) (2001) paper (which has Sections 1-6). Normalization A_1(t)=2t, A_{k+1}(t)=A_k^t(1), B(t)=A_t(t) matches Friedman's definition exactly; B(1)=2, B(2)=4, A_3(t)=e_t, A_4(3)=65536, B(4)=e_{65536} verified."
+    },
+    {
+      "id": "EXT-02",
+      "manuscript_citation": "Implicit in TREE(3) / finite Kruskal tree embeddings (uncited in sections/*.md)",
+      "locations": [
+        "sec_r2_a2_size_control_and_startup.md:3,19,151-162",
+        "sec_f1_f4_assembly_and_tree3.md:47-50"
+      ],
+      "verified_published_source": "J. B. Kruskal, 'Well-quasi-ordering, the tree theorem, and Vazsonyi's conjecture', Transactions of the American Mathematical Society, Vol. 95, No. 2 (May 1960), pp. 210-225.",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": true,
+      "hypotheses_and_normalizations": "Finite rooted trees labeled from a WQO (Fin k, =) are WQO under label-preserving, inf-preserving homeomorphic embedding; combined with Konig's lemma yields finite TREE(k).",
+      "finding_id": null,
+      "status": "VERIFIED_IMPLICIT_IN_MANUSCRIPT_EXPLICIT_IN_PA01",
+      "notes": "Not explicitly cited by author/year inside sections/*.md despite defining TREE(3); properly declared as PA-01 in PROTOCOL_C_ASSUMPTIONS.md. Recommend adding explicit Kruskal (1960) citation to Section 3.5."
+    },
+    {
+      "id": "EXT-03",
+      "manuscript_citation": "[Gallier 1991]",
+      "locations": [
+        "sec_a1_a4_foundations_and_calculi.md:34",
+        "sec_r1_a2_local_correctness.md:3,86",
+        "sec_r2_a2_size_control_and_startup.md:19"
+      ],
+      "verified_published_source": "J. H. Gallier, 'What's so special about Kruskal's theorem and the ordinal Gamma_0? A survey of some results in proof theory', Annals of Pure and Applied Logic, Vol. 53, Issue 3 (1991), pp. 199-260.",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": true,
+      "hypotheses_and_normalizations": "Normal-form binary Veblen ordinal trees below Gamma_0 and order-reflection into finite unlabelled rooted trees under homeomorphic embedding (consumed for alpha < phi_2(0) < Gamma_0 with vertex bound V(alpha) <= 2N(alpha) - 1).",
+      "finding_id": null,
+      "status": "VERIFIED_LOAD_BEARING_VIA_CONTRACT",
+      "notes": "Load-bearing for T-1 (converts strict Veblen descent into bad unlabelled tree sequence); currently encapsulated inside A2ControlledDescentContract rather than formalized or declared in PublishedAssumptions.lean."
+    },
+    {
+      "id": "EXT-04",
+      "manuscript_citation": "[Rathjen--Weiermann 1993] / [Rathjen-Weiermann 1993]",
+      "locations": [
+        "sec_a1_a4_foundations_and_calculi.md:3",
+        "sec_r1_a2_local_correctness.md:3",
+        "sec_r2_a2_size_control_and_startup.md:180",
+        "sec_f1_f4_assembly_and_tree3.md:52-58"
+      ],
+      "verified_published_source": "M. Rathjen and A. Weiermann, 'Proof-theoretic investigations on Kruskal's theorem', Annals of Pure and Applied Logic, Vol. 60, Issue 1 (1993), pp. 49-88.",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": false,
+      "load_bearing_for_T2": true,
+      "hypotheses_and_normalizations": "One-sided bar-induction calculus design and proof-theoretic ordinal varphi / theta(Omega^omega) (small Veblen ordinal) for Kruskal's theorem and ACA_0 + Pi^1_2-BI.",
+      "finding_id": "F-CONV-01c",
+      "status": "VERIFIED_WITH_NOTATION_NOTE",
+      "notes": "sec_f1_f4 uses theta(Omega^omega) (small Veblen ordinal) while sec_r2:180 writes theta_{Omega_omega}(0); standardize collapsing-function notation across Sections 3 and 8."
+    },
+    {
+      "id": "EXT-05",
+      "manuscript_citation": "[Buchholz 1991]",
+      "locations": [
+        "sec_a1_a4_foundations_and_calculi.md:34",
+        "sec_r1_a2_local_correctness.md:3"
+      ],
+      "verified_published_source": "W. Buchholz, 'Notation systems for infinitary derivations', Archive for Mathematical Logic, Vol. 30, Issue 5-6 (1991), pp. 277-296 (DOI: 10.1007/bf01621472).",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": false,
+      "hypotheses_and_normalizations": "Operator-controlled infinitary derivation methodology; Section 2 proves LC and descent directly without quoting Buchholz as an axiom.",
+      "finding_id": "F-CONV-01e",
+      "status": "VERIFIED_MINOR_ISSUE_NOTE",
+      "notes": "PROTOCOL_C_ASSUMPTIONS.md lists 'Issue 5'; actual printed issue is 'Issue 5-6'."
+    },
+    {
+      "id": "EXT-06",
+      "manuscript_citation": "[Aehlig--Beckmann 2007]",
+      "locations": [
+        "sec_a1_a4_foundations_and_calculi.md:34"
+      ],
+      "verified_published_source": "K. Aehlig and A. Beckmann, 'On the computational complexity of cut-reduction', Annals of Pure and Applied Logic, Vol. 161, Issue 6 (March 2010), pp. 711-736 (Dec 2007 preprint: arXiv:0712.1499 / Swansea CSR15-2007).",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": false,
+      "hypotheses_and_normalizations": "Background cut-reduction complexity methodology; not used as an axiom.",
+      "finding_id": "F-LIT-02",
+      "status": "PREPRINT_YEAR_MISMATCH_RESOLVED",
+      "notes": "Manuscript cites the 2007 preprint year; update to final published 2010 APAL edition."
+    },
+    {
+      "id": "EXT-07",
+      "manuscript_citation": "[Afshari--Rathjen 2012]",
+      "locations": [
+        "sec_a1_a4_foundations_and_calculi.md:34"
+      ],
+      "verified_published_source": "B. Afshari and M. Rathjen, 'Ordinal analysis and the infinite Ramsey theorem', Lecture Notes in Computer Science, Vol. 7318 (Springer, CiE 2012), pp. 1-10.",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": false,
+      "hypotheses_and_normalizations": "Background ordinal-analysis reference; not load-bearing.",
+      "finding_id": null,
+      "status": "VERIFIED"
+    },
+    {
+      "id": "EXT-08",
+      "manuscript_citation": "[Friedman FOM #271, #272, #273, #273 Reply] (March 2006)",
+      "locations": [
+        "sec_a1_a4_foundations_and_calculi.md:20,38",
+        "sec_r2_a2_size_control_and_startup.md:3,139,147,156"
+      ],
+      "verified_published_source": "NONE (unreviewed FOM mailing-list postings: #271 'Clarification of Smith Article', #272 'Sigma01/optimal', #273 'Sigma01/optimal/size', #273 Reply, March 2006). Nearest peer-reviewed works by Friedman cover separate components only: JCT-A 95(1):102-144 (2001) for n(k) and 'Internal finite tree embeddings', ASL Lecture Notes in Logic Vol. 15 (2002), pp. 60-91.",
+      "peer_reviewed": false,
+      "load_bearing_for_T1": false,
+      "hypotheses_and_normalizations": "No peer-reviewed paper covers the FOM #271-#273 TREE(3) / 14+5*floor(n(4)/2) comb startup or Sigma^0_1 least-witness theorem. Section 3.5 repairs FOM #272 Lemmas 1(ii)-(iii) & 3-4 self-containedly (exposed as CombStartupAndPaddingContract in Lean). Secondary factored M_I cross-check in sec_a1_a4:20 still invokes FOM #273.",
+      "finding_id": "F-LIT-04",
+      "status": "UNREVIEWED_SOURCE_CONFIRMED_NO_PEER_REVIEWED_EQUIVALENT"
+    },
+    {
+      "id": "EXT-09",
+      "manuscript_citation": "[de Grey--Exoo--Isbell 2018]",
+      "locations": [
+        "sec_b1_b6_law_and_spectral.md:7"
+      ],
+      "verified_published_source": "TWO SEPARATE PAPERS, BOTH PROVING chi(R^2) >= 5 (NOT >= 6): (1) A. D. N. J. de Grey, 'The chromatic number of the plane is at least 5', Geombinatorics 28 (2018), pp. 18-31 (arXiv:1804.02385); (2) G. Exoo and D. Ismailescu, 'The chromatic number of the plane is at least 5 - a new proof', Discrete & Computational Geometry 64 (2020), pp. 216-226 (arXiv:1805.00157).",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": false,
+      "hypotheses_and_normalizations": "Three errors in one citation: (1) author surname 'Isbell' (J. R. Isbell, 1950 chi <= 7) confused with 'Ismailescu'; (2) conflates two separate papers into a nonexistent 3-author paper; (3) cites chi >= 5 papers on a clause defining non-5-colourability (chi >= 6).",
+      "finding_id": "F-LIT-03",
+      "status": "NEW_CITATION_ERROR_MISSED_BY_PROJECT_AUDIT",
+      "fable_001_addendum": "PB-GATE-04 erroneously deleted OpenAI (2026) while fixing the Isbell/Ismailescu garble; restored in 43804efe as \\bibitem{openai2026} (see EXT-14)."
+    },
+    {
+      "id": "EXT-10",
+      "manuscript_citation": "Moser spindle (uncited in sections/*.md)",
+      "locations": [
+        "sec_e1_e11_geometry_and_spindle.md:3,78-83,91,93",
+        "sec_f1_f4_assembly_and_tree3.md:12"
+      ],
+      "verified_published_source": "L. Moser and W. Moser, 'Solution to Problem 10', Canadian Mathematical Bulletin, Vol. 4 (1961), pp. 187-189.",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": true,
+      "hypotheses_and_normalizations": "7-vertex, 11-edge unit-distance graph with chromatic number 4 (non-3-colourable); actually re-proved from scratch in closed PA (`25d736e1`, `tree3_e11_point_mass.py`) and Lean (`E11Spindle.noGoodSpindleWord`).",
+      "finding_id": "F-DEP-01",
+      "status": "UNCITED_BUT_SELF_CONTAINED_IN_PROOF"
+    },
+    {
+      "id": "EXT-11",
+      "manuscript_citation": "Mathlib Besicovitch differentiation theorem (uncited primary source; named as Mathlib in sec_e1_e11:11)",
+      "locations": [
+        "sec_e1_e11_geometry_and_spindle.md:9,11,56"
+      ],
+      "verified_published_source": "A. S. Besicovitch (1945/1946), Proc. Cambridge Philos. Soc. 41:103-110 & 42:1-10 (formalized in Lean 4 Mathlib; imported by Tree3E1DensityConflict.lean).",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": true,
+      "load_bearing_for_T2": true,
+      "hypotheses_and_normalizations": "Used for Lebesgue density-1 points of measurable colour sets on planar sup-norm balls [-r,r]^2 before choosing unit pairs (p,q). Note: E1-E11 Lean anchors import Mathlib, unlike the Init-only PC-5 core.",
+      "finding_id": "F-DEP-01",
+      "status": "MISSING_FROM_PROJECT_INVENTORY_AND_TRUST_BOUNDARY"
+    },
+    {
+      "id": "EXT-12",
+      "manuscript_citation": "Sperner disk / Sperner span >= 3 (uncited in sec_e1_e11:49)",
+      "locations": [
+        "sec_e1_e11_geometry_and_spindle.md:49,62"
+      ],
+      "verified_published_source": "E. Sperner, 'Neuer Beweis fur die Invarianz der Dimensionszahl und des Gebietes', Abh. Math. Sem. Univ. Hamburg 6 (1928), pp. 265-272.",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": true,
+      "load_bearing_for_T2": true,
+      "hypotheses_and_normalizations": "2D disk triangulation parity / Sperner 3-walk yielding cofinal nonempty WalkPackages in E8.",
+      "finding_id": "F-DEP-01",
+      "status": "MISSING_FROM_PROJECT_INVENTORY"
+    },
+    {
+      "id": "EXT-13",
+      "manuscript_citation": "Reverse mathematics: WKL in ACA_0, |ATR_0| = Gamma_0 (uncited in sections/*.md)",
+      "locations": [
+        "sec_b1_b6_law_and_spectral.md:26,28",
+        "sec_c1_c9_rotation_and_rigidity.md:18",
+        "sec_f1_f4_assembly_and_tree3.md:3,52-58"
+      ],
+      "verified_published_source": "S. G. Simpson, 'Subsystems of Second Order Arithmetic' (2nd ed., Cambridge Univ. Press, 2009); H. Friedman, K. McAloon, and S. G. Simpson, 'A finite combinatorial principle which is equivalent to the 1-consistency of predicative analysis', Patras Logic Symposion (North-Holland, 1982), pp. 197-230.",
+      "peer_reviewed": true,
+      "load_bearing_for_T1": false,
+      "load_bearing_for_T2": true,
+      "hypotheses_and_normalizations": "WKL_0 <= ACA_0 (proved internally via A4-06 leftmost branch); |ATR_0| = Gamma_0 used in Theorem 8.5 calibration (Target T-2).",
+      "finding_id": "F-DEP-01",
+      "status": "MISSING_FROM_PROJECT_INVENTORY"
+    },
+    {
+      "id": "EXT-14",
+      "manuscript_citation": "\\bibitem{openai2026} (Abstract, Section 4, Lemma 4.1; restored in 43804efe per FABLE-001)",
+      "verified_source": "OpenAI, 'The Euclidean plane is not five-colorable' (23 September 2026; released 6 October 2026; bundled archive unit_distance_extraction_handoff_2026-11-28.zip SHA-256 bef09645eef90a97..., member sources/openai/build_snapshot/main.tex SHA-256 d18d92cbe8e4b8ba...)",
+      "peer_reviewed": false,
+      "review_status": "Unreviewed preprint / primary source proof adapted for extraction (NOT a Protocol C Lean axiom)",
+      "load_bearing": true,
+      "role": "Primary spectral & geometric non-5-colourability source proof adapted by this extraction project (Sections 4-7)."
+    }
+  ],
+  "phase_1_uncited_standard_mathematical_theorems": [
+    {
+      "id": "STD-01",
+      "theorem": "Intermediate Value Theorem (IVT)",
+      "locations": [
+        "sec_a1_a4:22"
+      ],
+      "role": "Supplies real algebraic root z_i in (a_i/q, (a_i+2)/q) from p_i(a_i/q) < 0 < p_i((a_i+2)/q)."
+    },
+    {
+      "id": "STD-02",
+      "theorem": "Cauchy's Root Bound (real & complex conjugates)",
+      "locations": [
+        "sec_a1_a4:22,24"
+      ],
+      "role": "Bounds |sigma(z_i)| <= 1 + H/|l_i| <= H+1 for all complex embeddings sigma : K -> C."
+    },
+    {
+      "id": "STD-03",
+      "theorem": "Field-Extension Tower Law & Algebraic Integer Norm >= 1",
+      "locations": [
+        "sec_a1_a4:24-25",
+        "sec_b1_b6:25,30"
+      ],
+      "role": "[K:Q] <= m^4 and nonzero algebraic integer Me in O_K => |Nm_{K/Q}(Me)| >= 1 => |e| > 1/T."
+    },
+    {
+      "id": "STD-04",
+      "theorem": "Gauss's Lemma (polynomial divisibility in Z[t])",
+      "locations": [
+        "sec_a1_a4:28"
+      ],
+      "role": "Primitive minimal polynomial p_{min,i} divides p_i in Z[t], bounding degree and leading coefficient."
+    },
+    {
+      "id": "STD-05",
+      "theorem": "Vieta's Formulas & Binomial Coefficient Bound",
+      "locations": [
+        "sec_a1_a4:28"
+      ],
+      "role": "Bounds coefficients of p_{min,i} by |l_i|(1+H+1)^m <= H(H+2)^m < T."
+    },
+    {
+      "id": "STD-06",
+      "theorem": "Chinese Remainder Theorem (CRT) & Godel's beta-Function",
+      "locations": [
+        "sec_a1_a4:9,30",
+        "sec_b1_b6:17,21"
+      ],
+      "role": "Sequence encoding/decoding in I(u) and M_I register tape state uniqueness."
+    },
+    {
+      "id": "STD-07",
+      "theorem": "Bernstein Polynomial Basis Differentiation & Sign-Change Propagation",
+      "locations": [
+        "sec_b1_b6:14,21"
+      ],
+      "role": "Descending derivative row recurrence in B1.3 replacing Sturm sequences and polynomial gcd."
+    },
+    {
+      "id": "STD-08",
+      "theorem": "Weak Konig's Lemma (WKL / leftmost infinite branch in ACA_0)",
+      "locations": [
+        "sec_b1_b6:26,28",
+        "sec_c1_c9:18"
+      ],
+      "role": "Extracts infinite 5-colouring of (R_alg)^2 and full-roster greedy box cover (A4-06)."
+    },
+    {
+      "id": "STD-09",
+      "theorem": "Cauchy-Schwarz & Jensen's Inequalities (L^2 and discrete integer)",
+      "locations": [
+        "sec_b1_b6:63,66",
+        "sec_c1_c9:55,79,81",
+        "sec_e1_e11:34"
+      ],
+      "role": "B6 midpoint Jensen gap, C5/C8 collision Cauchy-Schwarz, E4 circle average bound."
+    },
+    {
+      "id": "STD-10",
+      "theorem": "Fejer Kernel Positivity, Fourier Series of Circular Hat (sinc^2) & Bochner/Spectral Measure Realization",
+      "locations": [
+        "sec_b1_b6:57,60",
+        "sec_c1_c9:79",
+        "sec_e1_e11:30"
+      ],
+      "role": "B5 constructive spectral measure on dual D; C8 Fejer kernel G(z); E4 2D Fejer L^2 extension."
+    },
+    {
+      "id": "STD-11",
+      "theorem": "Bounded Convergence & Monotone Convergence Theorems",
+      "locations": [
+        "sec_b1_b6:60",
+        "sec_d1_d4:15"
+      ],
+      "role": "B5 lim_h lim_k M_{h,k}(z) = hat(mu|_C)(z); D1 tail 2*mu_s(C \\ C_b) <= 2^{-k-1}."
+    },
+    {
+      "id": "STD-12",
+      "theorem": "Compactness of Borel Probability Measures / Sequential Compactness in [0,1]^N & Weak-* Convergence",
+      "locations": [
+        "sec_b1_b6:51,57,63",
+        "sec_e1_e11:15,27"
+      ],
+      "role": "B4 compact limit law mu; B6 extreme/ergodic minimizer; E2 compact trace family W_x; E3 weak-* trace pass."
+    },
+    {
+      "id": "STD-13",
+      "theorem": "L^2 Conditional Expectation, Hilbert-Schmidt/Integral Operators, Relative Joining mu x_Y mu, Parallelogram Minimum-Norm Uniqueness",
+      "locations": [
+        "sec_b1_b6:66",
+        "sec_c1_c9:25,27,30-31,34,55"
+      ],
+      "role": "B6 variance identity; C3 (P_Z x P_Z)L_{ab} = L_{ab} and swap(L_{ab}) = L_{ba} via closed-convex minimum-norm uniqueness."
+    },
+    {
+      "id": "STD-14",
+      "theorem": "Cramer's Rule & Partial-Fraction Linear Independence",
+      "locations": [
+        "sec_c1_c9:19,23"
+      ],
+      "role": "C2 Q-basis u_n = (n+beta)/(n-beta) and integer determinant denominator bound q^2 | |Delta_I|."
+    },
+    {
+      "id": "STD-15",
+      "theorem": "Gaussian Integer Quotient Z[i]/(2-i) ~= Z/5Z",
+      "locations": [
+        "sec_c1_c9:59,64"
+      ],
+      "role": "C6 proof that ((3+4i)/5)^n is nonreal for all n >= 1."
+    },
+    {
+      "id": "STD-16",
+      "theorem": "Dirichlet Kernel & Chord/Sine Inequality |1 - e^{2pi i x}| >= 4|x|",
+      "locations": [
+        "sec_c1_c9:64",
+        "sec_e1_e11:47"
+      ],
+      "role": "C6 uniform localization bound and E5 5-cycle antipodal support refutation."
+    },
+    {
+      "id": "STD-17",
+      "theorem": "Markov's Inequality & Chebyshev's Inequality",
+      "locations": [
+        "sec_c1_c9:28,34",
+        "sec_d1_d4:43",
+        "sec_e1_e11:18,32-34"
+      ],
+      "role": "C3 closed-layer bad sets; D3 refinement failure; E2 typical core; E4 tree3_trace_markov."
+    },
+    {
+      "id": "STD-18",
+      "theorem": "Cayley / Stereographic Rational Parametrization of SO(2) and S^1",
+      "locations": [
+        "sec_d1_d4:19,21",
+        "sec_e1_e11:11,72"
+      ],
+      "role": "D1 exact rational rotations R(s_i); E1 rational unit vector g=(a,b); E11 rational rotation u."
+    },
+    {
+      "id": "STD-19",
+      "theorem": "Bilinear Interpolation on Square Grid Corners",
+      "locations": [
+        "sec_d1_d4:49"
+      ],
+      "role": "D4 unit-shifted square averages bounded by 1 via properness at 1/D corners."
+    },
+    {
+      "id": "STD-20",
+      "theorem": "Fubini-Tonelli Theorem, 2D Polar Jacobian r, and 2D Local Inverse Function Theorem / C^1 Implicit Lift",
+      "locations": [
+        "sec_e1_e11:18,27,34,55"
+      ],
+      "role": "E2 radial slices avoiding null sets without 1D restriction; E3 C^1 lifts u_n -> u and Fubini on T^2; E9 polar Fubini shells."
+    },
+    {
+      "id": "STD-21",
+      "theorem": "Integration by Parts / Stationary-Phase Circle-Multiplier Decay |M(omega)| <= 4/sqrt(omega)",
+      "locations": [
+        "sec_e1_e11:30,34"
+      ],
+      "role": "E4 circle-average L^2 continuity ||(I-T_h)S_1 f||_2 <= 6*sqrt(|h|)||f||_2."
+    },
+    {
+      "id": "STD-22",
+      "theorem": "Cayley's Spanning-Tree Count (5^3 = 125 trees on K_5) & Metric Equivalence",
+      "locations": [
+        "sec_e1_e11:48,51"
+      ],
+      "role": "E6-E7 hole-independent 12M-Lipschitz radial contraction over all 125 spanning trees on Fin 5."
+    },
+    {
+      "id": "STD-23",
+      "theorem": "Dirichlet Pigeonhole Principle & Chebyshev Cosine Recurrence A_m = 2*3^m cos(m arccos(5/6))",
+      "locations": [
+        "sec_e1_e11:56,58"
+      ],
+      "role": "E10 finitary sixth-turn rotation bound replacing Niven's theorem + ergodicity inside ACA_0."
+    },
+    {
+      "id": "STD-24",
+      "theorem": "Machin's Formula for pi & Taylor Remainder Bounds for cos/sin",
+      "locations": [
+        "sec_e1_e11:72"
+      ],
+      "role": "E11 48-step orientation chord error |u - b| < 1/4096."
+    },
+    {
+      "id": "STD-25",
+      "theorem": "Tarski Truth Definition & Transfinite Induction / Well-Foundedness of Veblen Ordinals < phi_2(0) < Gamma_0",
+      "locations": [
+        "sec_r1:86-95,215,221"
+      ],
+      "role": "Termination and semantic soundness of H_2 false-side descent in Theorems 2.1-2.2."
+    },
+    {
+      "id": "STD-26",
+      "theorem": "Classical Double-Negation Elimination, Vertex-Minimal Subgraph Extraction (chi >= 6 => exists chi = 6), and Kahn's Topological Sort",
+      "locations": [
+        "sec_a1_a4:28",
+        "sec_f1_f4:12,50"
+      ],
+      "role": "F1 DAG acyclicity audit, closing neg(exists u I(u)) -> bot onto exists u I(u), extracting chi(G') = 6."
+    }
+  ],
+  "phase_1_computational_attestations": {
+    "lean_4_modules_outside_protocol_c_core": [
+      {
+        "module": "Tree3A2Closing.lean",
+        "section": "Sec 2, 3",
+        "mathlib_dependency": "verify (anchor for Section 2 closing identities)"
+      },
+      {
+        "module": "Tree3A2Normalization.lean",
+        "section": "Sec 2",
+        "mathlib_dependency": "verify (anchor for H_0/H_1/H_2 local rules)"
+      },
+      {
+        "module": "Tree3A2OrdinalSteps.lean",
+        "section": "Sec 2, 3",
+        "mathlib_dependency": "verify (Veblen merge/wrapper & initializer_cap)"
+      },
+      {
+        "module": "Tree3D1RotationCloud.lean",
+        "section": "Sec 6 (D1)",
+        "mathlib_dependency": "verify"
+      },
+      {
+        "module": "Tree3D1ScalarContinuity.lean",
+        "section": "Sec 6 (D1)",
+        "mathlib_dependency": "verify"
+      },
+      {
+        "module": "Tree3E1DensityConflict.lean",
+        "section": "Sec 7 (E1)",
+        "mathlib_dependency": "YES (explicitly invokes Mathlib Besicovitch differentiation theorem, sec_e1_e11:11)"
+      },
+      {
+        "module": "Tree3E1RationalCircle.lean",
+        "section": "Sec 7 (E1)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E1RegisteredMask.lean",
+        "section": "Sec 7 (E1)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E1SelectedProper.lean",
+        "section": "Sec 7 (E1)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E2PathMeasure.lean",
+        "section": "Sec 7 (E2)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E2SelectedLimit.lean",
+        "section": "Sec 7 (E2)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E2TypicalSupport.lean",
+        "section": "Sec 7 (E2)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E3CommonPullback.lean",
+        "section": "Sec 7 (E3)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E3SixtyTraceEndpoint.lean",
+        "section": "Sec 7 (E3)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E8E9Bridge.lean",
+        "section": "Sec 7 (E8-E9)",
+        "mathlib_dependency": "likely YES (zero sorry, standard axioms only)"
+      },
+      {
+        "module": "Tree3E9HoleShadow.lean",
+        "section": "Sec 7 (E6-E7)",
+        "mathlib_dependency": "likely YES"
+      },
+      {
+        "module": "Tree3E10SixthMesh",
+        "section": "Sec 7 (E10)",
+        "mathlib_dependency": "verify"
+      },
+      {
+        "module": "Tree3E11SectorPlacement.lean",
+        "section": "Sec 7 (E11), Sec 8.5",
+        "mathlib_dependency": "YES (volume Z, volume E, volume N; zero sorry, standard axioms only)"
+      },
+      {
+        "module": "Tree3E11SpindleImage.lean",
+        "section": "Sec 7 (E11), Sec 8.5",
+        "mathlib_dependency": "YES (imports Tree3E11SectorPlacement.lean)"
+      }
+    ],
+    "python_scripts_and_receipts_cited_in_manuscript": [
+      "tree3_rw_bar.py (Sec 1, 2)",
+      "a2_nat_bi_extractor.py [SHA 23d236ca...] (Sec 1, 2, 3, 8)",
+      "tree3_a2_natural_domain.py (Sec 2, 3)",
+      "tree3_a2_predecessor_scope.py (Sec 2)",
+      "tree3-gamma0-tree-reflection.py (Sec 3)",
+      "tree3_a2_structural_control.py (Sec 3)",
+      "tree3_a2_numeric_control.py (Sec 3)",
+      "tree3_direct_choice_size.py (Sec 3)",
+      "tree3-normalization-padding-interface.py (Sec 3)",
+      "tree3_primitive_recursive_padding.py (Sec 3)",
+      "tree3-comb-startup.py (Sec 3)",
+      "audit_r2_lifetime_and_startup.py (Sec 3)",
+      "tree3_flat_proof_codec (Sec 1)",
+      "a4_cut_ca_pool.json (Sec 1)",
+      "tree3_raw_prefix_deduction_formula.py (Sec 4)",
+      "tree3_raw_prefix_rank_counterexample.py (Sec 4)",
+      "tree3_raw_prefix_fixed_grade.py (Sec 4)",
+      "tree3_raw_prefix_model_price.py (Sec 4)",
+      "tree3-raw-possible-all-axes-closed-price.json (Sec 4)",
+      "tree3-r1-closed-raw-g-to-a1-head.json & -price.json (Sec 4)",
+      "tree3-r1-audited-axis-price.json (Sec 4)",
+      "audit_r3_paper_bounds_ac.py (Sec 4, 5, 8)",
+      "cutoff_finite_prefix_bi.py & cutoff_finite_prefix_good.py (Sec 5)",
+      "tree3_stage_joined_chart.py (Sec 5)",
+      "tree3_stage_successor_fields.py & _check.py (Sec 5)",
+      "tree3_stage_successor_witnesses.py (Sec 5)",
+      "tree3_stage_physical_family.py (Sec 5)",
+      "tree3_stage_kernel_residual_bound.py [df9da2d3...] (Sec 5)",
+      "tree3_stage_field_readout.py [8414068c...] (Sec 5)",
+      "tree3_stage_signed_rational_read.py & tree3_stage_polynomial_word_read.py (Sec 5)",
+      "tree3_stage_zero_validator_counterexample.py [f73a023f...] (Sec 5)",
+      "tree3_stage_seeded_field_history.py [ac7bdfd3...] (Sec 5)",
+      "tree3_stage_named_validation.py [5808b467..., 41b3abab...] (Sec 5)",
+      "tree3_raw_stage_oracle_instantiation.py [0eefb330...] (Sec 5)",
+      "tree3_stage_induction.py (Sec 5)",
+      "tree3_stage_trivial_seed.py & tree3_stage_seed_projection_check.py (Sec 5)",
+      "tree3_stage_decoder_guard_equivalence.py [aa3eb106...] (Sec 5)",
+      "tree3_weighted_error.py, tree3_shift_budget.py, tree3_line_selector.py (Sec 5)",
+      "coset_collision_cauchy.py, tree3_stage_energy.py (Sec 5)",
+      "tree3_trace_markov (Sec 7)",
+      "tree3_e11_convention_audit.py, tree3_e11_point_mass.py (Sec 7)",
+      "tree3_e11_spindle_site_labels.py [25d736e1...] (Sec 7)",
+      "tree3_e11_patch_rational_price.py [b1c05241...] & tree3_e11_patch_coded_mesh.py [d6458c45...] (Sec 7)",
+      "tree3-e11-patch-rational-circuit-closed.json & -ground-price.json (Sec 7)",
+      "tree3_e11_spindle_avoidance.py, tree3_e11_spindle_registered_prefix.py, tree3_e11_cover_roster.py (Sec 7)",
+      "tree3_spindle_cover.py, tree3_spindle_area.py (Sec 7)",
+      "tree3_e11_patch_rational_product.py, tree3_e11_patch_modulus.py, tree3_e11_bridge_width_check.py (Sec 7)",
+      "verify_e11_f.py, price_e11_derivations.py, audit_r3_paper_bounds_df.py (Sec 7, 8)",
+      "assemble_f1_f4_tree3.py, tree3_direct_witness_order_translation.py (Sec 8)"
+    ]
+  },
+  "phase_3_reconciliation_findings": [
+    {
+      "finding_id": "F-LIT-01",
+      "severity": "HIGH",
+      "status": "CONFIRMED_AND_RESOLVED_WITH_EXACT_SOURCE",
+      "location": "sec_r2_a2_size_control_and_startup.md:147",
+      "summary": "'Theorem 8.4' for n(4) > B^{B(187196)}(1) comes verbatim from Friedman's unpublished June 2000 lecture notes 'Enormous Integers in Real Life' (Section 8, Theorem 8.4), NOT from the published JCT-A 95(1) (2001) paper 'Long Finite Sequences' (Sections 1-6). FOM #272 is also cited alongside it as an unreviewed mailing-list post.",
+      "remediation": "Replace '[Friedman 2006, FOM #272; Long Finite Sequences, Theorem 8.4]' with the peer-reviewed Friedman (2001), JCT-A 95(1):102-144 citation (verifying exact published JCT-A theorem number against the Elsevier PDF), and relegate FOM #272 and 'Enormous Integers in Real Life' to non-authoritative historical remarks."
+    },
+    {
+      "finding_id": "F-LIT-02",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED_AND_RESOLVED",
+      "location": "sec_a1_a4_foundations_and_calculi.md:34",
+      "summary": "'[Aehlig--Beckmann 2007]' cites the December 2007 arXiv preprint (arXiv:0712.1499 / Swansea CSR15-2007) instead of the final published version.",
+      "remediation": "Update to K. Aehlig and A. Beckmann, 'On the computational complexity of cut-reduction', Annals of Pure and Applied Logic 161(6) (2010), pp. 711-736."
+    },
+    {
+      "finding_id": "F-LIT-03",
+      "severity": "HIGH",
+      "status": "NEW_FINDING_MISSED_BY_PROJECT_INVENTORY",
+      "location": "sec_b1_b6_law_and_spectral.md:7",
+      "summary": "Garbled and mathematically misplaced citation '[de Grey--Exoo--Isbell 2018]' attached to non-5-colourability (chi >= 6): (1) 'Isbell' confuses J. R. Isbell (1950 chi <= 7) with Dan Ismailescu; (2) conflates two independent papers (de Grey 2018 Geombinatorics 28:18-31 and Exoo-Ismailescu 2020 Discrete Comput. Geom. 64:216-226) into a nonexistent 3-author paper; (3) both papers prove chi >= 5 (non-4-colourability), not non-5-colourability.",
+      "remediation": "Remove '[de Grey--Exoo--Isbell 2018]' from Lemma 4.1's non-5-colourability clause; if citing prior chi >= 5 background elsewhere, cite de Grey (2018) and Exoo-Ismailescu (2020) separately and accurately."
+    },
+    {
+      "finding_id": "F-LIT-04",
+      "severity": "HIGH",
+      "status": "CONFIRMED_NO_PEER_REVIEWED_COVERAGE_FOR_FOM_271_273",
+      "location": "sec_a1_a4:20,38; sec_r2:3,139,147,156",
+      "summary": "No peer-reviewed journal publication covers Friedman's March 2006 FOM #271-#273 TREE(3) / n(4) comb startup reduction or Sigma^0_1 least-witness theorem over ACA_0 + Pi^1_2-BI. PROTOCOL_C_ASSUMPTIONS.md rightly excludes FOM #271-#273 from PublishedAssumptions.lean, but manuscript sec_a1_a4:20 still invokes FOM #273 as authority for the factored M_I cross-check and sec_a1_a4:38 / sec_r2 cite FOM #271-#272 without marking them unreviewed.",
+      "remediation": "Mark FOM #271-#273 explicitly as unreviewed historical/motivation notes in Sections 1 and 3, state that Theorem 3.11 is project-proved (repairing FOM #272 Lemmas 1/3/4), and note that the factored M_I cross-check is secondary and non-load-bearing for T-1."
+    },
+    {
+      "finding_id": "F-DEP-01",
+      "severity": "HIGH",
+      "status": "NEW_FINDING_INVENTORY_SCOPE_GAP",
+      "location": "PROTOCOL_C_ASSUMPTIONS.md Sec 2; REVIEW_LEDGER.md Sec 2 (SRC-01..05)",
+      "summary": "Project dependency inventories cover only Sections 1-3 & 8 (5 external sources), omitting all Sections 4-7 external theorems (Moser-Moser 1961, Besicovitch differentiation via Mathlib, Sperner 1928, WKL/ATR_0 ordinal Gamma_0 literature) and all 26 uncited standard mathematical theorems (IVT, Cauchy root bound, algebraic-integer norm, Gauss's lemma, Vieta, CRT, Bernstein, Bochner/Fejer, BCT/MCT, weak-* compactness, L^2 projection/relative joining/parallelogram uniqueness, Cramer, Z[i]/(2-i), Fubini/polar/C^1 implicit lift, stationary-phase circle multiplier, Cayley trees, Dirichlet pigeonhole, Machin pi, Tarski truth & Veblen WF).",
+      "remediation": "Expand REVIEW_LEDGER.md Section 2 to cover Sections 1-8 completely (or explicitly partition into PC-5 formal-bridge sources vs full-manuscript mathematical sources) and register Mathlib's Besicovitch dependency in PROJECT.md's trust boundary for the E1-E11 Lean anchors."
+    },
+    {
+      "finding_id": "F-DEP-02",
+      "severity": "MEDIUM",
+      "status": "NEW_FINDING_COMPUTATION_REGISTRY_GAP",
+      "location": "REVIEW_LEDGER.md Sec 3 (CMP-01..04)",
+      "summary": "REVIEW_LEDGER.md Section 3 lists only 4 computational artifacts (CMP-01..04), omitting 19 Lean 4 anchor modules outside protocol_c_lean/ (several importing Mathlib) and >45 load-bearing Python proof-generation, replay, and pricing scripts/receipts cited in Sections 1-8.",
+      "remediation": "Register all load-bearing Lean 4 anchor modules (distinguishing Init-only vs Mathlib-backed) and all external Python checkers/receipts in REVIEW_LEDGER.md Section 3 with explicit Protocol C Clause 4 status."
+    },
+    {
+      "finding_id": "F-BOUNDARY-01",
+      "severity": "HIGH",
+      "status": "NEW_FINDING_HIDDEN_BOUNDARY_PINS",
+      "location": "sec_f1_f4_assembly_and_tree3.md:8 vs PROJECT.md & REVIEW_LEDGER.md (F-OPEN-01)",
+      "summary": "PROJECT.md and REVIEW_LEDGER.md disclose only two open interfaces (R2, E11-05) plus two Lean contracts, whereas sec_f1_f4:8 states that assemble_f1_f4_tree3.py retains 3 external boundary pins (8 edges): negated_a1_exists_u_I_u (discharged by DNE), plus b6_original_baseline_scores and selected.ava (neither mentioned in PROJECT.md or REVIEW_LEDGER.md).",
+      "remediation": "Explicitly document b6_original_baseline_scores and selected.ava in PROJECT.md and REVIEW_LEDGER.md (either proving/linking their upstream discharge from B6/C9 into C1/D1 or listing them transparently as open assembly boundary pins)."
+    },
+    {
+      "finding_id": "F-CONV-01",
+      "severity": "MEDIUM",
+      "status": "NEW_FINDING_SUBTLE_HYPOTHESIS_AND_CONSISTENCY_GAPS",
+      "location": "sec_e1_e11:38,40 vs sec_f1_f4:39; sec_r1:71,219; sec_r2:180 vs sec_f1_f4:54; PROTOCOL_C_ASSUMPTIONS.md:34",
+      "summary": "Six subtle convention/consistency discrepancies: (a) E1-E4 RW/flat bitlength is <= 210 / <= 212 in Theorem 7.5 (sec_e1_e11:40) vs <= 208 / <= 210 in Table 8.1 (sec_f1_f4:39); (b) sec_r1:219 states constructive totality on B conditionally on H_2 cuts/side formulas lying in B rather than asserting the closed invariant h2_end(t) subseteq Closure(T) subseteq B at h2_ar_bound=0; (c) ordinal collapsing notation mixes theta_{Omega_omega}(0) (sec_r2:180) and theta(Omega^omega) (sec_f1_f4:54); (d) baseline vs updated tree3_rw_bar.py differ on y in free(B) rejection (sec_r1:71), so check_domain's freshY and g notin {x,y} clauses must be explicit in PROJECT.md; (e) Buchholz (1991) printed issue is 5-6 (not 5) in PROTOCOL_C_ASSUMPTIONS.md LIT-02; (f) PROJECT.md claims 'Init only; zero Mathlib' without separating the Mathlib-dependent E1-E11 Lean anchors cited in Section 7.",
+      "remediation": "Reconcile Table 8.1 to Theorem 7.5 (210/212), state the H_2 closure invariant in Theorem 2.2(2), unify collapsing-function notation, document both Init-only PC-5 and Mathlib-backed E1-E11 trust boundaries in PROJECT.md, and fix Buchholz issue 5-6."
+    }
+  ]
+}

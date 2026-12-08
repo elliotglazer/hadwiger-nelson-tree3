@@ -1,0 +1,56 @@
+{
+  "verdict": "REJECT",
+  "summary": "Edition 2 Protocol B outside review of the paper proof at main 534353640293226ae59896e43cf842c2cc5c7641 (request relay 78ac66e). Verified at the pin: main.pdf SHA-256 f63525a6...05fb8 (74 pages, no unresolved references), manifest 21/21, Stage 1 closure digest 1ade7b37...6e71 unchanged (51 modules, 5 comment-only), strict gate exit 2 with A1/A2/B/C PASS and Gate D OPEN (4 blockers), 55/55 tests, 14/14 gate mutations rejected. Read Sections 1 and 4 to 8 in full, the diffs of Sections 2 and 3, the Lean target definitions, OpenAI's rigidity source, and Astra's transfer branch at 5dbd6ad4 by static scan. No Lean run in this round. No prompt injection found. I found no error in the mathematics I re-derived (Lemmas 4.5, 4.7(1), 5.6, 5.9(2), 5.10, 6.4, 6.5, 7.1(iii); Theorem 8.3(i)). REJECT because the title, abstract and Theorem 8.4 claim an unconditional result while (1) the status documents and the gate at the same pin record it as conditional, (2) Theorem 8.3 (existence and length of the RWProof) rests on asserted counts, (3) Theorem 8.1 is not the complete, self-contained proof it is said to be, (4) machine-check claims exceed what exists, and prior finding FABLE-015 is still open in part. The Stage 1 ACCEPT at c406de11 is not affected.",
+  "findings": [
+    {
+      "id": "FABLE-016",
+      "severity": "BLOCKING",
+      "location": "manuscript/main.tex:12",
+      "summary": "State-discipline violation. The abstract (\"We prove an unconditional upper bound\"), Theorem 8.4 (sec_f1_f4_assembly_and_tree3.tex:115) and manuscript/GATE_RESULT.md:4 claim an unconditional theorem. At the same pin RESEARCH_STATUS.md:3 says \"The unconditional vertex bound remains open\", PROJECT.md:11 and :23 call the theorem conditional with conditions that must appear in any title or abstract, REVIEW_LEDGER.md:22, :23 and :109 (LB-08, LB-09, F-OPEN-01) list R2 and E11-05 as open and require the title and abstract to stay conditional, and Gate D reports OPEN-MATHEMATICAL-PREMISES. None of those files changed after fc2c59c4. Reviewer prompt sections 2.2 and 3.6 require rejection."
+    },
+    {
+      "id": "FABLE-017",
+      "severity": "BLOCKING",
+      "location": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:74",
+      "summary": "Theorem 8.3 (a checkDomain-passing RWProof of exists_u_I_form with rwLen < 2^342) is asserted, not proved, and Theorem 8.4 depends on it. The source counts in item (v), lines 66 to 78, have no derivation. They contradict the paper: w_loc <= 64 against the window widths 68,798 and 331,050 (sec_a1_a4_foundations_and_calculi.tex:93), table values up to 2^31 (sec_c1_c9_rotation_and_rigidity.tex:314) and a 22,991-character target sentence; W_max <= 2^20 against the 11,742,603-character premise of Lemma 5.1(2) (sec_c1_c9_rotation_and_rigidity.tex:19). The component table bounds single components by 2^981, 2^992 and 2^910 and is said to match a full proof below 2^342. The cited Lean theorem (CalculusConversion.lean:537) is an arithmetic inequality. The verified compiler needs an actual NatDed derivation with arithmetical induction and Pi^1_1 natural bar induction (NatDedToRWCompiler.lean:4753, TargetCalculus.lean:1600) or a CutDAG accepted by analyzeCutDAG (UnconditionalCutDAGToTree3.lean:576); neither exists. The figure was 2^286 at e25da84f sixteen minutes earlier and the roadmap still says 2^286 (closure/FORMALIZATION_ROADMAP_MM0.md:6, :117)."
+    },
+    {
+      "id": "FABLE-018",
+      "severity": "BLOCKING",
+      "location": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:185",
+      "summary": "Sections 4 to 8 are called \"a complete, self-contained mathematical proof ... relying on zero unverified Python scripts and zero open mathematical hypotheses\". Load-bearing lemmas use undefined objects or give one-sentence proofs: Lemma 4.6(2) (A_{h,k}, K_{R,n}, U_{R,l'}; sec_b1_b6_law_and_spectral.tex:115), Lemma 4.7(2) (:139), Lemma 5.1(1) and 5.2(1) (sec_c1_c9_rotation_and_rigidity.tex:10, :36), Lemma 5.7(3) (U_k occurs only at :167 and :172; the step \"intersection of U_k lies in C\" is unproved), Lemma 5.11(2) (residue bookkeeping absent, :275), Lemma 7.3(iii), 7.6(i), 7.7(i) and Theorem 7.10(i) (sec_e1_e11_geometry_and_spindle.tex:60, :96, :117, :150). Lemmas 4.1, 4.2 and 5.1(2) are justified by scripts and receipts. The ACA_0 calibration of disintegration, the density theorem, the palette family and the loci is asserted without argument, and the Lean checks are in Mathlib."
+    },
+    {
+      "id": "FABLE-019",
+      "severity": "BLOCKING",
+      "location": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:18",
+      "summary": "Theorem 8.1(iii) says the Lean checks confirm \"full mathematical closure of every analytic, spectral, and geometric step without any open mathematical hypothesis\"; sec_c1_c9_rotation_and_rigidity.tex:281 says every analytic component of Sections 4 and 5 is machine-verified; main.tex:16 mentions a terminal wrapper receipt. At codex/transfer-20261206 @ 5dbd6ad4 the three R2 statements exist but no theorem combines them and no wrapper receipt exists; I found no Lean theorem there that reaches the graph endpoint (no file mentions a chromatic number or a non-5-colourable graph); receipts record axioms for forced, source and no_path but none for Tree3GramC8OriginalSuccessor.actual, whose import closure (1,120 local modules) contains 49 modules using native_decide. The paper gives the geometric module count as 497 and as 487 (my scan: 487, clean). Mathlib proofs do not show ACA_0 provability or an object-calculus derivation."
+    },
+    {
+      "id": "FABLE-020",
+      "severity": "NON_BLOCKING",
+      "location": "manuscript/sections/sec_f1_f4_assembly_and_tree3.tex:128",
+      "summary": "The proof of Theorem 8.4 cites ProtocolC/MainTheorem.lean as the accepted extraction theorem relying solely on Kruskal and n(3). In the Stage 1 kernel log all seven end-to-end theorems of MainTheorem depend on the legacy friedman_2001_n4_lower_bound axiom; the n(3)-only theorem is UnconditionalMathlibEndToEnd.lean:164. Line 188 says the 51-module closure has only two published axioms; it declares three and 20 audited theorems use the third."
+    },
+    {
+      "id": "FABLE-021",
+      "severity": "NON_BLOCKING",
+      "location": "manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:75",
+      "summary": "Citations do not support the claims. Simpson IV.2.2 and III.6 are cited for Hilbert space projection and Riesz representation; those sections are \"Properties of Continuous Functions\" and \"Countable Abelian Groups\". sec_f1_f4_assembly_and_tree3.tex:15 and :16 cite Yu (1994) for Vitali-based density and dyadic differentiation; that paper treats L1 and the convergence theorems, and the Vitali theorem is classified in Brown, Giusto and Simpson (2002). sec_e1_e11_geometry_and_spindle.tex:24 cites Simpson for the density theorem without a section."
+    },
+    {
+      "id": "FABLE-022",
+      "severity": "NON_BLOCKING",
+      "location": "manuscript/sections/sec_c1_c9_rotation_and_rigidity.tex:28",
+      "summary": "Smaller errors. The displayed step 16(44 + 49/32 - 3010/32)n^2 = -17n^2 is false (the left side is -776.5 n^2; the middle term should be 49). Natural-order Pi^1_2-BI is called equivalent to Sigma^1_1-induction at sec_c1_c9_rotation_and_rigidity.tex:91 and to Pi^1_2-IND at sec_f1_f4_assembly_and_tree3.tex:10. lowerLt 41 is cited to ProtocolC/DirectWitnessOrderTranslation.lean, which is outside the accepted 51-module closure; the lowering the closure certifies is in TargetIFormula.lean and TargetFormulaSHA256Full.lean."
+    }
+  ],
+  "prior_finding_dispositions": [
+    {
+      "id": "FABLE-015",
+      "status": "OPEN",
+      "diff_citation": "closure/protocol_b_release/test_gate_b_and_d_hardening.py:394 (part b); closure/protocol_b_release/release_docs/REVIEW_LEDGER.md:96-108 (part a)",
+      "rationale": "Part (b) is resolved: the gate now rejects `open Nat Lean in` (test_16g, and my mutation D exits 1 at the pin). Part (a) is not resolved: REVIEW_LEDGER.md at 53435364 has no occurrence of FABLE-013 or FABLE-014 and no row for FABLE-015; the finding rows stop at FABLE-012 (line 107) and FABLE-015 is mentioned only inside the rows at lines 61 and 108. The relay notes of 20:20Z and 20:27Z said the rows had been added."
+    }
+  ]
+}

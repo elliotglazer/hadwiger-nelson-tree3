@@ -1,0 +1,279 @@
+\section{Independent Audit of Rank-28 Lifetime Accounting, Helper Envelopes, and $n(3)$/$n(4)$ Startup Bounds}\label{sec:r2}
+
+In Section~\ref{sec:r1}, we proved local correctness, cut-rank reduction, and strict Veblen ordinal decrease below $\varphi_2(0) < \Gamma_0$ for the $H_0 \to H_1 \to H_2$ extractor \texttt{neon\_tracks/a2\_nat\_bi\_extractor.py} on arbitrary closed natural-order-$\mathrm{BI}$ derivations. To convert a descent of length $m$ into an unconditional upper bound below ordinary $\mathrm{TREE}(3)$, Kruskal's tree theorem~\cite{kruskal1960} and Friedman's peer-reviewed long-finite-sequence theorem~\cite{friedman2001} (cf.\ the unreviewed historical notes~\cite{fom271,fom272,fom273,fom273reply}) require a certified primitive-recursive majorant $f(z, i)$ on the vertex counts of the emitted Gallier ordinal trees whose grammar rank and seed $z$ fall strictly below the primary three-label startup ceiling $n(3) > A_{7198}(158386)$ for all $d \le 7197$ (covering every project PR rank: $28$, $20$, and $285$; the legacy high-rank $d \le 2^{2^{1000}}$ envelope uses $n(4)$). In this section we present an independent mathematical and AST-level audit (also formally discharged in pure-\texttt{Init} Lean~4 inside \texttt{ProtocolC/A2LifetimeRank28.lean}, \texttt{ProtocolC/CombStartup.lean}, \texttt{ProtocolC/ThreeLetterCombBridge.lean}, and \texttt{ProtocolC/A2Discharged.lean}; Stage~1 \texttt{ACCEPT} at \texttt{c406de11}) establishing:
+\begin{enumerate}
+\item the exact initial Gallier syntax-node identity $(h+2)(4b+6)-1+2d+4$ and quadratic vertex bound $8L^2+32L+29$;
+\item the cubic $H_0$ ordinal bound $D(s) = (4s+6)((s+6)(s+1)+8)+8s+64$ across all $28$ $H_0$ constructors and the $(D(s)+4)s$ structural bound for $H_1/H_2$;
+\item the $16$-getter AST inventory and double-exponential primitive helper envelope $P(v) = 2^{2^{v+64}}$ yielding $G(s) = P^{2^{32(s+64)}}(s+64)$ (rank~$18$);
+\item the unconditional rank-$28$ ($40$-definition) lifetime majorant, quadratic initializer $z(L) \le e_{1001}$ for $L \le e_{1000}$, and exact architectural reconciliation against the conditional rank-$20$ ($E_2/K_{10}$) and rank-$285$ (\texttt{norm\_iface}) routes;
+\item the primitive-recursive padding and primary $n(3) \to \mathrm{TREE}(3)$ ($d \le 7197$) / legacy $n(4) \to \mathrm{TREE}(3)$ startup theorem; and
+\item the explicit SHA-256 hash-delta resolution and scope boundaries for the extractor.
+\end{enumerate}
+
+\subsection{Charging Convention and Exact Initial Ordinal Bound}
+
+\begin{definition}[Unshared Size Charge and Gallier Binary Syntax Size]\label{def:r2_charge}
+For any Python object $x$ manipulated by \texttt{a2\_nat\_bi\_extractor.py}, define its \emph{unshared size charge} $\mathrm{ch}(x) \in \mathbb{N}$ recursively by:
+\begin{itemize}
+\item $\mathrm{ch}(p) = |\mathrm{replay}(p)|$ for a raw \texttt{tree3\_rw\_bar.Proof} $p$, where $|\mathrm{replay}(p)|$ is the ASCII length of its canonical unshared inference stream (which records the rule name, side context, data tuple, and full conclusion at every node);
+\item $\mathrm{ch}(n) = n+1$ for $n \in \mathbb{N}$; $\mathrm{ch}(w) = |w|+1$ for an ASCII string $w$;
+\item $\mathrm{ch}(t) = 1 + \sum_{y \in t} \mathrm{ch}(y)$ for a tuple or \texttt{frozenset} $t$.
+\end{itemize}
+Thus arithmetic predicators \texttt{('pred', x, body)} and closures are charged unshared. For a normal Gallier Veblen ordinal $\alpha$~\cite{gallier1991} encoded in \texttt{tree3-gamma0-tree-reflection.py} as a descending tuple of principals $(i_1,a_1),\dots,(i_k,a_k)$ (with $\mathbf{0} = ()$), let $N(\alpha)$ denote its binary syntax-node count (\texttt{gal.sizes($\alpha$)[0]}), $\mathrm{pad}(\alpha)$ its padding-leaf count (\texttt{gal.sizes($\alpha$)[1]}), and $V(\alpha) = N(\alpha) + \mathrm{pad}(\alpha)$ the vertex count of its encoded unlabelled tree \texttt{gal.encode($\alpha$)}. Specifically, $N(\mathbf{0}) = 1$, $N((i,a)) = 1 + N(i) + N(a)$ with $\mathrm{pad}((i,a)) = \mathrm{pad}(i) + \mathrm{pad}(a) + \mathbf{1}_{i \le a} + 2\cdot\mathbf{1}_{i > a}$, and for $k \ge 2$,
+\[
+N(\alpha_1,\dots,\alpha_k) = 1 + N(\alpha_1,\dots,\alpha_{k-1}) + N(\alpha_k), \qquad
+\mathrm{pad}(\alpha_1,\dots,\alpha_k) = \mathrm{pad}(\alpha_1,\dots,\alpha_{k-1}) + \mathrm{pad}(\alpha_k).
+\]
+\end{definition}
+
+\begin{lemma}[Gallier Syntax-Node Arithmetic and Vertex Reflection]\label{lem:r2_gal_ops}
+For all normal Gallier ordinals $\alpha, \beta$ below $\Gamma_0$:
+\begin{enumerate}
+\item $N(n) = 4n-1$ for every finite ordinal $n \ge 1$ ($N(0)=1$); $N(\omega) = 5$; and $N(\omega^e \cdot m) = (4e+2)m - 1$ for all $e \ge 1$, $m \ge 1$.
+\item $N(\alpha \# \beta) \le N(\alpha) + N(\beta) + 1$ (with equality whenever $\alpha,\beta > 0$).
+\item $N(\omega^\alpha) \le N(\alpha) + 2$, $N(\varepsilon_\alpha) \le N(\alpha) + 4$, and $N(\max(\alpha,\beta) \# 1) \le \max(N(\alpha), N(\beta)) + 4$.
+\item $V(\alpha) \le 2N(\alpha) - 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), $N(1) = N(\varphi_0(\mathbf{0})) = 1 + N(\mathbf{0}) + N(\mathbf{0}) = 3$. By induction on $n \ge 1$, joining $n$ copies of $1$ yields $N(n) = 3n + (n-1) = 4n - 1$. For $e \ge 1$, $N(\omega^e) = 1 + N(\mathbf{0}) + N(e) = 1 + 1 + (4e-1) = 4e+1$, so $N(\omega) = 5$, and merging $m \ge 1$ copies of $\omega^e$ yields $m(4e+1) + (m-1) = (4e+2)m - 1$.
+
+For (2), if $\alpha = \mathbf{0}$ or $\beta = \mathbf{0}$ then $N(\alpha \# \beta) = N(\beta)$ or $N(\alpha) \le N(\alpha)+N(\beta)$. If $\alpha$ and $\beta$ have $k \ge 1$ and $m \ge 1$ principals respectively, induction on the length gives $N(\gamma_1,\dots,\gamma_r) = (r-1) + \sum_{j=1}^r N(\gamma_j)$; since $\alpha \# \beta$ merges the two lists into $k+m$ principals,
+\[
+N(\alpha \# \beta) = (k+m-1) + \sum N(\alpha_j) + \sum N(\beta_\ell) = N(\alpha) + N(\beta) + 1.
+\]
+
+For (3), $\omega^\alpha = \varphi_0(\alpha)$ either collapses to $\alpha$ (when $\alpha = \varphi_\xi(\gamma)$ with $\xi > 0$) or forms $((0,\alpha),)$ of size $1 + 1 + N(\alpha) = N(\alpha) + 2$. Similarly $\varepsilon_\alpha = \varphi_1(\alpha)$ either collapses to $\alpha$ or forms $((1,\alpha),)$ of size $1 + 3 + N(\alpha) = N(\alpha) + 4$. Also $N(\max(\alpha,\beta)\# 1) \le \max(N(\alpha), N(\beta)) + N(1) + 1 = \max(N(\alpha), N(\beta)) + 4$ (when $\max(\alpha,\beta)=0$, $N(1)=3 \le 1+4$).
+
+For (4), we induct on $N(\alpha)$: for $\alpha = \mathbf{0}$, $V(\mathbf{0}) = 1 = 2(1)-1$. For $k > 1$, $\mathrm{pad}$ adds $0$, so $V(\alpha) = V(\alpha_{\mathrm{init}}) + V(\alpha_{\mathrm{last}}) \le 2N_{\mathrm{init}} - 1 + 2N_{\mathrm{last}} - 1 < 2(N_{\mathrm{init}} + N_{\mathrm{last}} + 1) - 1 = 2N(\alpha) - 1$. For a single principal $(i,a)$, at most $2$ padding leaves are added, giving $V((i,a)) = V(i) + V(a) + \mathrm{pad}_{\mathrm{own}} \le (2N(i)-1) + (2N(a)-1) + 3 = 2(1 + N(i) + N(a)) - 1 = 2N((i,a)) - 1$.
+\end{proof}
+
+\begin{proposition}[Exact Initial Ordinal and Quadratic Vertex Bound]\label{prop:r2_init_vertices}
+Let $p$ be a closed \texttt{tree3\_rw\_bar.Proof} with replayed ASCII stream length $L = \mathrm{ch}(p)$, $\mathrm{BI}$-depth $b$, raw height $h$ (from \texttt{proof\_metrics}), and initial high cut rank $d = \texttt{h0\_high\_bound}((\texttt{'Raw'}, p, (), ()))$. Then:
+\begin{enumerate}
+\item $b \le h \le L$ and $d \le L$.
+\item The shifted initial ordinal $\alpha_{\mathrm{init}} = \omega + \texttt{h2\_ord}(\texttt{F}(E_1^d(H_0(\texttt{Raw}(p)))))$ satisfies $\alpha_{\mathrm{init}} = \varepsilon_{\exp_\omega^d(\omega^{b+1}(h+2))}$ and has exact Gallier binary syntax size
+\begin{equation}\label{eq:r2_init_exact}
+N(\alpha_{\mathrm{init}}) = (h+2)(4b+6) - 1 + 2d + 4,
+\end{equation}
+and tree vertex count $V(\alpha_{\mathrm{init}}) \le 2N(\alpha_{\mathrm{init}}) - 1 \le 8L^2 + 32L + 29$.
+\item On the $545$-row natural-$\mathrm{BI}$ proof \texttt{build\_closed\_bi\_proof(2)}, $L = 2{,}256{,}015$, $(b,h,d) = (1,13,5)$, $N(\alpha_{\mathrm{init}}) = 163$, and $V(\alpha_{\mathrm{init}}) = 215 \le 8L^2 + 32L + 29$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), structural induction on $p$ shows $b \le h$ at every node (both are $0$ at leaves, and each child step increases $h$ by $1$ and $b$ by at most $1$). Moreover, every node of $p$ emits a nonempty rule header and braces $\{\dots\}$ of at least $2$ ASCII characters plus the disjoint streams of its children, so $L_p \ge 1 + \max_c L_c$; induction gives $h \le L_p$. For $d$, \texttt{high\_rank} is invariant under closing (\texttt{Tree3A2Closing.high\_close}) and counts connectives strictly above set quantifiers in displayed cut formulas, each of which is an ASCII substring of $p$'s stream (hence has rank $< L_p$), while a \texttt{BI} node contributes floor $5$ (and any valid \texttt{BI} stream has length $> 50 \ge 5$). Thus $b, h, d \le L$.
+
+For (2), \texttt{h0\_ord} assigns $\omega^{b+1}(h+2)$, which by Lemma~\ref{lem:r2_gal_ops}(1) (with $e = b+1 \ge 1$ and $m = h+2 \ge 2$) has $N = (h+2)(4(b+1)+2) - 1 = (h+2)(4b+6)-1$. Each of the $d$ applications of $E_1$ wraps an ordinal strictly below $\varepsilon_0$ in $\alpha \mapsto \omega^\alpha$, never hitting an $\varepsilon$-fixed point and hence adding $2$ nodes each ($+2d$). Then $F$ applies $\varphi_1$, adding $4$ nodes to yield a principal $\varepsilon_\beta > \omega$. Left-addition by $\omega$ fixes $\varepsilon_\beta$ (\texttt{gal.add($\omega$, $\varepsilon_\beta$) = $\varepsilon_\beta$}), proving~\eqref{eq:r2_init_exact}. Using $b,h,d \le L$ and Lemma~\ref{lem:r2_gal_ops}(4),
+\[
+N(\alpha_{\mathrm{init}}) \le (L+2)(4L+6) - 1 + 2L + 4 = 4L^2 + 16L + 15,
+\qquad
+V(\alpha_{\mathrm{init}}) \le 2(4L^2 + 16L + 15) - 1 = 8L^2 + 32L + 29.
+\]
+Part (3) is verified directly on \texttt{build\_closed\_bi\_proof(2)}: $(13+2)(4\cdot 1 + 6) - 1 + 2\cdot 5 + 4 = 163$, and encoding $\alpha_{\mathrm{init}}$ gives $215$ vertices.
+\end{proof}
+
+\subsection{Cubic $D(s)$ Bound for $H_0$ and Structural Bound for $H_1/H_2$}
+
+\begin{lemma}[Cubic $H_0$ Ordinal Envelope]\label{lem:r2_d_cubic}
+For every integer $s \ge 2$, define
+\[
+D(s) = (4s+6)\bigl((s+6)(s+1)+8\bigr) + 8s + 64.
+\]
+For every well-formed $H_0$ descriptor $h$ with $\mathrm{ch}(h) \le s$, we have $N(\texttt{h0\_ord}(h)) \le D(s)$.
+\end{lemma}
+
+\begin{proof}
+We examine all $28$ constructors of $H_0$ in \texttt{a2\_nat\_bi\_extractor.py}, writing $s = \mathrm{ch}(h) \ge 2$:
+\begin{enumerate}
+\item \emph{Enclosing \texttt{BI} subproof bound ($b_2 + 1 \le s$):} At \texttt{UnfoldBI}, \texttt{CounterBI}, \texttt{CounterBI\_Y}, and \texttt{CounterBI\_lt}, the descriptor $h$ contains the \texttt{BI} node $p$ (\texttt{h[1]}), its target stage $k$ (\texttt{h[4]}), and nonempty tag/wrapper fields. Let $c_1 = p.\mathrm{children}[1]$ be the step premise of $p$, with metrics $(b_2, h_2) = \texttt{proof\_metrics}(c_1)$. By Proposition~\ref{prop:r2_init_vertices}(1), $b_2 \le h_2 \le |\mathrm{replay}(c_1)|$. In $p.\mathrm{replay}()$, the enclosing \texttt{BI} node emits its rule tag \texttt{"BI"}, three bracketed groups, braces \texttt{"\{,\}"}, and the nonempty stream of $c_0$, adding strictly more than $1$ ASCII character; hence $|\mathrm{replay}(p)| \ge |\mathrm{replay}(c_1)| + 2 \ge b_2 + 2$. Since $s = \mathrm{ch}(h) \ge 1 + \mathrm{ch}(p) + \mathrm{ch}(k) \ge 1 + |\mathrm{replay}(p)| + (k+1)$, we obtain
+\[
+b_2 + 1 \le |\mathrm{replay}(p)| - 1 < s, \qquad h_2 \le |\mathrm{replay}(p)| - 2 \le s - 2, \qquad k + 1 \le s.
+\]
+Therefore $e = b_2 + 1 \le s$ and $m \le (h_2 + 6)(k + 1) + 5 \le (s+4)s + 5 < (s+6)(s+1)+8$. By Lemma~\ref{lem:r2_gal_ops}(1),
+\[
+N(\omega^{b_2+1} m) = (4(b_2+1)+2)m - 1 \le (4s+6)\bigl((s+4)s + 5\bigr) - 1 < (4s+6)\bigl((s+6)(s+1)+8\bigr) < D(s).
+\]
+\item \emph{\texttt{Raw}:} Here $b \le h_{\mathrm{raw}} \le \mathrm{ch}(p) \le s - 2$, so $N(\omega^{b+1}(h_{\mathrm{raw}}+2)) = (4b+6)(h_{\mathrm{raw}}+2)-1 \le (4s-2)s - 1 < D(s)$.
+\item \emph{\texttt{Id}, \texttt{IdStep}, \texttt{CA2}--\texttt{CA5}, \texttt{BridgeZ1}, \texttt{BridgeZ2}:} Each returns $\texttt{o\_nat}(2r + c)$ with $c \le 8$ and $r = \texttt{ar\_rank}(A)$ for an arithmetic formula or predicator $A$ stored in $h$. Every connective/quantifier/membership constructor of $A$ contributes at least $2$ to $\mathrm{ch}(A)$ (and $\texttt{comp\_c}((\texttt{'in'},(\texttt{'num'},n),\mathrm{pred}),0)$ preserves $\texttt{ar\_rank}$ by \texttt{Tree3A2Closing.ar\_num\_close}), so $r \le \mathrm{ch}(A) < s$. By Lemma~\ref{lem:r2_gal_ops}(1), $N(\texttt{o\_nat}(2r+c)) \le 4(2s+8)-1 = 8s + 31 < 8s + 64 < D(s)$.
+\item \emph{\texttt{IA\_Chain}, \texttt{IA\_And}:} Here $r_P = \texttt{ar\_rank}((\texttt{'in'},(\texttt{'num'},0),P)) \le \mathrm{ch}(P) < s$ and $n \le \mathrm{ch}(n) - 1 \le s - 1$, so $2r_P + 3 + 2n \le 4s + 1$ and $N \le 4(4s+1) - 1 = 16s + 3$. Since $D(s) \ge 4s^3 + 34s^2 + 106s + 148 > 16s + 3$ for all $s \ge 0$, these cases lie strictly below $D(s)$.
+\item \emph{\texttt{CA0}, \texttt{CA1}, \texttt{IA\_Unpack}, \texttt{IA\_U1}--\texttt{IA\_U5}, \texttt{BridgeZ0}:} Each returns $\omega + c$ with $2 \le c \le 7$, so by Lemma~\ref{lem:r2_gal_ops}(1)--(2), $N(\omega + c) = 5 + (4c-1) + 1 = 4c + 5 \le 33 < D(s)$.
+\item \emph{\texttt{AxNode}, \texttt{CounterBI\_ge}, \texttt{CounterBI\_ge1}, \texttt{CounterBI\_ge2}:} Each returns $0, 4, 3$, or $2$, with $N \le 15 < D(s)$.
+\end{enumerate}
+Every one of the $28$ $H_0$ constructors satisfies $N(\texttt{h0\_ord}(h)) \le D(s)$.
+\end{proof}
+
+\begin{proposition}[Structural Ordinal Size Bound for $H_1$ and $H_2$]\label{prop:r2_h1h2_ord_size}
+Let $t$ be any $H_1$ or $H_2$ descriptor of unshared charge $s = \mathrm{ch}(t) \ge 2$. Then
+\[
+N(o(t)) \le (D(s) + 4)s, \qquad V(\omega + o(t)) \le 2(D(s) + 4)s + 11,
+\]
+where $o(t)$ denotes \texttt{h1\_ord($t$)} or \texttt{h2\_ord($t$)}.
+\end{proposition}
+
+\begin{proof}
+Let $k(t) \ge 1$ denote the number of $H_1/H_2$ constructor nodes (\texttt{H0, I1, R1, E1, F, Cut2, I2, R2, E2}) in $t$. Since every constructor tuple contributes at least $2$ to $\mathrm{ch}(t)$, we have $k(t) \le s$, and every embedded $H_0$ subdescriptor $h$ satisfies $\mathrm{ch}(h) \le s$. We prove by structural induction on $t$ that $N(o(t)) \le (D(s)+4)k(t) - 4$:
+\begin{itemize}
+\item Base $t = (\texttt{'H0'}, h)$: $k(t) = 1$, and Lemma~\ref{lem:r2_d_cubic} gives $N(o(t)) \le D(s) = (D(s)+4)\cdot 1 - 4$.
+\item $I_1, I_2$: $o(t) = o(\mathrm{sub})$ and $k(t) = 1 + k(\mathrm{sub})$, immediate from the induction hypothesis.
+\item $E_1, E_2$: by Lemma~\ref{lem:r2_gal_ops}(3), $N(\omega^{o(\mathrm{sub})}) \le N(o(\mathrm{sub})) + 2 \le (D(s)+4)k(\mathrm{sub}) - 2 < (D(s)+4)(k(\mathrm{sub})+1) - 4$.
+\item $F$: by Lemma~\ref{lem:r2_gal_ops}(3), $N(\varepsilon_{o(\mathrm{sub})}) \le N(o(\mathrm{sub})) + 4 \le (D(s)+4)k(\mathrm{sub}) \le (D(s)+4)(k(\mathrm{sub})+1) - 4$.
+\item $R_1, R_2$: by Lemma~\ref{lem:r2_gal_ops}(2), $N(o(t_0) \# o(t_1)) \le N(o(t_0)) + N(o(t_1)) + 1 \le (D(s)+4)(k(t_0)+k(t_1)) - 7 < (D(s)+4)(1+k(t_0)+k(t_1)) - 4$.
+\item $\mathrm{Cut}_2$: by Lemma~\ref{lem:r2_gal_ops}(3), $N(\max(o(t_0), o(t_1)) \# 1) \le \max(N(o(t_0)), N(o(t_1))) + 4 \le (D(s)+4)\max(k(t_0), k(t_1)) \le (D(s)+4)(1+k(t_0)+k(t_1)) - 4$.
+\end{itemize}
+Hence $N(o(t)) \le (D(s)+4)k(t) - 4 \le (D(s)+4)s$. Shifting by $\omega$ (\texttt{gal.add($\omega$, $o(t)$)}) either leaves $o(t)$ unchanged or prepends $\omega$, adding at most $N(\omega) + 1 = 6$ syntax nodes by Lemma~\ref{lem:r2_gal_ops}(1)--(2). Lemma~\ref{lem:r2_gal_ops}(4) then yields $V(\omega + o(t)) \le 2(N(o(t)) + 6) - 1 \le 2(D(s)+4)s + 11$.
+\end{proof}
+
+\subsection{16-Getter AST Inventory and Primitive Helper Envelope}
+
+\begin{lemma}[AST Inventory of the 16 Extractor Getters]\label{lem:r2_ast_inventory}
+In \texttt{a2\_nat\_bi\_extractor.py}, the $16$ getter functions
+\begin{gather*}
+\texttt{h0\_\{end, end\_fixed, ord, high\_bound, rule, rule\_and\_child\}}, \\
+\texttt{h1\_\{end, ord, high\_bound, rule, rule\_and\_child\}}, \\
+\texttt{h2\_\{end, ord, ar\_bound, rule, rule\_and\_child\}}
+\end{gather*}
+satisfy all of the following syntactic invariants (verified by \texttt{tree3\_a2\_structural\_control.inspect}):
+\begin{enumerate}
+\item \emph{Bounded body size and absence of loops:} The largest getter body has $3{,}916 < 4{,}096$ AST nodes, and none of the $16$ bodies contains a \texttt{For}, \texttt{While}, or \texttt{Lambda} AST node.
+\item \emph{Call-whitelist closure:} Every call inside the $16$ getters targets either another of the $16$ getters or one of the $33$ fixed primitive helpers (\texttt{close\_rw\_formula}, \texttt{comp\_c}, \texttt{rw.sub}, \texttt{rw.nnf}, \texttt{eval\_rw\_term}, \texttt{subst\_term}, \texttt{norm\_term}, \texttt{eval\_closed\_term}, \texttt{o\_nsum}, \texttt{o\_omega\_pow\_times}, \texttt{o\_exp}, \texttt{o\_eps}, \texttt{o\_max}, \texttt{o\_nat}, \texttt{proof\_metrics}, \texttt{high\_rank}, \texttt{ar\_rank}, \texttt{is\_nat\_lt\_relation}, \texttt{is\_conj\_ar}, \texttt{is\_disj\_ar}, \texttt{is\_disj\_high}, \texttt{is\_true\_lit}, \texttt{neg\_c}, \texttt{freeze\_env}, \texttt{thaw\_env}, \texttt{ne.get}, \texttt{se.get}, \texttt{rec.exists}, \texttt{rec.forall}, \texttt{rw.arrow}, \texttt{rw.induction\_form}, \texttt{rw.neg}, \texttt{wrap\_E2}, \texttt{\_cached\_raw\_result}) plus Python builtins (\texttt{any}, \texttt{frozenset}, \texttt{int}, \texttt{isinstance}, \texttt{max}, \texttt{ValueError}).
+\item \emph{Proper-field descent at $H_1/H_2$:} The $10$ functions \texttt{h1\_*} and \texttt{h2\_*} contain zero comprehensions and exactly $68$ getter call sites. At every one of these $68$ sites (resolving local variable aliases to their assignments), the first argument passed is a direct proper tuple field \texttt{arg[k]} ($k \ge 1$) of the input descriptor; no getter ever recurses on a newly constructed or returned child.
+\item \emph{$H_0$ comprehensions and bounded recursion:} Among \texttt{h0\_*}, the only comprehensions are \texttt{p.side} ($2\times$) and \texttt{res} ($1\times$) in \texttt{h0\_end}, \texttt{gamma} in \texttt{h0\_rule\_and\_child}, and \texttt{p.children} in \texttt{h0\_high\_bound}. The only recursive \texttt{h0\_end} calls follow the acyclic $2$-step chain $\texttt{CounterBI\_lt} \to \texttt{CounterBI\_Y} \to \texttt{CounterBI}$. The \texttt{h0\_high\_bound} tree traversal on raw proofs has its syntactic rank bound from Proposition~\ref{prop:r2_init_vertices}(1).
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Primitive Helper Envelope $P(v)$ and Getter Majorant $G(s)$]\label{lem:r2_helper_envelope}
+Define $P(v) = 2^{2^{v+64}}$ and $G(s) = P^{2^{32(s+64)}}(s+64)$ (iterating $P$ exactly $2^{32(s+64)}$ times from $s+64$). Then:
+\begin{enumerate}
+\item Every single call to a primitive helper on aggregate input charge $v \ge 0$ produces an output of unshared charge at most $P(v)$, and any \texttt{h0\_end} set comprehension over a sequent of at most $v$ formulas has aggregate charge at most $v\,P(v) + 1 \le P(P(v))$.
+\item Every call to any of the $16$ getters on an input of charge $s \ge 0$ executes fewer than $(2^{16})^{s+10} < 2^{32(s+64)}$ elementary size advances and returns a value of charge at most $G(s)$. Moreover, $G$ is represented in \texttt{pr\_syntax} with PR rank $18$ (\texttt{elementary} has rank~$13$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), structural induction on an arithmetic term $t$ of $m$ nodes over integer inputs $\le v$ gives $\mathrm{val}(t) + 1 \le (v+2)^m$: for $0$ or $v_i$, $\mathrm{val}+1 \le v+1 \le v+2$; for $\mathrm{succ}(a)$, $(a+1)+1 \le 2(a+1) \le (v+2)^{m_a+1}$; for $a+b$ or $ab$, $(a+b)+1 \le (a+1)(b+1)$ and $ab+1 \le (a+1)(b+1)$. In \texttt{close\_rw\_formula}, \texttt{comp\_c}, \texttt{rw.sub}, \texttt{rw.nnf}, \texttt{neg\_c}, and raw constructors, each substitution replaces each old occurrence at most once by an input expression (or predicator), and \texttt{rw.nnf} / \texttt{neg\_c} at most doubles connective count on implication expansion, so before numeric term collapse the AST has at most $4(v+1)^4$ nodes. Evaluating closed subterms therefore yields total unshared charge at most $(v+2)^{4(v+1)^4}$ (strictly covering the $2^{128}$ evaluated-integer growth example). Since $\log_2\bigl(4(v+1)^4 \lceil \log_2(v+3)\rceil\bigr) < v + 64$ for all $v \ge 0$, we have $(v+2)^{4(v+1)^4} < 2^{2^{v+64}} = P(v)$. The remaining primitives---environment sorting/lookup, rank queries (with \texttt{h0\_high\_bound} syntactically bounded by $v$), \texttt{proof\_metrics}, ordinal mergers/wrappers (bounded also by $D(v) \ll P(v)$), \texttt{wrap\_E2} (one tag per unit of a charged integer), and finite comparisons---all satisfy output charge $\le P(v)$. In \texttt{h0\_end}, each comprehension closes at most $v$ elements independently, giving aggregate charge $\le v\,P(v)+1 \le P(P(v))$ since $P(v) \ge 2^{2^{64}} > v+1$.
+
+For (2), by Lemma~\ref{lem:r2_ast_inventory}(3)--(4), the $H_1/H_2$ descent chain has depth at most $s$ (strictly decreasing proper-subdescriptor size at each of the $68$ sites). Adding at most $8$ levels for the outer dispatcher, $H_0$ subcalls (\texttt{CounterBI\_lt} $\to$ \texttt{CounterBI\_Y} $\to$ \texttt{CounterBI} and \texttt{h0\_end}), and context helpers gives total call-tree depth $\le s + 8$. Each getter body has $\le 3{,}916 < 4{,}096$ AST nodes, so charging $\le 2^{16}$ elementary operations and subcalls per body (counting each comprehension as $2$ elementary $P$-advances) bounds the total number of elementary $P$-advances by $(2^{16})^{s+10} = 2^{16(s+10)} < 2^{32(s+64)}$. Tracking the running aggregate charge $v$ under $v \mapsto P(v+64)$ from initial aggregate $s+64$ proves output charge $\le G(s)$. In \texttt{pr\_syntax}, defining \texttt{plus} (rank~$3$), \texttt{double} (rank~$4$), \texttt{exp2} (rank~$7$), constant $64 = \texttt{double}^6(1)$ (rank~$10$), \texttt{shift} ($x+64$, rank~$11$), \texttt{elementary} ($2^{2^{x+64}}$, rank~$13$), \texttt{iterate} (rank~$16$), \texttt{rounds} ($2^{32(s+64)}$, rank~$17$), and \texttt{getter} ($\texttt{iterate}(\texttt{shift}(s), \texttt{rounds}(s))$) yields exact PR rank $18$.
+\end{proof}
+
+\subsection{Rank-28 Lifetime Accounting, Quadratic Initializer, and Reconciliation}
+
+\begin{theorem}[Unconditional Rank-28 Lifetime Control and Quadratic Initializer]\label{thm:r2_rank28}
+Let $p$ be a closed natural-order-$\mathrm{BI}$ \texttt{tree3\_rw\_bar.Proof} of the pinned $12{,}934$-character $<$-language sentence $\exists u\, I(u)$ (\texttt{SHA-256 6f73d38e...}; lowered to the $22{,}991$-character $=$-language sentence \texttt{exists\_u\_I\_form}, \texttt{SHA-256 628023bb...}) with replayed ASCII length $L \le E = e_{1000}$ (where $e_0 = 1$, $e_{k+1} = 2^{e_k}$).
+\begin{enumerate}
+\item \emph{Eight-$G$ per-step allowance (rank~$25$) and rank-$28$ lifetime control:} Defining $A(s) = G^{(8)}(s)$ ($\operatorname{rank} = 25$) and $f_{\mathrm{pure}}(z, i) = A^{i+1}(z)$ yields a primitive-recursive majorant of exact rank~$28$ in \texttt{pr\_syntax} with $40$ shared definitions (\texttt{SHA-256 9371b8c72686d596c4847da0033f7bdeedf70e950d51755fab4d307b7eed295b}) that bounds the vertex count of every Gallier tree at step $i$ (and in the final finite tail) along the $H_0 \to H_1 \to H_2$ extraction of $p$.
+\item \emph{Static matrix dictionary and quadratic initializer:} The pinned matrix $I(u)$ has $726$ distinct syntax nodes; its redundant ASCII table of source nodes, lowered formulas, free-variable keys, PR truth programs, and quantifier/gap selectors occupies $3{,}199{,}449$ bytes (\texttt{SHA-256 e3f7810cc03a0189207f6e22483a1cd9eee73188bd13bfc8667e2e20bd12ad7e}) with fixed allowance $16(3{,}199{,}449 + 1)^2 = 163{,}783{,}684{,}840{,}000$. The quadratic initializer
+\begin{equation}\label{eq:r2_quad_init}
+z(L) = 64\,(L + 163{,}783{,}684{,}840{,}000 + 64)^2
+\end{equation}
+covers the initial state, initial Gallier tree ($\le 8L^2+32L+29$), pinned source/target syntax ($17{,}978$ and $28{,}282$), and static dictionary, and satisfies
+\begin{equation}\label{eq:r2_init_cap}
+z(L) \le 1024\,E^2 \le 2^E = e_{1001} \qquad \text{for all } L \le E = e_{1000}
+\end{equation}
+(formally verified in Lean~$4$ as \texttt{Tree3A2OrdinalSteps.initializer\_cap}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), at step $i$ of the external $H_2$ descent, let $s_i$ bound the aggregate charge of the live state tuple $(t_i, \mathrm{rule}_i, \mathrm{index}_i, t_{i+1}, \texttt{h2\_end}(t_{i+1}), \mathrm{origins}_{i+1}, \texttt{h2\_ord}(t_{i+1}), \mathrm{tail}_i)$. Eight successive applications of $G$ cover every component of this transition:
+\begin{enumerate}
+\item[(a)] $G(s_i)$ covers $\mathrm{rule}_i = \texttt{h2\_rule}(t_i)$ by Lemma~\ref{lem:r2_helper_envelope}(2);
+\item[(b)] $G^{(2)}(s_i)$ covers the source-label index selection on $\mathrm{rule}_i$: for a false conjunctive principal, \texttt{tree3\_direct\_choice\_size.py} proves every quantifier limit is $\le 10(1+s)^4$ and every source term / gap witness is $\le 128(1+s)^6 \ll G(G(s_i))$ (while a disjunctive witness already resides inside $\mathrm{rule}_i$ at full numerical charge);
+\item[(c)] $G^{(3)}(s_i)$ covers the indexed child $t_{i+1} = \texttt{h2\_rule\_and\_child}(t_i, \mathrm{index}_i)[1]$;
+\item[(d)] $G^{(4)}(s_i)$ covers the child end sequent $\texttt{h2\_end}(t_{i+1})$ and any newly instantiated component $\texttt{comp\_c}$;
+\item[(e)--(f)] $G^{(6)}(s_i)$ covers restricting the source-label $\mathrm{origins}$ table to $\texttt{h2\_end}(t_{i+1})$ and adjoining at most one new label (the table has at most $|\texttt{h2\_end}(t_i)|$ entries, each pairing a subformula of the fixed $726$-node matrix with its finite tuple of inputs, so restriction and single-entry insertion take at most a quadratic enlargement in the table and new sequent, well inside two $G$-steps);
+\item[(g)] $G^{(7)}(s_i)$ covers $\texttt{h2\_ord}(t_{i+1})$ and the shifted Gallier tree vertex count $V(\omega + \texttt{h2\_ord}(t_{i+1})) \le 2(D(s')+4)s' + 11 \ll G(s')$ (Proposition~\ref{prop:r2_h1h2_ord_size});
+\item[(h)] $G^{(8)}(s_i)$ covers the final finite ordinal tail $w, w-1, \dots, 0$ after a true outer candidate $w$ (whose trees have at most $8w+1$ vertices, dominated by $G^{(8)}(s_i)$).
+\end{enumerate}
+Note that independent getters on the same input share an allowance because $G$ exceeds the actual elementary step count by more than the fixed multiplicity factor. Iterating $A = G^{(8)}$ (rank $18 + 7 = 25$) $i+1$ times via \texttt{fold(1, advance(start), advance(old))} adds $+3$ (namely $+1$ for \texttt{compose} in the step branch and $+2$ for \texttt{rec}), yielding exact PR rank~$28$ and $40$ shared definitions (\texttt{SHA-256 9371b8c7...}).
+
+For (2), at $L \le E = e_{1000}$, we have $163{,}783{,}684{,}840{,}000 < 2^{48} \ll e_{1000} = E$ and $64 < E$, so $L + 163{,}783{,}684{,}840{,}000 + 64 \le 4E$, giving $z(L) \le 64(4E)^2 = 1024 E^2$. By induction on $u \ge 32$: at $u=32$, $1024 \cdot 32^2 = 2^{20} \le 2^{32}$; for $u \ge 32$, $1024(u+1)^2 \le 2 \cdot 1024 u^2 \le 2 \cdot 2^u = 2^{u+1}$ (since $(u+1)^2 \le 2u^2$ for $u \ge 3$). Taking $u = E > 32$ proves $1024 E^2 \le 2^E = e_{1001}$. The initial raw descriptor, empty environments, and $d$ high wrappers cost $L + 14 + 4d \le 5L + 14$; the initial Gallier tree has $\le 8L^2+32L+29$ vertices; the target and source formulas cost $28{,}282$ and $17{,}978$; and the redundant $726$-node dictionary ($3{,}199{,}449$ bytes) costs at most $16(3{,}199{,}449+1)^2$ even under unary field coding, all summed inside $z(L)$.
+\end{proof}
+
+\begin{proposition}[Architectural Reconciliation: Rank~28 vs.\ Rank~20 vs.\ Rank~285]\label{prop:r2_reconcile}
+The three PR-rank figures appearing across the project correspond to three distinct, mutually consistent accounting architectures, summarized in Table~\ref{tab:r2_reconcile}:
+\begin{enumerate}
+\item \emph{Unconditional pure-source structural control (rank~$28$, $40$ defs, \texttt{SHA-256 9371b8c7...}):} Constructed by \texttt{tree3\_a2\_structural\_control.py} directly from Lemma~\ref{lem:r2_helper_envelope} and Theorem~\ref{thm:r2_rank28}. It bypasses the $61$-definition \texttt{norm\_iface} wrapper of \texttt{tree3-normalization-padding-interface.py} and avoids embedding the rank-$246$ matrix reader (\texttt{1,367}/\texttt{1,406} defs, \texttt{SHA-256 32dca5ef...}) inside $G(s)$ by charging the static $726$-node dictionary ($3{,}199{,}449$~B) inside $z(L)$ and bounding false indices by $128(1+s)^6$.
+\item \emph{Conditional $E_2/K_{10}$ wrapper route (rank~$20$ in \texttt{pad}, rank~$19$ / $32$ defs in \texttt{pr\_syntax}):} Constructed by \texttt{a2\_nat\_bi\_extractor.build\_numeric\_pr\_majorant()} and \texttt{tree3\_a2\_numeric\_control.py}. As shown by the $2{,}090$-character \texttt{Exists}/\texttt{Reflex} $128$-factor product counterexample ($2^{128} > 4(2204+1)^4 = 9.456\times 10^{13}$), evaluated \texttt{('num', v)} outputs defeat polynomial $4(s+1)^4$ bounds, whereas $(s+2)^s < 2^{2^{s+2}} = p_{\mathrm{local}}(s)$ (and $(d+2)^{d+2} \le E_2(s) = 2^{2^s}$ for $s \ge 64$, $d = 4(s+1)^4$) covers evaluated arithmetic outputs. Feeding $p_{\mathrm{local}}$ (rank~$9$) into \texttt{norm\_iface} gives $u \le E_5$, $q \le E_9$, and $c \le E_{10} = K_{10}$, with total iterated rank $20 = \max(20, 9+9)$ (\texttt{pad}) / $19$ (\texttt{pr\_syntax}), conditional on $E_2(s)$ covering all local accessors.
+\item \emph{General \texttt{norm\_iface} wrapper over $D1$--$D4$ (rank~$285$, $61$ wrapper defs):} When \texttt{assemble\_f1\_f4\_tree3.py} feeds an arbitrary rank-$r$ local payload majorant into \texttt{tree3-normalization-padding-interface.py}'s $61$-definition wrapper, the composite rank is $\max(20, r+9)$. On $D1$--$D4$'s maximum package rank $r = 276$ (Section~\ref{sec:d1_d4}), this yields $\max(20, 276+9) = 285 \ll 2^{2^{1000}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Reconciliation of PR control ranks across the three A2 size-control architectures.}\label{tab:r2_reconcile}
+{\small\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Route & Rank & Defs & Seed $z(L)$ & Scope / Hypothesis & Reference \\
+\midrule
+Pure-source structural & $28$ & $40$ & $64(L+1.638\times 10^{14}+64)^2$ & Unconditional ($726$-node dict in $z$) & \texttt{tree3\_a2\_structural\_control.py} \\
+Conditional $E_2/K_{10}$ & $20$ / $19$ & $32$ & $2L + 64$ & Conditional on $p_{\mathrm{local}} \le E_2(s)$ & \texttt{tree3\_a2\_numeric\_control.py} \\
+\texttt{norm\_iface} over $D1$--$D4$ & $285$ & $61$ & Package $z \le e_{1001}$ & General rank-$r$ ($\max(20, r+9)$) & \texttt{assemble\_f1\_f4\_tree3.py} \\
+\bottomrule
+\end{tabular}
+}}
+\end{table}
+
+\subsection{Primitive-Recursive Padding and the $n(3)$/$n(4) \to \mathrm{TREE}(3)$ Startup Theorem}
+
+Recall Friedman's Ackermann hierarchy~\cite{friedman2001} (see also the historical notes~\cite{fom272,fom273}): $A_1(t) = 2t$, $A_{k+1}(t) = A_k^t(1)$ ($t \ge 1$), diagonal $B(t) = A_t(t)$, and $n(k)$ the maximum length of a $k$-letter sequence $a_1\dots a_n$ with no $1 \le i < j \le \lfloor n/2\rfloor$ such that $a_i\dots a_{2i}$ is a subsequence of $a_j\dots a_{2j}$, while $\mathrm{TREE}(3)$ is well-defined by Kruskal's tree theorem~\cite{kruskal1960}. Let $H_0(t) = t+1$ and $H_{j+1}(t) = H_j^t(t)$ be the iteration hierarchy bounding \texttt{tree3\_primitive\_recursive\_padding.py}'s rank-$j$ PR programs (specifically, on inputs $\le n$ with $n \ge 2$, any rank-$j$ program in the padding grammar outputs at most $H_j(n)$).
+
+\begin{lemma}[Hierarchy Comparison and $n(4)$ Diagonal Bounds]\label{lem:r2_ackermann}
+For all $d \ge 0$ and $t \ge 1$, $2H_d(t) \le A_{\max(1,d)}(2t)$. Consequently, for every $0 \le d \le 2^{2^{1000}}$ and $1 \le x \le e_{1006}$, setting $M = B^3(1) = B(4) = A_4(4) = e_{65536}$ and $Z = B^4(1) = A_M(M)$ gives
+\begin{equation}\label{eq:r2_startup_chain}
+2H_d(x) \le A_{\max(1,d)}(2x) \le B^4(1) = B(B(4)) < B(B(7000)) < B(B(M)) = B^5(1) < n(4),
+\end{equation}
+and the quadratic padding factor $\mathrm{scale}(d) = 2d^2 + 10d + 24$ satisfies $\mathrm{scale}(d)\,H_d(\max(2,x)) \le Z^2 \le 2^Z \le B^5(1) < n(4)$.
+\end{lemma}
+
+\begin{proof}
+At $d=0$, $2H_0(t) = 2(t+1) \le 4t = A_1(2t)$ for $t \ge 1$. At $d=1$, $H_1(t) = 2t$, so $2H_1(t) = 4t = A_1(2t)$. Inducting on $d \ge 1$: if $2H_d(u) \le A_d(2u)$ for all $u \ge 1$, then monotonicity of $A_d$ gives $2H_d^j(t) \le A_d^j(2t)$ for all $j \ge 0$ (in particular at $j=t$). Since $A_d(u) \ge 2u$, $A_d^t(1) \ge 2^t \ge 2t$, whence $2H_{d+1}(t) = 2H_d^t(t) \le A_d^t(2t) \le A_d^t(A_d^t(1)) = A_d^{2t}(1) = A_{d+1}(2t)$.
+
+For the numerical inequalities, $B(1)=2$, $B(2)=4$, $A_3(t) = e_t$, and $A_4(3) = A_3(4) = 65{,}536$, so $M = B^3(1) = B(4) = A_4(4) = e_{65536}$. Since $e_5 = 2^{65536} > 2^{1000}$, we have $d \le 2^{2^{1000}} < e_6 < M$ and $2x \le 2e_{1006} \le e_{1007} < M$. By rank and argument monotonicity of $A$, $A_{\max(1,d)}(2x) \le A_M(M) = B^4(1) = Z$. Since $4 < 7000 < M = B(4)$ and $B$ is strictly increasing, $B^4(1) = B(B(4)) < B(B(7000)) < B(B(M)) = B^5(1)$. For every PR rank $d \le 7197$ (covering all actual project ranks: pure-source rank~$28$, conditional rank~$20$, and wrapped rank~$285$), the peer-reviewed three-letter lower bound $n(3) > A_{7198}(158386)$ of Friedman~\cite{friedman2001} already gives $B_{\mathrm{pad}}(d,x) < n(3) \le n(4)$ directly (machine-checked in \texttt{Tree3ThreeLetterStartup.lean} and \texttt{ProtocolC/ThreeLetterCombBridge.lean}), eliminating any dependence on the stronger four-letter bound $n(4) > B^{B(187196)}(1)$ stated in Friedman's unpublished lecture notes~\cite{friedman2000notes} (Theorem~8.4; cf.~\cite{fom272}).
+
+Finally, since $M \ge 16$, $\mathrm{scale}(d) = 2d^2 + 10d + 24 \le 4M^2 \le 2^M \le A_M(M) = Z$, while $H_d(\max(2,x)) \le A_M(M) = Z$ (covering $x \le e_{1006}$ and $\max(2,x) \le e_{1006}$). Hence $\mathrm{scale}(d)\,H_d(\max(2,x)) \le Z^2 \le 2^Z \le A_Z(Z) = B(Z) = B^5(1) < n(4)$.
+\end{proof}
+
+\begin{theorem}[PR-Padding and $n(3)$/$n(4) \to \mathrm{TREE}(3)$ Startup Theorem]\label{thm:r2_startup}
+Let $T_1, \dots, T_m$ be a nonempty bad sequence of nonempty unlabelled rooted trees (no $T_i$ admits an inf- and root/order-preserving embedding into $T_j$ for $i < j$) such that $|T_i| \le f(x, i)$ for a program $f$ in the primitive-recursive padding grammar with $d = \max(1, \operatorname{rank}(f)) \le 2^{2^{1000}}$ (in particular $d \le 7197$ for all project routes: ranks~$28$, $20$, and $285$) and $x \le e_{1006}$. Let $W = d(d+3)/2$, $L_{\mathrm{pad}} = \mathrm{scale}(d) = 4(W+d+6) = 2d^2+10d+24$, and $B_{\mathrm{pad}} = L_{\mathrm{pad}}\,H_d(\max(2,x))$. Then:
+\begin{enumerate}
+\item For all $d \le 7197$, the peer-reviewed three-letter bound $n(3) > A_{7198}(158386)$~\cite{friedman2001} gives $B_{\mathrm{pad}} - 1 < n(3) \le 14 + 5\lfloor n(3)/2 \rfloor$ directly (and for general $d \le 2^{2^{1000}}$, Lemma~\ref{lem:r2_ackermann} gives $B_{\mathrm{pad}} \le 14 + 5\lfloor n(4)/2\rfloor$), so the corrected $3$-label marked prefix (built from $14$ starter trees and $5$-comb blocks over a maximal block-bad word, every tree containing label~$2$ or~$3$) truncates to length $B_{\mathrm{pad}} - 1$.
+\item Defining guarded trees $G(T, v)$ of size $d+2+|T|+\sum_{j=0}^d (j+1)v_j$ (a root with a depth-$(d+1)$ guard branch carrying $T$ and $v_j$ side paths of length $j+1$) and labelling every guarded tree by~$1$ preserves badness across blocks and strictly descending lexicographic vectors $v$ within each block, while keeping $|G(T_i, v)| \le L_{\mathrm{pad}} u$ at every level-$0$ call starting at position $L_{\mathrm{pad}} u$ ($u \ge \max(2,x,i+1,|T_i|)$). Appending the guarded all-$1$ block sequence of length $L_{\mathrm{pad}}\,H_d^m(n_1) - B_{\mathrm{pad}}$ to the truncated $3$-label prefix yields a valid $\mathrm{TREE}(3)$ sequence of length $L_{\mathrm{pad}}\,H_d^m(n_1) - 1 > m$, proving $m < \mathrm{TREE}(3)$.
+\item For any unary PR function $g$ of witness $s \le m$ (in particular $g(u) = 2^{2^{(u+4)^4}}$, which has rank~$10$), replacing $d$ by $\max(1, \operatorname{rank}(f), \operatorname{rank}(g)) \le 7197$ (or $\le 2^{2^{1000}}$ in the legacy envelope) yields $g(s) \le H_d(n_m) < L_{\mathrm{pad}}\,H_d(n_m) \le \mathrm{TREE}(3)$.
+\end{enumerate}
+All combinatorial components of (1)--(2) and the primary $n(3)$ startup route for $d \le 7197$ are machine-checked inside Lean~4's pure-\texttt{Init} kernel (\texttt{ProtocolC/CombStartup.lean}, \texttt{ProtocolC/ThreeLetterCombBridge.lean}, and \texttt{ProtocolC/A2Discharged.lean}) and composed into the primary $n(3)$-only end-to-end extraction theorem in \texttt{ProtocolC/UnconditionalMathlibEndToEnd.lean} (Stage~1 \texttt{ACCEPT} at \texttt{c406de11}; whereas the $51$-module Stage~1 closure declares three allowlisted published axioms---\texttt{kruskal\_tree\_theorem\_1960}, \texttt{friedman\_2001\_n3\_lower\_bound}, and the quarantined legacy \texttt{friedman\_2001\_n4\_lower\_bound}---the primary $n(3)$ theorem in \texttt{ProtocolC/UnconditionalMathlibEndToEnd.lean} depends strictly on the first two, superseding the external exhaustive Python checks and repairing the unreviewed FOM~\#272~\cite{fom272} Lemmas~1(ii)--(iii) and~3--4 via the nonterminal-$2$ invariant on starters $T_3, T_4$ and unique terminal-$2$ on combs).
+\end{theorem}
+
+\begin{proof}
+For (1), Lemma~\ref{lem:r2_ackermann} gives $B_{\mathrm{pad}} \le B^5(1) < n(4) \le 14 + 5\lfloor n(4)/2\rfloor$ for $n(4) \ge 1$. In \texttt{tree3-comb-startup.py}, the $14$ starters ($|T_i| \le i$, sizes $1,2,3,4,5,6,7,7,9,8,7,6,5,4$) form an antichain of $91$ pairs; starters $T_1, T_2, T_5,\dots,T_{14}$ carry label~$3$ or $\ge 2$ copies of label~$2$, while $T_3 = 2[1,1]$ and $T_4 = 2[1[1[1]]]$ carry a nonterminal label~$2$. Every $5$-comb $C(w_r, h)$ ($h \in \{5,4,3,2,1\}$) has a unique terminal leaf~$2$ and four-vertex antichain teeth $H_1,\dots,H_4$ encoding $w_r = a_r\dots a_{2r}$, so no starter embeds in any comb and $C(u,h) \hookrightarrow C(v,k)$ iff a letter-preserving subsequence ends early enough to leave $\ge h-k$ inactive spine vertices. Thus the length-$(14+5\lfloor n(4)/2\rfloor)$ prefix is bad, obeys $|S_i| \le i$, and never uses all-$1$ trees.
+
+For (2), because every tree in the $3$-label prefix has a vertex of label~$2$ or~$3$, none embeds into any all-$1$ guarded tree $G(T_i, v)$. Within the all-$1$ continuation starting at position $B_{\mathrm{pad}} = L_{\mathrm{pad}} n_1$ with $n_1 = H_d(\max(2,x))$, the guard branch places the root of $T_i$ at depth $d+2$, forcing any embedding $G(T_i, v) \hookrightarrow G(T_j, w)$ to map $T_i$ into $T_j$ (forbidden if $i < j$); when $i=j$, the induced bijection on $T_i$ fixes the $d+2$ guard-path ancestors and forces $v \le_{\mathrm{lex}} w$ by counting side branches of length $\ge \ell+1$, contradicting the strict descending lexicographic order of emitted vectors $v$. Maintaining $n_i \ge \max(2,x,i+1,|T_i|)$ at each block start (via $n_{i+1} = H_d(n_i) \ge H_d(\max(2,x,i+1)) \ge |T_{i+1}|$) and observing that $d+2+u+Wu+(L_{\mathrm{pad}}-1) \le L_{\mathrm{pad}} u$ holds for all $u \ge 2$ (since $L_{\mathrm{pad}} - 2(W+1) = 2W+4d+22 \ge d+1$) ensures $|G(T_i, v)|$ never exceeds its absolute position. Hence the concatenated bad sequence has length $L_{\mathrm{pad}}\,H_d^m(n_1) - 1 > m$, giving $m < \mathrm{TREE}(3)$.
+
+For (3), $g(u) = 2^{2^{(u+4)^4}}$ has rank~$10$ (addition~$3$, multiplication~$6$, $2^{(\cdot)}$~$6$, two squarings~$7,8$, two exponentials~$9,10$). Taking $d' = \max(d, 10) \le 2^{2^{1000}}$ keeps $f$ valid and gives $g(s) \le H_{d'}(n_m) < L_{\mathrm{pad}}\,H_{d'}(n_m) \le \mathrm{TREE}(3)$.
+\end{proof}
+
+\subsection{Explicit Hash-Delta Resolution and Scope Boundaries}
+
+\begin{remark}[Hash-Delta Resolution and Three Scope Boundaries]\label{rem:r2_hash_delta}
+To close the uniform-size audit cleanly against Astra's inventory (\texttt{20261205-pure-initial-ordinal-and-accessor-inventory.md}), we record the exact SHA-256 history of \texttt{neon\_tracks/a2\_nat\_bi\_extractor.py}:
+\begin{enumerate}
+\item \emph{Earlier getter AST digest} (Astra~\#22 initial inventory):
+\begin{center}\small\texttt{a479f67dfdeb7b3521b60c8577cfdb015d1cb0bcd2353b11d334e12f8f7faa4e}.\end{center}
+\item \emph{Intermediate extractor file SHA-256} (after introducing \texttt{build\_numeric\_pr\_majorant} and \texttt{\_cached\_raw\_result}):
+\begin{center}\small\texttt{b8014187e9cb23c1043efa7cf3064fed0f6e6f147ed03fa65dbe14dc35206558}.\end{center}
+\item \emph{Current audited extractor file SHA-256} (\texttt{neon\_tracks/a2\_nat\_bi\_extractor.py}, unchanged in all $16$ getters):
+\begin{center}\small\texttt{23d236ca61f8069f3850d6c5838d828bb18b9084829b749315dd08417a07e63d},\end{center}
+whose $16$-getter AST dump has exact SHA-256
+\begin{center}\small\texttt{789a553871ab46b0c0f5b2a961d392f5e17fe75bdeedfca5d64db0e982fbf10f}.\end{center}
+\end{enumerate}
+Programmatic re-verification (\texttt{audit\_r2\_lifetime\_and\_startup.py}) confirms that every structural invariant---$16$ getters, maximum body size $3{,}916 < 4{,}096$ AST nodes, $68$ proper-field call sites, zero recursion on returned children, $P(v)/G(s)$ envelope, and the rank-$28$ ($40$-def) serialization \texttt{9371b8c7...}---holds identically on the current file.
+
+Finally, this size-control audit carries three explicit scope boundaries, each discharged elsewhere in the manuscript:
+\begin{enumerate}
+\item \emph{Local correctness and cut-rank descent:} Theorem~\ref{thm:r2_rank28} bounds the size of extraction states assuming local correctness, cut-rank reduction, and strict ordinal decrease; those are proved unconditionally in Section~\ref{sec:r1} (Theorems~\ref{thm:r1_lc} and~\ref{thm:r1_witness}).
+\item \emph{Natural-order $\mathrm{BI}$ restriction:} The extractor requires every $\mathrm{BI}$ node to satisfy \texttt{tree3\_a2\_natural\_domain.check\_domain} ($y \notin \mathrm{free}(B)$ and strict natural order $y < x$ with fresh additive gap $g \notin \{x,y\}$), avoiding Rathjen--Weiermann $\theta(\Omega^\omega)$ collapsing functions~\cite{rw1993}.
+\item \emph{Closed counted derivation of $\exists u\, I(u)$:} Applying Theorem~\ref{thm:r2_rank28}'s $L \le e_{1000}$ cutoff requires a single closed, counted \texttt{tree3\_rw\_bar} derivation of the pinned $12{,}934$-character $<$-language $\exists u\, I(u)$ sentence ($22{,}991$-character lowered $=$-language \texttt{exists\_u\_I\_form}) of unshared length $L_{\mathrm{full}} \le e_{1000}$; at the Protocol~B mathematical proof level this is established in Sections~\ref{sec:b1_b6}--\ref{sec:f1_f4} (Theorems~\ref{thm:f1_closure} and~\ref{thm:f2_tower}), whereas at the Protocol~C Lean~4 level the Stage~1 extraction bridge (\texttt{c406de11}) is accepted and full machine-compilation of the closed proof object (Gate~D) remains open future work.
+\end{enumerate}
+\end{remark}

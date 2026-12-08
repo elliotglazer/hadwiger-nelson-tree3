@@ -1,0 +1,137 @@
+\section{Foundations, Calculi, and Extraction Interface ($A1$--$A4$)}\label{sec:a1_a4}
+
+This section establishes the foundational specification for the quantitative Hadwiger--Nelson theorem: the pinned $\Sigma^0_1$ arithmetic endpoint ($A1$), the controlled-descent interface to Sections~\ref{sec:r1} and~\ref{sec:r2} ($A2$), the closed-form calculus-conversion bounds between natural deduction, ordered sequent calculus, one-sided Rathjen--Weiermann calculus~\cite{rw1993}, indexed postorder lines, and primitive-recursive (PR) interpretation ($A3$), and the $25$-group shared analytic lemma pool with its $\mathrm{Cut}+\mathrm{CA}$ crossover theorem ($A4$).
+
+\subsection{Workstream $A1$: The Pinned Endpoint $\exists u\, I(u)$ and Factored $M_I$ Cross-Check}
+
+Let $E = (\mathbb{R}_{\mathrm{alg}})^2$ denote the real algebraic plane equipped with the unit-distance adjacency relation $(x_1 - x_2)^2 + (y_1 - y_2)^2 = 1$ for distinct points $(x_1,y_1) \neq (x_2,y_2)$. Write $e_0 = 1$ and $e_{k+1} = 2^{e_k}$ for the base-$2$ exponential tower.
+
+\begin{definition}[Direct-Witness Sentence $\exists u\, I(u)$]\label{def:a1_iu}
+In the two-sorted prefix arithmetic language over $(0, s, +, \cdot, =, <)$ with G\"odel remainder coding $\beta(i,v;\,\mathrm{num},\mathrm{stride}) \equiv \exists t \le \mathrm{num}\,\bigl(v < m_i \land \mathrm{num} = t \cdot m_i + v\bigr)$ where $m_i = 1 + (i+1)\cdot\mathrm{stride}$, the pinned $\Sigma^0_1$ sentence $\exists u\, I(u)$ quantifies $u$ externally and bounds parameters $n,m,H,q,\mathrm{table},\mathrm{step},c_p,c_s,t_p,t_s < u$, power tables $T = (4H)^{10m^4}$ ($128HT < q$) and $5^n$, $2n$ coordinate records $(a_i, p_i)$ with $\deg(p_i) \le m < H$ and signed coefficients bounded strictly by $H$, homogeneous Horner evaluations $F_j = v F_{j+1} + p_j G_{j+1}$, $G_j = q G_{j+1}$ at $v \in \{a_i, a_i+2\}$ verifying $p_i(a_i/q) < 0 < p_i((a_i+2)/q)$, and a universal quantifier over base-$5$ words $w < 5^n$ asserting a monochromatic distinct pair $v \neq w$ satisfying
+\begin{equation}\label{eq:a1_edge_guard}
+\bigl|(a_{x_v} - a_{x_w})^2 + (a_{y_v} - a_{y_w})^2 - q^2\bigr| < 32 H q.
+\end{equation}
+The canonical prefix $<$-language encoding of $\exists u\, I(u)$ has length $12{,}934$ ASCII symbols ($332$ distinct subformulas; SHA-256 \texttt{6f73d38e1d9caa5c\allowbreak cbcd4e9f24a03f38\allowbreak e90d9848925b2221\allowbreak c3935a4939514822}), which lowers via \texttt{lowerLt 41} (defined and verified inside the accepted $51$-module Stage~1 closure in \texttt{ProtocolC/TargetIFormula.lean} and kernel-certified in \texttt{ProtocolC/TargetFormulaSHA256Full.lean}) to the $22{,}991$-symbol $=$-language sentence \texttt{exists\_u\_I\_form} (SHA-256 \texttt{628023bb62e3ba92\allowbreak 4311a42c7c446a17\allowbreak fb5f0818447ce827\allowbreak 8f9d264608d22eaa}; positive NNF digest \texttt{3d7ade98...}).
+\end{definition}
+
+\begin{theorem}[$A1$ Decoder Soundness and Factored $M_I$ Cross-Check]\label{thm:a1_endpoint}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Soundness of $\exists u\, I(u)$:} From any witness $u \in \mathbb{N}$ satisfying $I(u)$, decoding the $2n$ coordinate records yields a finite unit-distance graph $G' \subset (\mathbb{R}_{\mathrm{alg}})^2$ of chromatic number $\chi(G') = 6$ (after deleting redundant vertices to achieve vertex-minimality) such that every coordinate $z_i$ has primitive integer minimal polynomial $p_{\min,i} \in \mathbb{Z}[t]$ obeying the three simultaneous strict bounds
+\[
+|V(G')| \le n < u, \qquad \deg(z_i) \le m < H < u, \qquad \mathrm{ht}(p_{\min,i}) \le H(H+2)^m < T < q < u.
+\]
+\item \textbf{Factored $M_I$ Halting Cross-Check:} Let $M_I$ be the fixed blank-tape deterministic binary Turing machine ($273{,}820$ register clauses, $15{,}329$ registers, $113{,}339{,}300{,}599$ binary states) searching for an accepting certificate. Its factored $\Sigma^0_1$ halting sentence $H_{M_I} = \exists U\,\exists T_{\mathrm{halt}} < U\, D_{\mathrm{fact}}(U, T_{\mathrm{halt}})$ has $93{,}843{,}397$ prefix symbols ($93{,}848{,}509$ equality-language symbols, SHA-256 \texttt{c841880cf1e3450150129c4b1b7fc3576bf88ec071c78ee19e4b00450f804725}), unique state decoding $T_{\mathrm{halt}} = t_{\mathrm{halt}}(M_I) < U$, and one-sided \texttt{tree3\_rw\_bar} permutation bound
+\[
+|\mathrm{permute}(H_{M_I})| \le (4n_{M_I}+20)\bigl(20\cdot 520(n_{M_I}+100)+100\bigr) = 366{,}394{,}183{,}855{,}207{,}687{,}200 < 2^{69},
+\]
+where $n_{M_I} = 93{,}848{,}509$ (cross-checked via the project's A2 extractor in Sections~2--3 and \texttt{ProtocolC/M1FactoredHalt.lean}; cf.\ the unreviewed historical notes~\cite{fom273,fom273reply}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), fix any witness $u$ satisfying $I(u)$. By induction on $j = m, m-1, \dots, 0$, the homogeneous Horner recurrence gives $G_0 = q^{m+1}$ and $F_0 = q^m p_i(v/q)$ for $v \in \{a_i, a_i+2\}$. Since $q > 0$, the strict sign conditions $F_0(a_i) < 0 < F_0(a_i+2)$ imply $p_i(a_i/q) < 0 < p_i((a_i+2)/q)$, so the Intermediate Value Theorem supplies a real algebraic root $z_i \in (a_i/q, (a_i+2)/q)$ of $p_i$. Because $p_i$ has nonzero leading coefficient $\ell_i$ ($1 \le |\ell_i| < H$) and all coefficients bounded in magnitude by $H$, Cauchy's root bound gives $|z_i| \le 1 + H/|\ell_i| \le H + 1$. Since $0 < z_i - a_i/q < 2/q$, replacing each coordinate $z_i$ by $a_i/q$ changes differences $(z_1 - z_2)$ by at most $2/q$, and $|z_1 - z_2| \le 2(H+1) \le 3H$ (as $H > m \ge 1$ implies $H \ge 2$). Hence on any edge satisfying~\eqref{eq:a1_edge_guard}, writing $e = (z_1 - z_2)^2 + (z_3 - z_4)^2 - 1$,
+\[
+|e| \le \frac{\bigl|(a_{x_v}-a_{x_w})^2 + (a_{y_v}-a_{y_w})^2 - q^2\bigr|}{q^2} + 2\cdot 2(3H)\cdot\frac{2}{q} + 2\cdot\left(\frac{2}{q}\right)^2 < \frac{32H}{q} + \frac{24H}{q} + \frac{8}{q^2} < \frac{64H}{q}.
+\]
+Because $128HT < q$, we have $|e| < 1/T$. On the other hand, let $K = \mathbb{Q}(z_1, z_2, z_3, z_4)$, so $[K:\mathbb{Q}] \le m^4$, and set $M = (\ell_1 \ell_2 \ell_3 \ell_4)^2 \le H^8$. Since $\ell_i z_i$ is an algebraic integer, $Me$ is an algebraic integer in $K$. Under every embedding $\sigma : K \hookrightarrow \mathbb{C}$, $|\sigma(z_i)| \le H+1$, so $|\sigma(Me)| \le H^8\bigl(2(2(H+1))^2 + 1\bigr) \le H^8(18H^2 + 1) < (4H)^{10}$ for $H \ge 2$. If $e \neq 0$, then $|\operatorname{Nm}_{K/\mathbb{Q}}(Me)| \ge 1$, giving
+\[
+|e| \ge \frac{1}{M}\prod_{\sigma \neq \mathrm{id}} |\sigma(Me)|^{-1} > (4H)^{-10([K:\mathbb{Q}])} \ge (4H)^{-10m^4} = \frac{1}{T},
+\]
+contradicting $|e| < 1/T$. Thus $e = 0$ holds identically for every choice of roots $z_i \in (a_i/q, (a_i+2)/q)$, independent of root multiplicity.
+
+Identifying coincident points in $E$ preserves proper $5$-colourability by pullback, and the universal quantifier over $w < 5^n$ proves that the induced graph $G_0 \subset E$ on the $n$ points is not $5$-colourable. Passing to a vertex-minimal non-$5$-colourable induced subgraph $G' \subseteq G_0$ yields $\chi(G') = 6$ (since deleting any vertex gives a $5$-colouring, and assigning that vertex colour $6$ gives a $6$-colouring). Finally, by Gauss's lemma, each primitive minimal polynomial $p_{\min,i} \in \mathbb{Z}[t]$ divides $p_i$ in $\mathbb{Z}[t]$, so $\deg(p_{\min,i}) \le \deg(p_i) \le m < H < u$, its leading coefficient is at most $|\ell_i| < H$, and by Vieta's formulas its coefficients have magnitude at most $|\ell_i|(1 + H + 1)^m \le H(H+2)^m < (4H)^{10m^4} = T < q < u$, while $|V(G')| \le n < u$.
+
+For part~(2), in $D_{\mathrm{fact}}(U, T_{\mathrm{halt}})$, every step variable $(T, \mathrm{MODE}, \mathrm{PC}, \mathrm{OFF}, \mathrm{OP}, X, Y, Z,\allowbreak \mathrm{SYM}, \mathrm{TS}, \mathrm{TD}, \mathrm{TW}, \mathrm{HI}, \mathrm{LO}, K) < U$ is bounded below its modular divisor in \texttt{update(machine)} and \texttt{read\_field}, so CRT remainders and Euclidean quotients uniquely determine the register tape state at each clock tick $T < T_{\mathrm{halt}}$, forcing $T_{\mathrm{halt}} = t_{\mathrm{halt}}(M_I) < U$. Expanding the $72$ inequalities of $H_{M_I}$ into equality language adds $72 \cdot 71 = 5{,}112$ chars ($93{,}843{,}397 + 5{,}112 = 93{,}848{,}509$). Since $\mathrm{nnf}(\mathrm{lower}(H_{M_I}))$ has $< n_{M_I}$ connectives/quantifiers, \texttt{identity(side, H)} produces $\le 4n_{M_I} + 20$ inference nodes with $113$ bound variables (unary index $\le 258$ bytes), bounding each formula field by $520(n_{M_I}+100)$ and each node record (with $7$-byte \texttt{side}) by $20\cdot 520(n_{M_I}+100)+100$, whose product is $366{,}394{,}183{,}855{,}207{,}687{,}200 < 2^{69}$.
+\end{proof}
+
+\subsection{Workstream $A2$: Extraction Interface to Sections~\ref{sec:r1} and~\ref{sec:r2}}
+
+The quantitative extraction from a finite proof of $\exists u\, I(u)$ to $\mathrm{TREE}(3)$ relies on the Buchholz-style $H_0 \to H_1 \to H_2$ extractor in \texttt{neon\_tracks/a2\_nat\_bi\_extractor.py}~\cite{buchholz1991,ar2012,ab2010,gallier1991}, whose local correctness and lifetime/startup bounds are proved in Sections~\ref{sec:r1} and~\ref{sec:r2} and formally discharged with zero open contract hypotheses in the Protocol~C Lean~4.30.0-rc2 + Mathlib bridge (\texttt{ProtocolC/A2Discharged.lean}, \texttt{ProtocolC/ThreeLetterCombBridge.lean}, and the primary $n(3)$-only end-to-end theorem in \texttt{ProtocolC/UnconditionalMathlibEndToEnd.lean}; Stage~1 outside review \texttt{ACCEPT} at \texttt{c406de11}, verdict SHA-256 \texttt{98c75f4a...}). The accepted $51$-module Stage~1 closure declares three allowlisted published axioms (\texttt{kruskal\_tree\_theorem\_1960}, \texttt{friedman\_2001\_n3\_lower\_bound}, and the quarantined legacy \texttt{friedman\_2001\_n4\_lower\_bound}), while the primary $n(3)$ extraction theorem \texttt{ProtocolC/UnconditionalMathlibEndToEnd.lean} depends strictly on the first two (\texttt{kruskal\_tree\_theorem\_1960} and \texttt{friedman\_2001\_n3\_lower\_bound}); full machine-compilation of the closed proof object into Lean~4 under Gate~D remains open future work.
+
+\begin{theorem}[$A2$ Controlled-Descent and Startup Interface]\label{thm:a2_interface}
+Let $P$ be any closed \texttt{tree3\_rw\_bar} derivation of $\exists u\, I(u)$ satisfying the natural-order $\Pi^1_2\text{-BI}$ domain predicate \texttt{check\_domain(P)} ($y \notin \mathrm{free}(B)$ and fresh additive gap $g \notin \{x,y\}$) of canonical ASCII length $L_{\mathrm{full}} \le e_{1000}$.
+\begin{enumerate}
+\item By Theorems~\ref{thm:r1_lc} and~\ref{thm:r1_witness} (Section~\ref{sec:r1}), the $H_0 \to H_1 \to H_2$ descent preserves local correctness (\texttt{LC}), drops high cuts to arithmetic cuts, strictly decreases Veblen ordinals below $\varphi_2(0) < \Gamma_0$, maintains the semantic false-side invariant on all non-target sequent formulas, and terminates in finitely many steps with a true witness $u \in \mathbb{N}$ satisfying $I(u)$.
+\item By Theorems~\ref{thm:r2_rank28} and~\ref{thm:r2_startup} (Section~\ref{sec:r2}), the pure-source structural control over $H_0 \to H_1 \to H_2$ has primitive-recursive rank $28$ ($40$ definitions, $\le 7197 \ll 2^{2^{1000}}$), the quadratic initializer satisfies $z(L_{\mathrm{full}}) \le 1024 e_{1000}^2 < e_{1001}$, the sentinel G\"odel code satisfies $G(w) < 2^{8L_{\mathrm{full}}+1} < e_{1002} \ll e_{1006}$, and the $3$-label PR-padding and peer-reviewed $n(3) > A_{7198}(158386)$ startup theorem~\cite{kruskal1960,friedman2001} (cf.\ historical notes~\cite{fom271,fom272}) yield $u < \mathrm{TREE}(3)$ (and $2^{2^u} < \mathrm{TREE}(3)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate by composing Theorems~\ref{thm:r1_lc}--\ref{thm:r1_witness} (Section~\ref{sec:r1}) with Theorems~\ref{thm:r2_rank28}--\ref{thm:r2_startup} (Section~\ref{sec:r2}), applied to the closed natural-order-$\mathrm{BI}$ sentence $\exists u\, I(u)$ of Definition~\ref{def:a1_iu}.
+\end{proof}
+
+\subsection{Workstream $A3$: Calculus Conversion Bounds and Unconditional PR Interpretation}
+
+We now prove explicit closed-form conversion bounds across all proof calculi used in Sections~\ref{sec:b1_b6}--\ref{sec:f1_f4}.
+
+\begin{lemma}[NNF Length and Local Scaffolding Bounds]\label{lem:a3_nnf}
+For every arithmetic or second-order formula $f$ in the prefix syntax over $(0, s, +, \cdot, =, \in, !, \&, |, >, A, E)$ and every polarity $\pm$,
+\[
+|\mathrm{nnf}(f,\pm)| \le \frac{4}{3}|f| \le 2|f|.
+\]
+At each logical node of a set-context LK proof with parent-and-current window width $w$, the local \texttt{tree3\_rw\_bar} expansion uses at most $2$ target inferences and local scaffolding length at most $32w + 512$.
+\end{lemma}
+
+\begin{proof}
+By structural induction on $f$. Binary connectives (\texttt{\&}, \texttt{|}, \texttt{>}) and quantifiers (\texttt{A}, \texttt{E}) are translated in place (\texttt{>} becomes \texttt{|} or \texttt{\&} of length $1$), preserving length. Negation prefixes (\texttt{!}) are pushed inward and absorbed until reaching an atomic formula \texttt{=t1t2} or \texttt{mt1S}. The shortest valid atom is \texttt{=00} of length $3$, which gains at most one \texttt{!} character to become \texttt{!=00} of length $4 = \frac{4}{3}\cdot 3$. Hence every atom scales by at most $4/3$, and by linearity across subformulas $|\mathrm{nnf}(f,\pm)| \le \frac{4}{3}|f| \le 2|f|$.
+
+For local scaffolding, \texttt{check\_logical\_window} in \texttt{tree3\_rw\_bar.py} verifies that each source rule expands to at most $2$ target rules (\texttt{Or0}+\texttt{Or1} for \texttt{R>}, \texttt{L\&}, \texttt{R|}; $1$ rule for \texttt{R\&}, \texttt{L|}, \texttt{L>}, \texttt{RA}, \texttt{LA}, \texttt{RE}, \texttt{LE}, \texttt{cut}; $0$ for \texttt{Wl}, \texttt{Wr}, \texttt{L!}, \texttt{R!}). Each target node record serializes \texttt{rule[side][data][result]\{...\}}. By the NNF bound, each formula doubles at most in length; copying the local context at most twice per node (\texttt{side} and \texttt{result}) across $\le 2$ nodes plus rule tags, delimiters, and auxiliary witness/cut formulas costs at most $32w + 512$ ASCII characters.
+\end{proof}
+
+\begin{theorem}[$A3$ Calculus Conversions and Unconditional PR Interpretation]\label{thm:a3_conversions}
+\leavevmode
+\begin{enumerate}
+\item \textbf{ND $\to$ Set-LK $\to$ Ordered-LK:} Each natural-deduction inference expands to $1$--$3$ set-context LK nodes ($20$ for \texttt{ind} via \texttt{derive\_induction} = \texttt{CA} + \texttt{setind} + \texttt{Cut} + conversions; $4$ for \texttt{sym}/\texttt{trans}/\texttt{cong}/\texttt{subst}). On \texttt{recurrence\_proof()} ($134$ ND lines, $31{,}720$ ND symbols), Set-LK DAG has $484$ lines ($248{,}959$ symbols), unshared Set-LK has $1{,}060$ nodes ($292{,}201$ symbols), and unshared Ordered-LK has $1{,}495$ nodes ($427{,}954$ symbols).
+\item \textbf{Master Ordered/Set-LK $\to$ \texttt{tree3\_rw\_bar} Bound:} Any closed Set/Ordered-LK derivation with $N_{\mathrm{src}} \ge 1$ unshared source nodes, maximum logical window $w_{\mathrm{loc}}$, and maximum standalone leaf $L_{\mathrm{leaf}}$ converts to an unshared \texttt{tree3\_rw\_bar} proof with $S = \max(L_{\mathrm{leaf}}, 32w_{\mathrm{loc}} + 512)$ obeying
+\begin{equation}\label{eq:a3_master_rw}
+\begin{aligned}
+N_{\mathrm{RW}} &\le N_{\mathrm{src}} S, \\
+L_{\mathrm{RW}}^{\mathrm{A3}}(N_{\mathrm{src}}, w_{\mathrm{loc}}, L_{\mathrm{leaf}}) &:= 16 N_{\mathrm{RW}} (8 N_{\mathrm{RW}} S + 2S)\left(\left\lfloor \frac{S + 2N_{\mathrm{RW}} + 2}{2}\right\rfloor + 1\right) \le 256 N_{\mathrm{src}}^3 S^4.
+\end{aligned}
+\end{equation}
+In particular, the $107$-deduction corpus ($N_{\mathrm{src}} = 7{,}292{,}095 < 2^{24}$, $w_{\mathrm{loc}} = 68{,}798$, $S < 2^{22}$) fits in $< 2^{46+71+49+4} = 2^{170}$ symbols, and the $123$-deduction corpus ($N_{\mathrm{src}} = 9{,}157{,}476 < 2^{24}$, $w_{\mathrm{loc}} = 331{,}050$, $L_{\mathrm{leaf}} = 3{,}051{,}121$, $S < 2^{24}$) fits in $< 2^{48+51+75+4} = 2^{178}$ symbols.
+\item \textbf{Indexed Postorder Line Codec (\texttt{tree3\_flat\_proof\_codec}):} Every unshared \texttt{tree3\_rw\_bar} proof stream of ASCII length $L$ and $n \ge 1$ inference nodes converts to a recoverable postorder line sequence of length
+\[
+\ell_{\mathrm{flat}}(L, n) \le 4L + n + (n-1)\operatorname{bitlength}(n),
+\]
+bounding the $113$- and $123$-deduction collections simultaneously by $(4 + 1 + 178) 2^{178} = 183\cdot 2^{178} < 2^{186}$.
+\item \textbf{Literal-Cut Two-Sided LK Simulation:} Any literal-sequents-only cut proof of length $L \ge 8$ simulates in $< 16(L+1)^3$ lines of $< 64(L+1)^2$ characters each, totaling $< 1024(L+1)^5$ characters.
+\item \textbf{Unconditional PR Interpretation ($< 2^{70}$):} Discharging the $247$ PR axioms ($169$ predicates, max arity $6$, \texttt{largest\_term} $= 50{,}011$, \texttt{cost} $= 12{,}503{,}518$, relative Tait bound $3{,}391{,}820{,}018{,}668{,}673{,}180 < 2^{62}$) via $R1$ ($9{,}908$-symbol bounded tape \texttt{history\_formula}, $620{,}604{,}260$ RW), $R2$ ($439$ instructions: $396$ \texttt{comp} + $21$ \texttt{proj} + $16$ \texttt{rec} + $5$ \texttt{zero} + $1$ \texttt{succ}, $287{,}230{,}697$ RW), $R3$ ($169$-rank $U$-\texttt{CA} + $247$ axiom proofs + $247$ root \texttt{Cut}s costing $974{,}407{,}343$ cut scaffolding without re-traversing $D = 2{,}770{,}828$ interior nodes, $1{,}071{,}081{,}199$ RW), and $R4$ ($64\times$ Tait-to-RW translation, $217{,}076{,}481{,}194{,}795{,}083{,}520$ RW) yields an unconditional \texttt{tree3\_rw\_bar} proof of total length
+\[
+L_{\mathrm{PR,uncond}} = 217{,}076{,}481{,}196{,}773{,}999{,}676 < 2^{70}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(2), replacing each of the $N_{\mathrm{src}}$ source nodes by its local Lemma~\ref{lem:a3_nnf} derivation gives $N_{\mathrm{RW}} \le N_{\mathrm{src}} S$ target nodes. Choosing capture-free eigenvariables in unary starting above $S$ (at most $2$ per target node) bounds all new indices by $S + 2N_{\mathrm{RW}}$. Since original variable tokens have length $\ge 2$ (\texttt{v.}), the unary token growth factor is at most $\lfloor (S + 2N_{\mathrm{RW}} + 2)/2 \rfloor + 1$. Along any root-to-leaf path, the unrenamed side context accumulated from at most $N_{\mathrm{RW}}$ ancestors of local width $\le S$ has length at most $N_{\mathrm{RW}} S$, and charging both \texttt{side} and \texttt{result} fields plus local delimiters and spelling overhead ($16\times$) gives~\eqref{eq:a3_master_rw}. With $N_{\mathrm{src}} < 2^{24}$, $S < 2^{22}$ ($107$-corpus), $N_{\mathrm{RW}} < 2^{46}$, unary growth $< 2^{49}$, unrenamed per-node $< 2^{71}$, and $2^4$ delimiters give $< 2^{170}$; with $S < 2^{24}$ ($123$-corpus), $N_{\mathrm{RW}} < 2^{48}$, unary growth $< 2^{51}$, and unrenamed per-node $< 2^{75}$ give $< 2^{178}$.
+
+For~(3), binary variable tokens \texttt{v<bin>.} have length $\lfloor \log_2 \max(1,j) \rfloor + 3 \le 2(j+2)$ for all $j \ge 0$ (checked at $j=0$: $3 \le 4$), unary constructors satisfy $3 + |a'| \le 4(1 + |a|)$, and binary constructors satisfy $4 + |a'| + |b'| \le 4(1 + |a| + |b|)$. Across $n$ postorder lines, each of the $n-1$ internal edges is printed once as a binary premise index of length $\le \operatorname{bitlength}(n)$ plus $1$ newline/delimiter per node, giving $\ell_{\mathrm{flat}} \le 4L + n + (n-1)\operatorname{bitlength}(n)$. Since every node record has $L_k \ge 10 n_k$, summing over the $113$ or $123$ roots ($\sum L_k < 2^{178}$) gives $(4 + 1 + 178)2^{178} = 183\cdot 2^{178} < 2^{186}$. Note that \texttt{recover()} pops \texttt{stack[-count:]}, so \texttt{flat()} is unshared.
+
+For~(4), set $d = L+1 \ge 9$. Any simulated sequent has $\le s_{\max} = 2d+2$ entries. Each cut block uses $\le 2$ weakenings $+ 2d$ exchanges $+ 1$ multiplicative cut $+ s_{\max}(s_{\max}-1)/2$ bubble-sort exchanges $+ s_{\max}$ contractions $= 2d^2 + 7d + 6 < 16d^2$ lines, while identity blocks use $1 + d + d(d-1)/2 < 16d^2$ lines; across $< d$ source nodes this gives $< 16d^3$ lines. Since $\operatorname{bitlength}(16d^3) \le 5 + 3d$ for $d \ge 9$, each line has length $\le (2d+2)(4L+1) + (4L+2) + 3(5+3d) + 21 = 8d^2 + 11d + 31 < 64d^2$, yielding $< 16d^3 \cdot 64d^2 = 1024(L+1)^5$.
+
+For~(5), native Tait terms contain only \texttt{0}, \texttt{s(...)}, and at most one variable, so \texttt{largest\_term} $= V + \max(F,T) + 2 = 38{,}724 + 11{,}285 + 2 = 50{,}011$ (additive). Balanced pairing \texttt{pair\_size(a,b) = 4 + 3a + 2b} satisfies \texttt{tuple\_size(m) <= (largest\_term+1)*5\string^\{ceil(log2 m)\}} ($= 6{,}251{,}500$ at $m=6$), giving \texttt{cost} $= 4 + 4 + 3(170) + 2(6{,}251{,}500) = 12{,}503{,}518$ and relative bound $2\cdot 12{,}503{,}518 \cdot 135{,}634{,}587{,}959 + 2{,}770{,}828 \cdot 359{,}002 = 3{,}391{,}820{,}018{,}668{,}673{,}180 < 2^{62}$. Discharging the $247$ PR axioms at the root avoids re-traversing the $D = 2{,}770{,}828$ interior nodes: each root \texttt{Cut} pays only \texttt{endpoint\_len (3,585,947) + A\_bg (359,002) + 20}, totaling $974{,}407{,}343$ symbols, and adding $R1$ ($620.6\mathrm{M}$), $R2$ ($287.2\mathrm{M}$), $R3$ ($1.071\mathrm{B}$), and $R4$ ($64\times$ relative bound) sums to $217{,}076{,}481{,}196{,}773{,}999{,}676 < 2^{70}$.
+\end{proof}
+
+\subsection{Workstream $A4$: The $25$ Shared Lemma Groups and $\mathrm{Cut}+\mathrm{CA}$ Crossover}
+
+Across Workstreams $B1$--$E11$, shared analytic and arithmetic lemmas fall into $25$ canonical groups in \texttt{a4\_cut\_ca\_pool.json}: $20$ closed or set-parameterized groups proved \textbf{once} and instantiated via root \texttt{Cut} + \texttt{CA} (\texttt{A4-01}, \texttt{A4-02}, \texttt{A4-03}, \texttt{A4-06}, \texttt{A4-07}, \texttt{A4-B1}--\texttt{A4-B4}, \texttt{A4-C1}--\texttt{A4-C4}, \texttt{A4-D1}--\texttt{A4-D2}, \texttt{A4-E1}--\texttt{A4-E5}, totaling $6{,}341{,}893{,}444$ single-prove RW symbols, $22$ in $\mathsf{ACA}_0$ and $3$ in $\mathsf{ACA}_0 + \Pi^1_2\text{-BI}$ overall), and $5$ schematic \texttt{Macro-Inline} entries (\texttt{A4-04} \texttt{tait.crossing}, \texttt{A4-05} \texttt{leibniz}, \texttt{A4-08} $100$ additive interval cases, \texttt{A4-09} arithmetic \texttt{ind}, and \texttt{A4-C5} raw \texttt{barNatPi11}).
+
+\begin{theorem}[$A4$ $\mathrm{Cut}+\mathrm{CA}$ Crossover and DAG Blowup Elimination]\label{thm:a4_pool}
+Let a closed shared lemma $\Lambda$ have indexed DAG size $S_\Lambda^{\mathrm{DAG}}$, unshared \texttt{tree3\_rw\_bar} size $S_\Lambda^{\mathrm{RW}}$ ($n_\Lambda$ nodes), statement length $|\Lambda|$, parameter substitution factor $c_{\mathrm{sub}}$, and \texttt{CA} instantiation formula length $|\varphi_{\mathrm{CA}}|$, and suppose $\Lambda$ is invoked $k \ge 1$ times inside a main proof of $N_{\mathrm{main}}$ nodes and average local context width $W_{\mathrm{ctx}}$.
+\begin{enumerate}
+\item \textbf{Exponential Tree vs.\ Linear DAG:} Unshared macro-inlining through $h$ nested levels of fanout $m \ge 2$ incurs $\Omega(m^h)$ proof-tree size, whereas indexed DAG sharing and root-\texttt{Cut} factoring scale as $O(h)$ and $O(1)$ proves of $\Lambda$ respectively.
+\item \textbf{Closed-Form Reuse Pricing and Crossover:}
+\begin{align*}
+L_{\mathrm{inline}} &\approx k\bigl(c_{\mathrm{sub}} S_\Lambda^{\mathrm{RW}} + n_\Lambda W_{\mathrm{ctx}}\bigr), \\
+L_{\mathrm{Cut,RW}} &\le S_\Lambda^{\mathrm{RW}} + N_{\mathrm{main}} |\Lambda| + k\bigl(2|\Lambda|^2 + 4 c_{\mathrm{sub}} |\Lambda| + |\varphi_{\mathrm{CA}}| + 4|\Lambda|\bigr), \\
+L_{\mathrm{DAG}} &\le S_\Lambda^{\mathrm{DAG}} + k\cdot O\bigl(\operatorname{bitlength}(N_{\mathrm{DAG}}) + c_{\mathrm{sub}}|\Lambda| + |\varphi_{\mathrm{CA}}|\bigr).
+\end{align*}
+Hence whenever $S_\Lambda^{\mathrm{RW}} \gg |\Lambda|^2$ and $k\, c_{\mathrm{sub}} S_\Lambda^{\mathrm{RW}} > N_{\mathrm{main}} |\Lambda| + S_\Lambda^{\mathrm{RW}}$, root $\mathrm{Cut}+\mathrm{CA}$ strictly dominates unshared macro-inlining even inside unshared \texttt{tree3\_rw\_bar}. Across all $20$ \texttt{Cut+CA} groups in the pool, \texttt{single\_prove\_cost + k * per\_use\_cost < k * unshared\_rw\_size} holds with zero anomalies.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In an unshared tree, each of the $k$ call sites copies the substituted subproof ($c_{\mathrm{sub}} S_\Lambda^{\mathrm{RW}}$) and propagates the surrounding context $W_{\mathrm{ctx}}$ across all $n_\Lambda$ nodes; across $h$ nested levels of multiplicity $m \ge 2$, this multiplies by $m$ per level, giving $\Omega(m^h)$ (verified empirically on the $104$-deduction archive: $153{,}258{,}163$ Set-DAG vs.\ $255{,}118{,}682$ unshared Set [$1.665\times$] vs.\ $389{,}056{,}627$ unshared Ordered [$2.539\times$]). With root \texttt{Cut}, $\Lambda$ is proved once ($S_\Lambda^{\mathrm{RW}}$) with empty side context; carrying $|\Lambda|$ across $N_{\mathrm{main}}$ nodes adds $N_{\mathrm{main}} |\Lambda|$; and each of the $k$ instantiations pays one identity/cut elimination ($\le 2|\Lambda|^2$), quantifier specialization ($4 c_{\mathrm{sub}} |\Lambda|$), \texttt{CA} witness ($|\varphi_{\mathrm{CA}}|$), and instantiation window ($4|\Lambda|$). Subtracting gives the stated crossover threshold.
+\end{proof}

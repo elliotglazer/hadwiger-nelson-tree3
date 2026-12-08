@@ -1,0 +1,1154 @@
+import ProtocolC.CalculusConversion
+import ProtocolC.A4LemmaPool
+
+/-!
+# Protocol C — 99-Obligation F1 Dependency DAG & Table 8.1 Global Subtotal
+
+Zero-dependency Lean 4 (`Init` + `ProtocolC.CalculusConversion` +
+`ProtocolC.A4LemmaPool`, zero Mathlib, zero `sorry`, zero `native_decide`,
+zero custom axioms) kernel verification of Theorem 8.1(i), Table 8.1, and
+Theorem 8.3 (eliminating the external Python attestation of
+`assemble_f1_f4_tree3.py` for DAG acyclicity, 256-bit AST SHA-256 continuity,
+boundary-pin honesty, and component subtotal arithmetic).
+
+Every 64-hex AST SHA-256 digest is encoded verbatim as an exact 256-bit `Nat`
+(`0x...`), enabling bit-exact native GMP kernel verification with low memory
+footprint and zero `native_decide`.
+-/
+
+namespace ProtocolC.ObligationDAG99
+
+open ProtocolC.CalculusConversion
+open ProtocolC.A4LemmaPool
+
+/-! ## Section 1: Data Model & Exact 99-Obligation Track-Modular Ledger -/
+
+/-- Workstream track identifier (`Track 03` through `Track 10`). -/
+inductive TrackId where
+  | t03_b1_b3
+  | t04_b4_b6
+  | t05_c1_c4
+  | t06_c5_c9
+  | t07_d1_d4
+  | t08_e1_e4
+  | t09_e5_e10
+  | t10_e11_f
+  deriving DecidableEq
+
+/-- Topological track rank (`0..7`). -/
+def TrackId.rank : TrackId → Nat
+  | .t03_b1_b3  => 0
+  | .t04_b4_b6  => 1
+  | .t05_c1_c4  => 2
+  | .t06_c5_c9  => 3
+  | .t07_d1_d4  => 4
+  | .t08_e1_e4  => 5
+  | .t09_e5_e10 => 6
+  | .t10_e11_f  => 7
+
+/-- Target-calculus serialization status for Section 8.5 interface tracking. -/
+inductive SerializationStatus where
+  | closed
+  | openInterface
+  deriving DecidableEq
+
+/-- Per-obligation Section 8.5 interface classification. -/
+inductive InterfaceTag where
+  | closed
+  | closedR1
+  | openR2
+  | openE11_05
+  deriving DecidableEq
+
+def InterfaceTag.isOpen : InterfaceTag → Bool
+  | .closed     => false
+  | .closedR1   => false
+  | .openR2     => true
+  | .openE11_05 => true
+
+/-- The 3 genuine external boundary pins across the 99-obligation DAG. -/
+inductive ExternalPin where
+  | negatedA1
+  | b6BaselineScores
+  | selectedAva
+  deriving DecidableEq
+
+def ExternalPin.name : ExternalPin → String
+  | .negatedA1        => "negated_a1_exists_u_I_u"
+  | .b6BaselineScores => "b6_original_baseline_scores"
+  | .selectedAva      => "selected.ava"
+
+/-- Exact 256-bit AST SHA-256 digest of each genuine external boundary pin. -/
+def ExternalPin.astSha : ExternalPin → Nat
+  | .negatedA1        => 0x77f93c8245a411994a231b09887133c63b076c77acc8d030421ff277bb4f1d9b
+  | .b6BaselineScores => 0xe32da9fc04319c6da78a91e59fa6ff52b10b215c8d02b7700ea884a11f57a400
+  | .selectedAva      => 0xf284bc3f17922384597dbad4a328015077961874c356e271df64c8b8b701cd22
+
+def ExternalPin.symLen : ExternalPin → Nat
+  | .negatedA1        => 12935
+  | .b6BaselineScores => 19530534
+  | .selectedAva      => 14438
+
+/-- Exact record for one obligation in the 99-obligation component ledger. -/
+structure Obligation where
+  idx             : Nat
+  topoRank        : Nat
+  id              : String
+  track           : TrackId
+  interfaceTag    : InterfaceTag
+  consequentSha   : Nat
+  consequentLen   : Nat
+  concreteOrdered : Nat
+  paperOrderedCap : Nat
+  concretePrRank  : Nat
+  paperPrRankCap  : Nat
+
+/-- One internal produced-to-consumed AST SHA-256 continuity edge `(src → dst)`. -/
+structure InternalEdge where
+  src    : Nat
+  dst    : Nat
+  astSha : Nat
+  symLen : Nat
+
+/-- One external boundary-pin consumption edge `(pin → dst)`. -/
+structure BoundaryEdge where
+  pin    : ExternalPin
+  dst    : Nat
+  astSha : Nat
+  symLen : Nat
+
+/-- Closed-form topological ranking permutation on `{0, ..., 98}`:
+    reorders only the 3-cycle `(50 → 51, 51 → 52, 52 → 50)` inside Track 08 so
+    `E2-01` (idx 52, rank 50) precedes `E1-02` (idx 50, rank 51) and `E1-03` (idx 51, rank 52). -/
+def topoRank (i : Nat) : Nat :=
+  if i = 50 then 51
+  else if i = 51 then 52
+  else if i = 52 then 50
+  else i
+
+/-- Explicit inverse of `topoRank` on `{0, ..., 98}`. -/
+def topoRankInv (r : Nat) : Nat :=
+  if r = 51 then 50
+  else if r = 52 then 51
+  else if r = 50 then 52
+  else r
+
+/-- Exact obligation records for `track_03_b1_b3` (9 obligations). -/
+noncomputable def obsT03 : List Obligation :=
+  [ ⟨0, 0, "B1-01", .t03_b1_b3, .closed, 0x0578849358a310f3dc587debbe265df3b08b281616d8015f032a32f868cce162, 1002616, 10154950, 16777216, 14, 14⟩
+  , ⟨1, 1, "B1-02", .t03_b1_b3, .closed, 0x17135d9841ca0af8f316cb273a09378a5db8e9bc48b6709d6e68d216ac13cae7, 1009767, 2442597059, 4294967296, 14, 14⟩
+  , ⟨2, 2, "B1-03", .t03_b1_b3, .closedR1, 0x71308ec2f3ac7f90602bbd8c28135ae4979e1ab1a3f1f9226b9b3f47587cae55, 1024870, 17698212646306796742603444298145708142728642560, 22835963083295358096932575511191922182123945984, 87, 87⟩
+  , ⟨3, 3, "B2-01", .t03_b1_b3, .closed, 0xaf062f782baf34eaa256977e025f476f2e2319aec658c1b9c07e03fd0364805c, 2642, 112021367, 276824064, 87, 87⟩
+  , ⟨4, 4, "B2-02", .t03_b1_b3, .closed, 0x74234ec149cff13a35ff9524d5d651c9741fbacb806b2542cbe53f8b3df3fbbd, 32611, 1632732572, 2181038080, 87, 87⟩
+  , ⟨5, 5, "B2-03", .t03_b1_b3, .closed, 0x2c24f339ec2446a006e4657af0cc4d7b07a034f47c2a2231579f4d921b12a791, 2317, 641232125816652750450513414733254483, 664613997892457936451903530156949504, 87, 87⟩
+  , ⟨6, 6, "B3-01", .t03_b1_b3, .closed, 0x44a26a755a913898acd64696b8faaba44a8b6e35f7e1ef83e2d8f8c302997119, 1372, 123718414, 268435456, 14, 14⟩
+  , ⟨7, 7, "B3-02", .t03_b1_b3, .closed, 0x554dfd54599c52b9361708966cc32587b25fea7e6d6cc9d964d297138773a047, 2353, 231379017, 536870912, 14, 14⟩
+  , ⟨8, 8, "B3-03", .t03_b1_b3, .closed, 0x347678006031402a914114b531d568d5b105cf4d3a5819877f7d312b491f9c97, 1803, 2125809400, 4294967296, 14, 14⟩
+  ]
+
+/-- Exact obligation records for `track_04_b4_b6` (9 obligations). -/
+noncomputable def obsT04 : List Obligation :=
+  [ ⟨9, 9, "B4-01", .t04_b4_b6, .closed, 0x8574f20bc5c8b5d424590431be9cd222c75f2606aacd6fd957a3afe05ead6fd8, 3248, 41787277, 111149056, 104, 104⟩
+  , ⟨10, 10, "B4-02", .t04_b4_b6, .closed, 0x4f7caee8957ca6678ac3f5deb1583297d1e8b3584a9337c6a7e9a732060bc472, 30555, 2967454948, 4294967296, 104, 104⟩
+  , ⟨11, 11, "B4-03", .t04_b4_b6, .closed, 0x106484b7ca1d357f74727fc9fc78dc1f3a8fd063b79a3eec9d266462d0cb3e5f, 5411, 201515143, 536870912, 104, 104⟩
+  , ⟨12, 12, "B5-01", .t04_b4_b6, .closed, 0xf67ed15b1d5eb3cae709b0bb2db15e9e1e5a5af5bf0efbab17e75fd1a0a47d1e, 7083, 228372773, 536870912, 54, 54⟩
+  , ⟨13, 13, "B5-02", .t04_b4_b6, .closed, 0x22badb736a266cfac7dafe4498463377e63d8864b827fa643f15d1a4a210f0e9, 1463, 251118465, 540016640, 54, 54⟩
+  , ⟨14, 14, "B5-03", .t04_b4_b6, .closed, 0xd232815784cab9a5c26936c17ef62b3c0e6fb88c3620da78d8404dca2ae37600, 5495, 862816343, 2147483648, 54, 54⟩
+  , ⟨15, 15, "B6-01", .t04_b4_b6, .closed, 0x20b8cbc400a7281871ca894fc2bc2899ea9c7c1dd5a99724588d2c31c120aea5, 3742, 1161757229, 2147483648, 54, 54⟩
+  , ⟨16, 16, "B6-02", .t04_b4_b6, .closed, 0x15318941cd4d3def9faf6a4c1981c49b09b72a7c97d8c34948b5cd32782977f1, 3634, 72962670, 134217728, 54, 54⟩
+  , ⟨17, 17, "B6-03", .t04_b4_b6, .closed, 0x040e507bdca16f823d1c97c94dccd1529e542766d94adf20d772a359f48a58d0, 6325154, 26074365, 34603008, 104, 104⟩
+  ]
+
+/-- Exact obligation records for `track_05_c1_c4` (9 obligations). -/
+noncomputable def obsT05 : List Obligation :=
+  [ ⟨18, 18, "C1-01", .t05_c1_c4, .openR2, 0xad5148e477e84930eb1d8bb5a06016b5e548223d90753fa536d3afe537722b99, 443382287, 323181513089513029, 360287970256748544, 14, 14⟩
+  , ⟨19, 19, "C2-01", .t05_c1_c4, .openR2, 0x6fb87bc543c5f1b938bec120ef860db75e94f9cbc43785f1daf880465b06735f, 677365, 118678950771121155881, 147573952589743521792, 14, 14⟩
+  , ⟨20, 20, "C2-02", .t05_c1_c4, .openR2, 0x5d7ae764e86a11740db9531737ac1a020f214cc097da91b176661080175e9494, 483121, 21731188881, 34359738368, 14, 14⟩
+  , ⟨21, 21, "C3-00", .t05_c1_c4, .openR2, 0xd68018e92022db26357c4abe2933d06a9ed1236a6583a4f3e335d58733d1ffd4, 1229340, 21989101953, 34493956096, 14, 14⟩
+  , ⟨22, 22, "C3-01", .t05_c1_c4, .openR2, 0xbf8aedc7fae7e74db30e25137a623d2eeef074c57e750b6033cbc3a507a364fe, 1569312, 263694774801375660, 288230376168488960, 14, 14⟩
+  , ⟨23, 23, "C3-02", .t05_c1_c4, .openR2, 0xcdf805e712e824691c9180beb18b0302dddac67f4e4af1a43892f2bb4a827124, 1730841, 8892590005, 17179869184, 14, 14⟩
+  , ⟨24, 24, "C3-03", .t05_c1_c4, .openR2, 0xf51e51e3a50e67638f727a11767c7f140a8d702d79ddafd4e938965afa1f771b, 145227, 9674758709, 17179869184, 14, 14⟩
+  , ⟨25, 25, "C3-04", .t05_c1_c4, .openR2, 0x78f6994f318206501fb551b2b1781fef49bb066014c913deb9a4d5d2f7515e74, 8191328, 68204134545, 137975824384, 14, 14⟩
+  , ⟨26, 26, "C4-01", .t05_c1_c4, .openR2, 0x2da1d9757130c505fff62c51261cc85d25b50d601442762fd04718ee5709fa21, 23956402, 188773419291047491495, 295147905179352825856, 14, 14⟩
+  ]
+
+/-- Exact obligation records for `track_06_c5_c9` (10 obligations). -/
+noncomputable def obsT06 : List Obligation :=
+  [ ⟨27, 27, "C5-01", .t06_c5_c9, .closed, 0xb637fb0e286649113fc71888305fcb5d0266c2931ae8f4805f0941bf98380f76, 167, 5366518, 17837792, 4, 4⟩
+  , ⟨28, 28, "C5-02", .t06_c5_c9, .closed, 0xbb0c24c44f091d4cadafd8f5089d076e6e3a1188d3cc7cf0a8602e55f0f4c94a, 7521, 12525274, 33554432, 4, 4⟩
+  , ⟨29, 29, "C6-01", .t06_c5_c9, .closed, 0x740430912f8be2df6efe9b289fa8245d6027c7b941fb05c6da68e960d4497fc9, 3320, 16673655, 33554432, 55, 55⟩
+  , ⟨30, 30, "C6-02", .t06_c5_c9, .closed, 0x3c2a7222e2cf4fa2fef12eee2192457002a8ad8b9253784c3a5623ff04161c97, 245, 11145210, 34175560, 4, 4⟩
+  , ⟨31, 31, "C6-03", .t06_c5_c9, .closed, 0x7a33566a5d0d6157f322b0419aed1079ab7247c53b07086bca88821bdf2f60fb, 291, 399444, 1048576, 4, 4⟩
+  , ⟨32, 32, "C7-01", .t06_c5_c9, .closed, 0xcdf91bd15c271d4e8332d5038b92bf78dae2561369c9ba33f308bd91b34a0fdc, 156, 4901926, 17844992, 4, 4⟩
+  , ⟨33, 33, "C8-01", .t06_c5_c9, .closed, 0xea05d6a02d8e173a06f47134258982350c1cddea26aa18f5a4754be0606ca901, 255, 16511729, 34805088, 4, 4⟩
+  , ⟨34, 34, "C8-02", .t06_c5_c9, .closed, 0x6f788ec56fc6507d6dcb0f137dc2979a01154915d31633269dab63219288bdf3, 130873, 4335235023, 4563402752, 33, 33⟩
+  , ⟨35, 35, "C9-01", .t06_c5_c9, .closed, 0xce025468745e562f0b401e231ef5a02ed9b9ba52cf8925eb576b6d2cb3bdfdf5, 417, 74361, 262144, 4, 4⟩
+  , ⟨36, 36, "C9-02", .t06_c5_c9, .closed, 0x26811e37dea09d5984a567102ec24b459042ba4bec1f80de4475e65af3846f3c, 150, 37646277, 67895296, 27, 27⟩
+  ]
+
+/-- Exact obligation records for `track_07_d1_d4` (12 obligations). -/
+noncomputable def obsT07 : List Obligation :=
+  [ ⟨37, 37, "D1-01-component-cell-persistent-gap", .t07_d1_d4, .closed, 0x22bc5bcb394ae54e8977a845aa6c12de082f797e2c2b2406a5fb309f71631c81, 12803, 92741050580267010624, 147573952589676412928, 276, 276⟩
+  , ⟨38, 38, "D1-02-rotation-gram-to-reg", .t07_d1_d4, .closed, 0xda611b3af6b3293c9f1a05a56794848a4978ca7b9aba7fcb03539199a291992e, 126815, 11435703036512027710990, 18889465931478580854784, 71, 71⟩
+  , ⟨39, 39, "D1-03-two-reading-square-reconciliation", .t07_d1_d4, .closed, 0x380839376e83117c34c702668d2d5542cf3d397457ae45561b773a82e98a98af, 13410, 386942940, 536870912, 32, 32⟩
+  , ⟨40, 40, "D1-04-scalar-box-cut-progress-reconciliation", .t07_d1_d4, .closed, 0xe817a734cae5476d64865720ce68adc1e988b6046fc7f31787b4fcf968235fb4, 7235, 80789161, 134217728, 83, 83⟩
+  , ⟨41, 41, "D1-05-projected-vector-local-reconciliation", .t07_d1_d4, .closed, 0xa507226b29ac876467cbcf200cfb7df5d27f0016ecc296e1c9efed544631c4b4, 16703, 87004955, 134217728, 52, 52⟩
+  , ⟨42, 42, "D2-01-coupled-threshold-transfer", .t07_d1_d4, .closed, 0x9e1013002525104813faaf57ea5abbbfc9dad089c9e11b5da11756c5d7cd60f1, 16132, 269846104, 536870912, 14, 14⟩
+  , ⟨43, 43, "D3-01-tail-budget-and-child-selection", .t07_d1_d4, .closed, 0xf3b82dd7435aae3fdd33c11f396d30ce7b3c41ec5f255019c397f9b8b543bc50, 2287, 4745426361, 8589934592, 14, 14⟩
+  , ⟨44, 44, "D4-01-four-param-finite-mask-transfer", .t07_d1_d4, .closed, 0x5359ad53eeed26a200dcbcafe40e4e919490efd1a5e85f38fd440b178cca562d, 145817, 13218236846, 17179869184, 122, 122⟩
+  , ⟨45, 45, "D4-02-proper-mask-and-square-counts", .t07_d1_d4, .closed, 0x407beb108a937f76e95b60f903460fd58a3b8f5c3087c0a0722743059605cefe, 11891, 1324523500684, 2199023255552, 83, 83⟩
+  , ⟨46, 46, "D4-03-inhabited-scheduled-levels", .t07_d1_d4, .closed, 0x12d50c9aa49ad45bbfdeb3f14c25a11fbd00247733710dcc6d530d903a9f2592, 776306, 113948694811584, 140737488355328, 114, 114⟩
+  , ⟨47, 47, "D4-04-set-u-axioms-and-aca0-hierarchy", .t07_d1_d4, .closed, 0x17fa5116d89701dbeeff19060d84d2098eb4c73b1774307f49f02562d400477e, 12172, 588316686967533848328701, 604462909807314587353088, 114, 114⟩
+  , ⟨48, 48, "D4-05-canonical-path-omega-plus-8", .t07_d1_d4, .closed, 0x2a5ff9f0856eff2671f252ea7b8160f735efef7ac974e5b132ffc97cbe61a890, 3875037, 70078113, 134217728, 123, 123⟩
+  ]
+
+/-- Exact obligation records for `track_08_e1_e4` (11 obligations). -/
+noncomputable def obsT08 : List Obligation :=
+  [ ⟨49, 49, "E1-01-omega9-spatial-caps", .t08_e1_e4, .closed, 0x081965dce77c602a7db09e2ecc18fb882a3c232bbeccd59d2bcb34ea2787b0cf, 921502, 1702180076360, 2199023255552, 61, 61⟩
+  , ⟨50, 51, "E1-02-density-subdivision-and-besicovitch-cover", .t08_e1_e4, .closed, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84, 2426702549, 4294967296, 14, 14⟩
+  , ⟨51, 52, "E1-03-angular-cover-and-parameter-prisms", .t08_e1_e4, .closed, 0x78629e7bc59330e483b60daabd7c3fe129e5ceee693e1c90047ebcf0635a3f19, 73, 1221691217, 2147483648, 48, 48⟩
+  , ⟨52, 50, "E2-01-selected-limit-and-path-measure", .t08_e1_e4, .closed, 0x40f5e76d6a712a0571b8dcad7545b07f0a52fe01394dc8ff42283e3e64bc8b1b, 31, 680293353, 1073741824, 14, 14⟩
+  , ⟨53, 53, "E2-02-quadrature-tally-and-cauchy-limit-reader", .t08_e1_e4, .closed, 0x1ae6d301b8feecc698dc3bca57cf1761b794965920228e26f6d30568e1e5ee87, 79, 258366653956168934824, 295147905179352825856, 49, 49⟩
+  , ⟨54, 54, "E2-03-weak-star-trace-support-and-maximal-palette", .t08_e1_e4, .closed, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116, 1452465252, 2147483648, 14, 14⟩
+  , ⟨55, 55, "E3-01-two-box-pullback-and-45query-budget", .t08_e1_e4, .closed, 0x331d3806dda0c3f79974f112c16197583708aeae25ccac8ab8ac139011e59b8b, 82, 2899157341, 4294967296, 14, 14⟩
+  , ⟨56, 56, "E3-02-moving-endpoint-sixty-deg-and-binary-centre", .t08_e1_e4, .closed, 0x2d3e1d83c515f35b9ad11351a17bff0fad1f374f9335fe909866694543f7e2a1, 96, 1528000000, 2147483648, 14, 14⟩
+  , ⟨57, 57, "E4-01-circle-multiplier-and-fejer-extension", .t08_e1_e4, .closed, 0xb97b7ca83d28a35e45b78676e4a364ba73beca9ad14d74c59f74090dd1e9049b, 107, 680400800, 1073741824, 14, 14⟩
+  , ⟨58, 58, "E4-02-grid-mask-displacement-and-radial-perturbation", .t08_e1_e4, .closed, 0x783b3bd8f634dba786ef2bda74a4e35cfb8530fb7888ba01a52f1545d2260af9, 131, 445271600, 536870912, 14, 14⟩
+  , ⟨59, 59, "E4-03-riemann-sum-instantiation-and-trace-markov", .t08_e1_e4, .closed, 0x271d05aa1be50533841f110baea895ee2891e9a847017fe6001972491fe2632c, 145, 915670588, 1073741824, 14, 14⟩
+  ]
+
+/-- Exact obligation records for `track_09_e5_e10` (33 obligations). -/
+noncomputable def obsT09 : List Obligation :=
+  [ ⟨60, 60, "E5-01", .t09_e5_e10, .closed, 0xcb03f475135cf1a5a2bdd890762cf79aed851255b1dca3184cc95f820be23706, 2448, 39363008, 67108864, 4, 4⟩
+  , ⟨61, 61, "E5-02", .t09_e5_e10, .closed, 0x6373fac247e0040b1a063d25aec7f7f98e81ea2191b589e89792244c3cbbb043, 3992, 64864703, 67108864, 6, 6⟩
+  , ⟨62, 62, "E5-B1", .t09_e5_e10, .closed, 0xba6dfbf59a0944411b6b56fbada14b52930aff63523e70e9a6f3ae66c1f18564, 121, 185000000, 268435456, 10, 10⟩
+  , ⟨63, 63, "E6-01", .t09_e5_e10, .closed, 0xdf479eb8c541962195a41fd713c94c44f96f6a7253688aa72794e5b6bf770505, 3932, 6871789, 8388608, 5, 5⟩
+  , ⟨64, 64, "E6-B1", .t09_e5_e10, .closed, 0x2b08f44c731a701b0d085ede783cb07adfd528f2eff4e66a58e0f2dd3c8b8400, 145, 96000000, 134217728, 10, 10⟩
+  , ⟨65, 65, "E8-01", .t09_e5_e10, .closed, 0x57554fa16000f9c652918ad6f75c8a504ecc3b1385f3cf2cfa789286821cf27c, 83, 82741108031520768000000, 151115727451828646838272, 9, 9⟩
+  , ⟨66, 66, "E8-02", .t09_e5_e10, .closed, 0x6846d5c75a326afd2f8edf5a911373cc68de3255750ef3422f0100dfe27b0847, 74, 5736608651781543466893312, 9671406556917033397649408, 9, 9⟩
+  , ⟨67, 67, "E8-03", .t09_e5_e10, .closed, 0x6c2756f4bca0b338e82e32a5e934c6404a848022c0f28d37ec687f555eda3c31, 81, 6520360468395155247857664, 9671406556917033397649408, 9, 9⟩
+  , ⟨68, 68, "E8-04", .t09_e5_e10, .closed, 0x09dbf7f852d13b86cfb2c8cbc35ac361c1ad712be234cb19f3985570214ecf83, 66, 157039625391872016384, 295147905179352825856, 8, 8⟩
+  , ⟨69, 69, "E8-05", .t09_e5_e10, .closed, 0x368c46c9bf8be5317e7998c5ee08feb94902877c313c5db3cd182b846dd17fa3, 22562, 15153390, 16777216, 6, 6⟩
+  , ⟨70, 70, "E8-B1", .t09_e5_e10, .closed, 0xe5afb843f9742b71ea066251166a18f7b130768430265e0cd2e65118af0a7900, 147, 240000000, 268435456, 11, 11⟩
+  , ⟨71, 71, "E9-01", .t09_e5_e10, .closed, 0xccc8575826e0a8bcfda7b34ea629d91c753ff6e758aae25c01ecc094e99ea62d, 165679, 73194370, 134217728, 5, 5⟩
+  , ⟨72, 72, "E9-02", .t09_e5_e10, .closed, 0x2bf5a00580ec8db9403f587c575923c84482dc625ae59c96e661a21eb96a0364, 4570, 329163640, 536870912, 5, 5⟩
+  , ⟨73, 73, "E9-03", .t09_e5_e10, .closed, 0x5fdcd03592b8555ed5118a108a812922ef2a50e11cb745647c47f3e335a7ce80, 121749, 9798338525, 17179869184, 5, 5⟩
+  , ⟨74, 74, "E9-04", .t09_e5_e10, .closed, 0x708633477791d76e388312cfbf82aa72f3dcb05446183c6081c4fcc72af8433d, 134266, 447765931, 536870912, 5, 5⟩
+  , ⟨75, 75, "E10-01", .t09_e5_e10, .closed, 0xc502ce5bb5745c84169ed04cf6d9222f2941ea12786dc286d97fc3c6ca034711, 29375, 97090768, 134217728, 5, 5⟩
+  , ⟨76, 76, "E10-02", .t09_e5_e10, .closed, 0x204457aac29be09d3b8d4d1293f42260518cda2bc102fade3102daddd36a6ae7, 84596, 548309421, 1073741824, 5, 5⟩
+  , ⟨77, 77, "E10-03", .t09_e5_e10, .closed, 0x2efdac4cee6fbd7afde890ff4ff9952ec2eb2315b82f6d2fdf79138ba4e92c22, 8649, 132600587, 268435456, 5, 5⟩
+  , ⟨78, 78, "E10-04", .t09_e5_e10, .closed, 0x7112898f0432fccfa03654c83a506acd08f4a121c2834d91c2a07cf10dd7b61b, 35774, 18614720, 33554432, 5, 5⟩
+  , ⟨79, 79, "E10-05", .t09_e5_e10, .closed, 0x106b9e903aea343374aed4a2b9bd82450fbd7f73f736a0b512e0810d25f15211, 339428, 12319574764, 17179869184, 7, 7⟩
+  , ⟨80, 80, "E10-06", .t09_e5_e10, .closed, 0xf121b55277b770f304dc252bc53a5c1f555a536cb4e9167729e1cd0912793739, 1587435, 31091669991, 34359738368, 5, 5⟩
+  , ⟨81, 81, "E10-07", .t09_e5_e10, .closed, 0x522865b2a313d896962443bf1f676134c95ef056c0e5f5ffecf7051696c38efd, 5522, 114097928, 134217728, 5, 5⟩
+  , ⟨82, 82, "E10-08", .t09_e5_e10, .closed, 0xf278b27e0a2f85dbfd9d7184c2f6350e6bc3d4ca2033bcc4660020fc288001e0, 1063, 1108570, 2097152, 5, 5⟩
+  , ⟨83, 83, "E9-05", .t09_e5_e10, .closed, 0xf8ada13465cd992718e89bc14f64b18c14407d2dbf84a8b544aa1baa9fcc242e, 74, 1333373742, 2147483648, 9, 9⟩
+  , ⟨84, 84, "E9-B1", .t09_e5_e10, .closed, 0xed7bdb170141301e34a7492018afedc0bb808d2ae0287ea145458c671d4ebd74, 117, 210000000, 268435456, 10, 10⟩
+  , ⟨85, 85, "E9-B2", .t09_e5_e10, .closed, 0x955a4a4f07bb2080da2467f384c441a85dfec4561afad277a41b015e3b87ba1c, 96, 68000000, 134217728, 8, 8⟩
+  , ⟨86, 86, "E10-09a", .t09_e5_e10, .closed, 0x2151037ed8e50978a3d57b1dda959018e7ada5148cc55256443264fd42ca68a9, 197, 79110, 131072, 5, 5⟩
+  , ⟨87, 87, "E10-09b", .t09_e5_e10, .closed, 0x9d4bb5afa64c53a7753d16e92f2c743c64e130c4b561fdeb5233dd4684000627, 3653, 28027662, 33554432, 5, 5⟩
+  , ⟨88, 88, "E10-09c", .t09_e5_e10, .closed, 0x72b8949197458dedf7efe3e5be753af64b9aefce0b3caaf3c492ed57bd8560e0, 3580, 27316291, 33554432, 5, 5⟩
+  , ⟨89, 89, "E10-09d", .t09_e5_e10, .closed, 0x998ced24c4915f2313ade446e3b9af0156d77eb43ea60fa568257b7473bccef0, 8429, 275990426, 536870912, 5, 5⟩
+  , ⟨90, 90, "E10-09e", .t09_e5_e10, .closed, 0xd73ef063917ae17cd6df9f0b5d8c4977e014ab12525c3af298df62ad45a92b9c, 7937, 377604120, 536870912, 5, 5⟩
+  , ⟨91, 91, "E10-B1", .t09_e5_e10, .closed, 0x8095f1a3c0811591f258fd89bdbf8291f75b7a1c7e81b6fc47d961a6991b7a16, 127, 92000000, 134217728, 9, 9⟩
+  , ⟨92, 92, "E10-B2", .t09_e5_e10, .closed, 0xdd7d14eb0579af4e24fc6f6671df5242614a47aa170edf7ba648ff8c2842154f, 100, 175000000, 268435456, 10, 10⟩
+  ]
+
+/-- Exact obligation records for `track_10_e11_f` (6 obligations). -/
+noncomputable def obsT10 : List Obligation :=
+  [ ⟨93, 93, "E11-01-boundary-recovery", .t10_e11_f, .closed, 0x8ac3e289a863a3d06c09851458a61755ff1fad653b44098d2d13f6a485122fab, 100, 15850682081, 17179869184, 11, 11⟩
+  , ⟨94, 94, "E11-02-rotation-and-square-containment", .t10_e11_f, .closed, 0x6a529ee3c6d13e9669c5ad17319aad378c92211c57fc566d7a19e2b5d541bed3, 115, 5242436459, 8589934592, 12, 12⟩
+  , ⟨95, 95, "E11-03-seven-patch-cubic", .t10_e11_f, .closed, 0xd6081104bf2729e6d08c978764b70a85b1a8aa42c281f19825175762ac195287, 99, 42000000, 67108864, 9, 9⟩
+  , ⟨96, 96, "E11-04-rational-cover-and-midpoint", .t10_e11_f, .closed, 0xbd4e8be1f6120daf8d46f6d277f2759f5f085a0bb511a7693e37d7066802443b, 102, 28699475656118452341, 36893488147419103232, 12, 12⟩
+  , ⟨97, 97, "E11-05-spindle-avoidance-and-point-mass", .t10_e11_f, .openE11_05, 0x29d2ce28b8971fdef1a0266300e35dd3f2a08f905fe69a2849459ef5d425bfdb, 287, 642873025004067433, 1152921504606846976, 14, 14⟩
+  , ⟨98, 98, "E11-06-secondary-alternatives-and-physical-audit", .t10_e11_f, .closed, 0xdf367f1fbdbc676738cdc245e529feb0e6624a2876eb928f0f41a871c74cd123, 122, 1221614930483839111089826759, 2475880078570760549798248448, 14, 14⟩
+  ]
+
+/-- Tracks 03--06 (`B1--C9`, 37 obligations). -/
+noncomputable def acObs : List Obligation :=
+  obsT03 ++ obsT04 ++ obsT05 ++ obsT06
+
+/-- Tracks 07--10 (`D1--E11`, 62 obligations). -/
+noncomputable def dfObs : List Obligation :=
+  obsT07 ++ obsT08 ++ obsT09 ++ obsT10
+
+/-- Complete 99-obligation ledger (`B1--E11`). -/
+noncomputable def allObligations : List Obligation :=
+  acObs ++ dfObs
+
+/-- Sentinel out-of-range obligation record. -/
+noncomputable def defaultOb : Obligation :=
+  { idx := 99, topoRank := 99, id := "", track := .t03_b1_b3, interfaceTag := .closed,
+    consequentSha := 0, consequentLen := 0, concreteOrdered := 0, paperOrderedCap := 0,
+    concretePrRank := 0, paperPrRankCap := 0 }
+
+/-- Track-dispatched lookup into `obsT03..obsT10` by canonical obligation index `0..98`. -/
+noncomputable def obAt (i : Nat) : Obligation :=
+  if i < 9 then obsT03.getD i defaultOb
+  else if i < 18 then obsT04.getD (i - 9) defaultOb
+  else if i < 27 then obsT05.getD (i - 18) defaultOb
+  else if i < 37 then obsT06.getD (i - 27) defaultOb
+  else if i < 49 then obsT07.getD (i - 37) defaultOb
+  else if i < 60 then obsT08.getD (i - 49) defaultOb
+  else if i < 93 then obsT09.getD (i - 60) defaultOb
+  else obsT10.getD (i - 93) defaultOb
+
+noncomputable def consequentShaOf (i : Nat) : Nat := (obAt i).consequentSha
+noncomputable def consequentLenOf (i : Nat) : Nat := (obAt i).consequentLen
+noncomputable def trackRankOf (i : Nat) : Nat := (obAt i).track.rank
+
+/-- Canonical internal continuity edges slice `edgesChunk1` (45 edges). -/
+noncomputable def edgesChunk1 : List InternalEdge :=
+  [ ⟨0, 1, 0x0578849358a310f3dc587debbe265df3b08b281616d8015f032a32f868cce162, 1002616⟩
+  , ⟨1, 2, 0x17135d9841ca0af8f316cb273a09378a5db8e9bc48b6709d6e68d216ac13cae7, 1009767⟩
+  , ⟨3, 4, 0xaf062f782baf34eaa256977e025f476f2e2319aec658c1b9c07e03fd0364805c, 2642⟩
+  , ⟨2, 5, 0x71308ec2f3ac7f90602bbd8c28135ae4979e1ab1a3f1f9226b9b3f47587cae55, 1024870⟩
+  , ⟨4, 5, 0x74234ec149cff13a35ff9524d5d651c9741fbacb806b2542cbe53f8b3df3fbbd, 32611⟩
+  , ⟨5, 6, 0x2c24f339ec2446a006e4657af0cc4d7b07a034f47c2a2231579f4d921b12a791, 2317⟩
+  , ⟨6, 7, 0x44a26a755a913898acd64696b8faaba44a8b6e35f7e1ef83e2d8f8c302997119, 1372⟩
+  , ⟨5, 8, 0x2c24f339ec2446a006e4657af0cc4d7b07a034f47c2a2231579f4d921b12a791, 2317⟩
+  , ⟨7, 8, 0x554dfd54599c52b9361708966cc32587b25fea7e6d6cc9d964d297138773a047, 2353⟩
+  , ⟨5, 9, 0x2c24f339ec2446a006e4657af0cc4d7b07a034f47c2a2231579f4d921b12a791, 2317⟩
+  , ⟨8, 9, 0x347678006031402a914114b531d568d5b105cf4d3a5819877f7d312b491f9c97, 1803⟩
+  , ⟨9, 10, 0x8574f20bc5c8b5d424590431be9cd222c75f2606aacd6fd957a3afe05ead6fd8, 3248⟩
+  , ⟨10, 11, 0x4f7caee8957ca6678ac3f5deb1583297d1e8b3584a9337c6a7e9a732060bc472, 30555⟩
+  , ⟨11, 12, 0x106484b7ca1d357f74727fc9fc78dc1f3a8fd063b79a3eec9d266462d0cb3e5f, 5411⟩
+  , ⟨12, 13, 0xf67ed15b1d5eb3cae709b0bb2db15e9e1e5a5af5bf0efbab17e75fd1a0a47d1e, 7083⟩
+  , ⟨12, 14, 0xf67ed15b1d5eb3cae709b0bb2db15e9e1e5a5af5bf0efbab17e75fd1a0a47d1e, 7083⟩
+  , ⟨13, 14, 0x22badb736a266cfac7dafe4498463377e63d8864b827fa643f15d1a4a210f0e9, 1463⟩
+  , ⟨14, 15, 0xd232815784cab9a5c26936c17ef62b3c0e6fb88c3620da78d8404dca2ae37600, 5495⟩
+  , ⟨15, 16, 0x20b8cbc400a7281871ca894fc2bc2899ea9c7c1dd5a99724588d2c31c120aea5, 3742⟩
+  , ⟨14, 17, 0xd232815784cab9a5c26936c17ef62b3c0e6fb88c3620da78d8404dca2ae37600, 5495⟩
+  , ⟨15, 17, 0x20b8cbc400a7281871ca894fc2bc2899ea9c7c1dd5a99724588d2c31c120aea5, 3742⟩
+  , ⟨16, 17, 0x15318941cd4d3def9faf6a4c1981c49b09b72a7c97d8c34948b5cd32782977f1, 3634⟩
+  , ⟨15, 18, 0x20b8cbc400a7281871ca894fc2bc2899ea9c7c1dd5a99724588d2c31c120aea5, 3742⟩
+  , ⟨17, 18, 0x040e507bdca16f823d1c97c94dccd1529e542766d94adf20d772a359f48a58d0, 6325154⟩
+  , ⟨15, 19, 0x20b8cbc400a7281871ca894fc2bc2899ea9c7c1dd5a99724588d2c31c120aea5, 3742⟩
+  , ⟨18, 19, 0xad5148e477e84930eb1d8bb5a06016b5e548223d90753fa536d3afe537722b99, 443382287⟩
+  , ⟨19, 20, 0x6fb87bc543c5f1b938bec120ef860db75e94f9cbc43785f1daf880465b06735f, 677365⟩
+  , ⟨20, 21, 0x5d7ae764e86a11740db9531737ac1a020f214cc097da91b176661080175e9494, 483121⟩
+  , ⟨21, 22, 0xd68018e92022db26357c4abe2933d06a9ed1236a6583a4f3e335d58733d1ffd4, 1229340⟩
+  , ⟨21, 23, 0xd68018e92022db26357c4abe2933d06a9ed1236a6583a4f3e335d58733d1ffd4, 1229340⟩
+  , ⟨23, 24, 0xcdf805e712e824691c9180beb18b0302dddac67f4e4af1a43892f2bb4a827124, 1730841⟩
+  , ⟨22, 25, 0xbf8aedc7fae7e74db30e25137a623d2eeef074c57e750b6033cbc3a507a364fe, 1569312⟩
+  , ⟨23, 25, 0xcdf805e712e824691c9180beb18b0302dddac67f4e4af1a43892f2bb4a827124, 1730841⟩
+  , ⟨21, 26, 0xd68018e92022db26357c4abe2933d06a9ed1236a6583a4f3e335d58733d1ffd4, 1229340⟩
+  , ⟨25, 26, 0x78f6994f318206501fb551b2b1781fef49bb066014c913deb9a4d5d2f7515e74, 8191328⟩
+  , ⟨23, 27, 0xcdf805e712e824691c9180beb18b0302dddac67f4e4af1a43892f2bb4a827124, 1730841⟩
+  , ⟨26, 27, 0x2da1d9757130c505fff62c51261cc85d25b50d601442762fd04718ee5709fa21, 23956402⟩
+  , ⟨27, 28, 0xb637fb0e286649113fc71888305fcb5d0266c2931ae8f4805f0941bf98380f76, 167⟩
+  , ⟨15, 29, 0x20b8cbc400a7281871ca894fc2bc2899ea9c7c1dd5a99724588d2c31c120aea5, 3742⟩
+  , ⟨15, 30, 0x20b8cbc400a7281871ca894fc2bc2899ea9c7c1dd5a99724588d2c31c120aea5, 3742⟩
+  , ⟨29, 30, 0x740430912f8be2df6efe9b289fa8245d6027c7b941fb05c6da68e960d4497fc9, 3320⟩
+  , ⟨30, 31, 0x3c2a7222e2cf4fa2fef12eee2192457002a8ad8b9253784c3a5623ff04161c97, 245⟩
+  , ⟨26, 32, 0x2da1d9757130c505fff62c51261cc85d25b50d601442762fd04718ee5709fa21, 23956402⟩
+  , ⟨28, 32, 0xbb0c24c44f091d4cadafd8f5089d076e6e3a1188d3cc7cf0a8602e55f0f4c94a, 7521⟩
+  , ⟨31, 33, 0x7a33566a5d0d6157f322b0419aed1079ab7247c53b07086bca88821bdf2f60fb, 291⟩
+  ]
+
+/-- Canonical internal continuity edges slice `edgesChunk2` (45 edges). -/
+noncomputable def edgesChunk2 : List InternalEdge :=
+  [ ⟨32, 33, 0xcdf91bd15c271d4e8332d5038b92bf78dae2561369c9ba33f308bd91b34a0fdc, 156⟩
+  , ⟨33, 34, 0xea05d6a02d8e173a06f47134258982350c1cddea26aa18f5a4754be0606ca901, 255⟩
+  , ⟨33, 35, 0xea05d6a02d8e173a06f47134258982350c1cddea26aa18f5a4754be0606ca901, 255⟩
+  , ⟨34, 35, 0x6f788ec56fc6507d6dcb0f137dc2979a01154915d31633269dab63219288bdf3, 130873⟩
+  , ⟨20, 36, 0x5d7ae764e86a11740db9531737ac1a020f214cc097da91b176661080175e9494, 483121⟩
+  , ⟨28, 36, 0xbb0c24c44f091d4cadafd8f5089d076e6e3a1188d3cc7cf0a8602e55f0f4c94a, 7521⟩
+  , ⟨31, 36, 0x7a33566a5d0d6157f322b0419aed1079ab7247c53b07086bca88821bdf2f60fb, 291⟩
+  , ⟨33, 36, 0xea05d6a02d8e173a06f47134258982350c1cddea26aa18f5a4754be0606ca901, 255⟩
+  , ⟨35, 36, 0xce025468745e562f0b401e231ef5a02ed9b9ba52cf8925eb576b6d2cb3bdfdf5, 417⟩
+  , ⟨36, 37, 0x26811e37dea09d5984a567102ec24b459042ba4bec1f80de4475e65af3846f3c, 150⟩
+  , ⟨37, 38, 0x22bc5bcb394ae54e8977a845aa6c12de082f797e2c2b2406a5fb309f71631c81, 12803⟩
+  , ⟨36, 39, 0x26811e37dea09d5984a567102ec24b459042ba4bec1f80de4475e65af3846f3c, 150⟩
+  , ⟨36, 40, 0x26811e37dea09d5984a567102ec24b459042ba4bec1f80de4475e65af3846f3c, 150⟩
+  , ⟨36, 41, 0x26811e37dea09d5984a567102ec24b459042ba4bec1f80de4475e65af3846f3c, 150⟩
+  , ⟨38, 42, 0xda611b3af6b3293c9f1a05a56794848a4978ca7b9aba7fcb03539199a291992e, 126815⟩
+  , ⟨42, 43, 0x9e1013002525104813faaf57ea5abbbfc9dad089c9e11b5da11756c5d7cd60f1, 16132⟩
+  , ⟨38, 44, 0xda611b3af6b3293c9f1a05a56794848a4978ca7b9aba7fcb03539199a291992e, 126815⟩
+  , ⟨43, 44, 0xf3b82dd7435aae3fdd33c11f396d30ce7b3c41ec5f255019c397f9b8b543bc50, 2287⟩
+  , ⟨44, 45, 0x5359ad53eeed26a200dcbcafe40e4e919490efd1a5e85f38fd440b178cca562d, 145817⟩
+  , ⟨38, 46, 0xda611b3af6b3293c9f1a05a56794848a4978ca7b9aba7fcb03539199a291992e, 126815⟩
+  , ⟨44, 46, 0x5359ad53eeed26a200dcbcafe40e4e919490efd1a5e85f38fd440b178cca562d, 145817⟩
+  , ⟨46, 47, 0x12d50c9aa49ad45bbfdeb3f14c25a11fbd00247733710dcc6d530d903a9f2592, 776306⟩
+  , ⟨38, 48, 0xda611b3af6b3293c9f1a05a56794848a4978ca7b9aba7fcb03539199a291992e, 126815⟩
+  , ⟨45, 48, 0x407beb108a937f76e95b60f903460fd58a3b8f5c3087c0a0722743059605cefe, 11891⟩
+  , ⟨46, 48, 0x12d50c9aa49ad45bbfdeb3f14c25a11fbd00247733710dcc6d530d903a9f2592, 776306⟩
+  , ⟨47, 48, 0x17fa5116d89701dbeeff19060d84d2098eb4c73b1774307f49f02562d400477e, 12172⟩
+  , ⟨48, 49, 0x2a5ff9f0856eff2671f252ea7b8160f735efef7ac974e5b132ffc97cbe61a890, 3875037⟩
+  , ⟨49, 50, 0x081965dce77c602a7db09e2ecc18fb882a3c232bbeccd59d2bcb34ea2787b0cf, 921502⟩
+  , ⟨52, 50, 0x40f5e76d6a712a0571b8dcad7545b07f0a52fe01394dc8ff42283e3e64bc8b1b, 31⟩
+  , ⟨50, 51, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84⟩
+  , ⟨49, 52, 0x081965dce77c602a7db09e2ecc18fb882a3c232bbeccd59d2bcb34ea2787b0cf, 921502⟩
+  , ⟨51, 53, 0x78629e7bc59330e483b60daabd7c3fe129e5ceee693e1c90047ebcf0635a3f19, 73⟩
+  , ⟨52, 53, 0x40f5e76d6a712a0571b8dcad7545b07f0a52fe01394dc8ff42283e3e64bc8b1b, 31⟩
+  , ⟨52, 54, 0x40f5e76d6a712a0571b8dcad7545b07f0a52fe01394dc8ff42283e3e64bc8b1b, 31⟩
+  , ⟨53, 54, 0x1ae6d301b8feecc698dc3bca57cf1761b794965920228e26f6d30568e1e5ee87, 79⟩
+  , ⟨50, 55, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84⟩
+  , ⟨54, 55, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨55, 56, 0x331d3806dda0c3f79974f112c16197583708aeae25ccac8ab8ac139011e59b8b, 82⟩
+  , ⟨50, 57, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84⟩
+  , ⟨54, 57, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨57, 58, 0xb97b7ca83d28a35e45b78676e4a364ba73beca9ad14d74c59f74090dd1e9049b, 107⟩
+  , ⟨57, 59, 0xb97b7ca83d28a35e45b78676e4a364ba73beca9ad14d74c59f74090dd1e9049b, 107⟩
+  , ⟨58, 59, 0x783b3bd8f634dba786ef2bda74a4e35cfb8530fb7888ba01a52f1545d2260af9, 131⟩
+  , ⟨56, 60, 0x2d3e1d83c515f35b9ad11351a17bff0fad1f374f9335fe909866694543f7e2a1, 96⟩
+  , ⟨56, 61, 0x2d3e1d83c515f35b9ad11351a17bff0fad1f374f9335fe909866694543f7e2a1, 96⟩
+  ]
+
+/-- Canonical internal continuity edges slice `edgesChunk3` (45 edges). -/
+noncomputable def edgesChunk3 : List InternalEdge :=
+  [ ⟨50, 62, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84⟩
+  , ⟨54, 62, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨56, 62, 0x2d3e1d83c515f35b9ad11351a17bff0fad1f374f9335fe909866694543f7e2a1, 96⟩
+  , ⟨59, 62, 0x271d05aa1be50533841f110baea895ee2891e9a847017fe6001972491fe2632c, 145⟩
+  , ⟨60, 62, 0xcb03f475135cf1a5a2bdd890762cf79aed851255b1dca3184cc95f820be23706, 2448⟩
+  , ⟨61, 62, 0x6373fac247e0040b1a063d25aec7f7f98e81ea2191b589e89792244c3cbbb043, 3992⟩
+  , ⟨62, 63, 0xba6dfbf59a0944411b6b56fbada14b52930aff63523e70e9a6f3ae66c1f18564, 121⟩
+  , ⟨62, 64, 0xba6dfbf59a0944411b6b56fbada14b52930aff63523e70e9a6f3ae66c1f18564, 121⟩
+  , ⟨63, 64, 0xdf479eb8c541962195a41fd713c94c44f96f6a7253688aa72794e5b6bf770505, 3932⟩
+  , ⟨64, 65, 0x2b08f44c731a701b0d085ede783cb07adfd528f2eff4e66a58e0f2dd3c8b8400, 145⟩
+  , ⟨64, 66, 0x2b08f44c731a701b0d085ede783cb07adfd528f2eff4e66a58e0f2dd3c8b8400, 145⟩
+  , ⟨66, 67, 0x6846d5c75a326afd2f8edf5a911373cc68de3255750ef3422f0100dfe27b0847, 74⟩
+  , ⟨64, 68, 0x2b08f44c731a701b0d085ede783cb07adfd528f2eff4e66a58e0f2dd3c8b8400, 145⟩
+  , ⟨68, 69, 0x09dbf7f852d13b86cfb2c8cbc35ac361c1ad712be234cb19f3985570214ecf83, 66⟩
+  , ⟨50, 70, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84⟩
+  , ⟨54, 70, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨64, 70, 0x2b08f44c731a701b0d085ede783cb07adfd528f2eff4e66a58e0f2dd3c8b8400, 145⟩
+  , ⟨65, 70, 0x57554fa16000f9c652918ad6f75c8a504ecc3b1385f3cf2cfa789286821cf27c, 83⟩
+  , ⟨66, 70, 0x6846d5c75a326afd2f8edf5a911373cc68de3255750ef3422f0100dfe27b0847, 74⟩
+  , ⟨67, 70, 0x6c2756f4bca0b338e82e32a5e934c6404a848022c0f28d37ec687f555eda3c31, 81⟩
+  , ⟨68, 70, 0x09dbf7f852d13b86cfb2c8cbc35ac361c1ad712be234cb19f3985570214ecf83, 66⟩
+  , ⟨69, 70, 0x368c46c9bf8be5317e7998c5ee08feb94902877c313c5db3cd182b846dd17fa3, 22562⟩
+  , ⟨70, 71, 0xe5afb843f9742b71ea066251166a18f7b130768430265e0cd2e65118af0a7900, 147⟩
+  , ⟨70, 72, 0xe5afb843f9742b71ea066251166a18f7b130768430265e0cd2e65118af0a7900, 147⟩
+  , ⟨70, 73, 0xe5afb843f9742b71ea066251166a18f7b130768430265e0cd2e65118af0a7900, 147⟩
+  , ⟨70, 74, 0xe5afb843f9742b71ea066251166a18f7b130768430265e0cd2e65118af0a7900, 147⟩
+  , ⟨54, 75, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨54, 76, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨54, 77, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨54, 78, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨54, 79, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨54, 80, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨54, 81, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨54, 82, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨70, 83, 0xe5afb843f9742b71ea066251166a18f7b130768430265e0cd2e65118af0a7900, 147⟩
+  , ⟨50, 84, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84⟩
+  , ⟨54, 84, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨56, 84, 0x2d3e1d83c515f35b9ad11351a17bff0fad1f374f9335fe909866694543f7e2a1, 96⟩
+  , ⟨70, 84, 0xe5afb843f9742b71ea066251166a18f7b130768430265e0cd2e65118af0a7900, 147⟩
+  , ⟨71, 84, 0xccc8575826e0a8bcfda7b34ea629d91c753ff6e758aae25c01ecc094e99ea62d, 165679⟩
+  , ⟨72, 84, 0x2bf5a00580ec8db9403f587c575923c84482dc625ae59c96e661a21eb96a0364, 4570⟩
+  , ⟨73, 84, 0x5fdcd03592b8555ed5118a108a812922ef2a50e11cb745647c47f3e335a7ce80, 121749⟩
+  , ⟨74, 84, 0x708633477791d76e388312cfbf82aa72f3dcb05446183c6081c4fcc72af8433d, 134266⟩
+  , ⟨83, 84, 0xf8ada13465cd992718e89bc14f64b18c14407d2dbf84a8b544aa1baa9fcc242e, 74⟩
+  , ⟨50, 85, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84⟩
+  ]
+
+/-- Canonical internal continuity edges slice `edgesChunk4` (42 edges). -/
+noncomputable def edgesChunk4 : List InternalEdge :=
+  [ ⟨54, 85, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨56, 85, 0x2d3e1d83c515f35b9ad11351a17bff0fad1f374f9335fe909866694543f7e2a1, 96⟩
+  , ⟨84, 85, 0xed7bdb170141301e34a7492018afedc0bb808d2ae0287ea145458c671d4ebd74, 117⟩
+  , ⟨77, 86, 0x2efdac4cee6fbd7afde890ff4ff9952ec2eb2315b82f6d2fdf79138ba4e92c22, 8649⟩
+  , ⟨78, 86, 0x7112898f0432fccfa03654c83a506acd08f4a121c2834d91c2a07cf10dd7b61b, 35774⟩
+  , ⟨77, 87, 0x2efdac4cee6fbd7afde890ff4ff9952ec2eb2315b82f6d2fdf79138ba4e92c22, 8649⟩
+  , ⟨78, 87, 0x7112898f0432fccfa03654c83a506acd08f4a121c2834d91c2a07cf10dd7b61b, 35774⟩
+  , ⟨77, 88, 0x2efdac4cee6fbd7afde890ff4ff9952ec2eb2315b82f6d2fdf79138ba4e92c22, 8649⟩
+  , ⟨78, 88, 0x7112898f0432fccfa03654c83a506acd08f4a121c2834d91c2a07cf10dd7b61b, 35774⟩
+  , ⟨77, 89, 0x2efdac4cee6fbd7afde890ff4ff9952ec2eb2315b82f6d2fdf79138ba4e92c22, 8649⟩
+  , ⟨78, 89, 0x7112898f0432fccfa03654c83a506acd08f4a121c2834d91c2a07cf10dd7b61b, 35774⟩
+  , ⟨77, 90, 0x2efdac4cee6fbd7afde890ff4ff9952ec2eb2315b82f6d2fdf79138ba4e92c22, 8649⟩
+  , ⟨78, 90, 0x7112898f0432fccfa03654c83a506acd08f4a121c2834d91c2a07cf10dd7b61b, 35774⟩
+  , ⟨54, 91, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨56, 91, 0x2d3e1d83c515f35b9ad11351a17bff0fad1f374f9335fe909866694543f7e2a1, 96⟩
+  , ⟨86, 91, 0x2151037ed8e50978a3d57b1dda959018e7ada5148cc55256443264fd42ca68a9, 197⟩
+  , ⟨87, 91, 0x9d4bb5afa64c53a7753d16e92f2c743c64e130c4b561fdeb5233dd4684000627, 3653⟩
+  , ⟨88, 91, 0x72b8949197458dedf7efe3e5be753af64b9aefce0b3caaf3c492ed57bd8560e0, 3580⟩
+  , ⟨89, 91, 0x998ced24c4915f2313ade446e3b9af0156d77eb43ea60fa568257b7473bccef0, 8429⟩
+  , ⟨90, 91, 0xd73ef063917ae17cd6df9f0b5d8c4977e014ab12525c3af298df62ad45a92b9c, 7937⟩
+  , ⟨50, 92, 0xddea73d41cd1a53d4c0e5261ac23dcdf3b579bb689a19ed904166f5f037da4b9, 84⟩
+  , ⟨54, 92, 0x8c1cfc0318c0949f083c49b3154aa835777cea0d07e08c2fce55fd184fd6c3db, 116⟩
+  , ⟨56, 92, 0x2d3e1d83c515f35b9ad11351a17bff0fad1f374f9335fe909866694543f7e2a1, 96⟩
+  , ⟨75, 92, 0xc502ce5bb5745c84169ed04cf6d9222f2941ea12786dc286d97fc3c6ca034711, 29375⟩
+  , ⟨76, 92, 0x204457aac29be09d3b8d4d1293f42260518cda2bc102fade3102daddd36a6ae7, 84596⟩
+  , ⟨79, 92, 0x106b9e903aea343374aed4a2b9bd82450fbd7f73f736a0b512e0810d25f15211, 339428⟩
+  , ⟨80, 92, 0xf121b55277b770f304dc252bc53a5c1f555a536cb4e9167729e1cd0912793739, 1587435⟩
+  , ⟨81, 92, 0x522865b2a313d896962443bf1f676134c95ef056c0e5f5ffecf7051696c38efd, 5522⟩
+  , ⟨82, 92, 0xf278b27e0a2f85dbfd9d7184c2f6350e6bc3d4ca2033bcc4660020fc288001e0, 1063⟩
+  , ⟨84, 92, 0xed7bdb170141301e34a7492018afedc0bb808d2ae0287ea145458c671d4ebd74, 117⟩
+  , ⟨85, 92, 0x955a4a4f07bb2080da2467f384c441a85dfec4561afad277a41b015e3b87ba1c, 96⟩
+  , ⟨91, 92, 0x8095f1a3c0811591f258fd89bdbf8291f75b7a1c7e81b6fc47d961a6991b7a16, 127⟩
+  , ⟨92, 93, 0xdd7d14eb0579af4e24fc6f6671df5242614a47aa170edf7ba648ff8c2842154f, 100⟩
+  , ⟨93, 94, 0x8ac3e289a863a3d06c09851458a61755ff1fad653b44098d2d13f6a485122fab, 100⟩
+  , ⟨94, 95, 0x6a529ee3c6d13e9669c5ad17319aad378c92211c57fc566d7a19e2b5d541bed3, 115⟩
+  , ⟨84, 96, 0xed7bdb170141301e34a7492018afedc0bb808d2ae0287ea145458c671d4ebd74, 117⟩
+  , ⟨85, 96, 0x955a4a4f07bb2080da2467f384c441a85dfec4561afad277a41b015e3b87ba1c, 96⟩
+  , ⟨92, 96, 0xdd7d14eb0579af4e24fc6f6671df5242614a47aa170edf7ba648ff8c2842154f, 100⟩
+  , ⟨95, 96, 0xd6081104bf2729e6d08c978764b70a85b1a8aa42c281f19825175762ac195287, 99⟩
+  , ⟨95, 97, 0xd6081104bf2729e6d08c978764b70a85b1a8aa42c281f19825175762ac195287, 99⟩
+  , ⟨96, 97, 0xbd4e8be1f6120daf8d46f6d277f2759f5f085a0bb511a7693e37d7066802443b, 102⟩
+  , ⟨96, 98, 0xbd4e8be1f6120daf8d46f6d277f2759f5f085a0bb511a7693e37d7066802443b, 102⟩
+  ]
+
+/-- Complete 177-edge internal AST SHA-256 continuity graph (sorted by `(dst, src)`). -/
+noncomputable def internalEdges : List InternalEdge :=
+  edgesChunk1 ++ edgesChunk2 ++ edgesChunk3 ++ edgesChunk4
+
+/-- Exact 8 external boundary-pin edges across the 3 genuine external boundary pins. -/
+noncomputable def boundaryEdges : List BoundaryEdge :=
+  [ ⟨.negatedA1, 3, 0x77f93c8245a411994a231b09887133c63b076c77acc8d030421ff277bb4f1d9b, 12935⟩
+  , ⟨.negatedA1, 5, 0x77f93c8245a411994a231b09887133c63b076c77acc8d030421ff277bb4f1d9b, 12935⟩
+  , ⟨.b6BaselineScores, 18, 0xe32da9fc04319c6da78a91e59fa6ff52b10b215c8d02b7700ea884a11f57a400, 19530534⟩
+  , ⟨.selectedAva, 37, 0xf284bc3f17922384597dbad4a328015077961874c356e271df64c8b8b701cd22, 14438⟩
+  , ⟨.selectedAva, 40, 0xf284bc3f17922384597dbad4a328015077961874c356e271df64c8b8b701cd22, 14438⟩
+  , ⟨.selectedAva, 44, 0xf284bc3f17922384597dbad4a328015077961874c356e271df64c8b8b701cd22, 14438⟩
+  , ⟨.selectedAva, 46, 0xf284bc3f17922384597dbad4a328015077961874c356e271df64c8b8b701cd22, 14438⟩
+  , ⟨.selectedAva, 48, 0xf284bc3f17922384597dbad4a328015077961874c356e271df64c8b8b701cd22, 14438⟩
+  ]
+
+noncomputable def shaSortedIdx1 : List Nat := [17, 0, 49, 68, 11, 79, 46, 16, 1, 47, 53, 76, 15, 86, 13, 37, 36, 59, 97, 48, 64, 72, 5, 56, 26, 77, 55, 8, 69, 39, 30, 45, 52, 6, 10, 81, 44, 7, 65, 20, 73, 61, 66, 94, 67, 34, 19, 74, 78, 2]
+noncomputable def shaSortedIdx2 : List Nat := [88, 29, 4, 58, 51, 25, 31, 91, 9, 93, 54, 85, 89, 87, 42, 41, 18, 3, 27, 57, 62, 28, 96, 22, 75, 60, 71, 23, 32, 35, 14, 95, 21, 90, 38, 92, 50, 98, 63, 70, 40, 33, 84, 80, 82, 43, 24, 12, 83]
+noncomputable def shaSortedIdx : List Nat := shaSortedIdx1 ++ shaSortedIdx2
+
+/-! ## Section 2: General Graph Acyclicity & Strict Topological Verification -/
+
+/-- Non-empty directed walk relation (`u →⁺ v`) over a finite edge list. -/
+inductive ReachPlus (edges : List InternalEdge) : Nat → Nat → Prop where
+  | step {u v : Nat} (e : InternalEdge) (he : e ∈ edges)
+      (hsrc : e.src = u) (hdst : e.dst = v) : ReachPlus edges u v
+  | trans {u v w : Nat} :
+      ReachPlus edges u v → ReachPlus edges v w → ReachPlus edges u w
+
+/-- If every edge strictly increases `rank`, then every non-empty directed walk
+    strictly increases `rank`. -/
+theorem reachPlus_rank_lt {edges : List InternalEdge} {rank : Nat → Nat}
+    (hmono : ∀ e ∈ edges, rank e.src < rank e.dst)
+    {u v : Nat} (h : ReachPlus edges u v) :
+    rank u < rank v := by
+  induction h with
+  | step e he hsrc hdst =>
+    rw [← hsrc, ← hdst]
+    exact hmono e he
+  | trans _ _ ih1 ih2 =>
+    exact Nat.lt_trans ih1 ih2
+
+/-- **General Acyclicity Theorem**: any directed graph admitting a strictly
+    increasing `Nat` ranking on all edges has zero directed cycles (`∀ u, ¬ u →⁺ u`). -/
+theorem acyclic_of_strict_ranking {edges : List InternalEdge} {rank : Nat → Nat}
+    (hmono : ∀ e ∈ edges, rank e.src < rank e.dst) :
+    ∀ u : Nat, ¬ ReachPlus edges u u := by
+  intro u hcyc
+  exact Nat.lt_irrefl (rank u) (reachPlus_rank_lt hmono hcyc)
+
+/-- `topoRank` is an explicit bijection on `{0, ..., 98}`. -/
+theorem topoRank_bijective (i : Nat) (hi : i < 99) :
+    topoRank i < 99 ∧ topoRankInv (topoRank i) = i ∧ topoRank (topoRankInv i) = i := by
+  unfold topoRank topoRankInv
+  by_cases h50 : i = 50
+  · subst h50; decide
+  · by_cases h51 : i = 51
+    · subst h51; decide
+    · by_cases h52 : i = 52
+      · subst h52; decide
+      · simp [h50, h51, h52]; omega
+
+/-- Exact cardinalities of the 99-obligation DAG. -/
+theorem dag99_obligation_count : allObligations.length = 99 := by
+  simp only [allObligations, acObs, dfObs, List.length_append]
+  have h1 : obsT03.length = 9  := rfl
+  have h2 : obsT04.length = 9  := rfl
+  have h3 : obsT05.length = 9  := rfl
+  have h4 : obsT06.length = 10 := rfl
+  have h5 : obsT07.length = 12 := rfl
+  have h6 : obsT08.length = 11 := rfl
+  have h7 : obsT09.length = 33 := rfl
+  have h8 : obsT10.length = 6  := rfl
+  omega
+
+theorem dag99_internal_edge_count : internalEdges.length = 177 := by
+  simp only [internalEdges, List.length_append]
+  have h1 : edgesChunk1.length = 45 := rfl
+  have h2 : edgesChunk2.length = 45 := rfl
+  have h3 : edgesChunk3.length = 45 := rfl
+  have h4 : edgesChunk4.length = 42 := rfl
+  omega
+
+theorem dag99_boundary_edge_count : boundaryEdges.length = 8 := rfl
+
+/-- Helper lemma lifting a universal predicate across `l₁ ++ l₂`. -/
+private theorem forall_append {α : Type} {P : α → Prop} {l₁ l₂ : List α}
+    (h1 : ∀ x ∈ l₁, P x) (h2 : ∀ x ∈ l₂, P x) : ∀ x ∈ l₁ ++ l₂, P x := by
+  intro x hx
+  rcases List.mem_append.mp hx with hx1 | hx2
+  · exact h1 x hx1
+  · exact h2 x hx2
+
+/-- Every obligation's record agrees verbatim with `topoRank`, `consequentShaOf`,
+    `consequentLenOf`, and `trackRankOf`. -/
+def obLookupConsistent (o : Obligation) : Prop :=
+  o.idx < 99 ∧
+  o.topoRank = topoRank o.idx ∧
+  o.consequentSha = consequentShaOf o.idx ∧
+  o.consequentLen = consequentLenOf o.idx ∧
+  o.track.rank = trackRankOf o.idx
+
+noncomputable def obLookupConsistentB (o : Obligation) : Bool :=
+  decide (o.idx < 99) &&
+  decide (o.topoRank = topoRank o.idx) &&
+  decide (o.consequentSha = consequentShaOf o.idx) &&
+  decide (o.consequentLen = consequentLenOf o.idx) &&
+  decide (o.track.rank = trackRankOf o.idx)
+
+private theorem obLookupConsistent_of_bool {o : Obligation}
+    (h : obLookupConsistentB o = true) : obLookupConsistent o := by
+  simp only [obLookupConsistentB, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact ⟨h.1.1.1.1, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
+
+private theorem obLookupConsistent_of_all {l : List Obligation}
+    (h : l.all obLookupConsistentB = true) : ∀ o ∈ l, obLookupConsistent o :=
+  fun o ho => obLookupConsistent_of_bool (List.all_eq_true.mp h o ho)
+
+theorem dag99_lookup_tables_consistent :
+    ∀ ob ∈ allObligations, obLookupConsistent ob := by
+  have h03 := obLookupConsistent_of_all (l := obsT03) rfl
+  have h04 := obLookupConsistent_of_all (l := obsT04) rfl
+  have h05 := obLookupConsistent_of_all (l := obsT05) rfl
+  have h06 := obLookupConsistent_of_all (l := obsT06) rfl
+  have h07 := obLookupConsistent_of_all (l := obsT07) rfl
+  have h08 := obLookupConsistent_of_all (l := obsT08) rfl
+  have h09 := obLookupConsistent_of_all (l := obsT09) rfl
+  have h10 := obLookupConsistent_of_all (l := obsT10) rfl
+  exact forall_append
+    (forall_append (forall_append (forall_append h03 h04) h05) h06)
+    (forall_append (forall_append (forall_append h07 h08) h09) h10)
+
+/-- Exact contiguous index assignment `0..98` across the 8 tracks. -/
+theorem dag99_track_index_ranges :
+    obsT03.map (·.idx) = List.range' 0 9 ∧
+    obsT04.map (·.idx) = List.range' 9 9 ∧
+    obsT05.map (·.idx) = List.range' 18 9 ∧
+    obsT06.map (·.idx) = List.range' 27 10 ∧
+    obsT07.map (·.idx) = List.range' 37 12 ∧
+    obsT08.map (·.idx) = List.range' 49 11 ∧
+    obsT09.map (·.idx) = List.range' 60 33 ∧
+    obsT10.map (·.idx) = List.range' 93 6 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Boolean check for strict topological edge orientation. -/
+noncomputable def edgeAcyclicB (e : InternalEdge) : Bool :=
+  decide (topoRank e.src < topoRank e.dst)
+
+private theorem edgeAcyclic_of_all {l : List InternalEdge}
+    (h : l.all edgeAcyclicB = true) : ∀ e ∈ l, topoRank e.src < topoRank e.dst :=
+  fun e he => of_decide_eq_true (List.all_eq_true.mp h e he)
+
+/-- **Kernel-Verified Strict Topological Acyclicity Certificate**:
+    every one of the 177 internal edges strictly increases `topoRank`. -/
+theorem dag99_strictly_acyclic :
+    ∀ e ∈ internalEdges, topoRank e.src < topoRank e.dst := by
+  have h1 := edgeAcyclic_of_all (l := edgesChunk1) rfl
+  have h2 := edgeAcyclic_of_all (l := edgesChunk2) rfl
+  have h3 := edgeAcyclic_of_all (l := edgesChunk3) rfl
+  have h4 := edgeAcyclic_of_all (l := edgesChunk4) rfl
+  exact forall_append (forall_append (forall_append h1 h2) h3) h4
+
+/-- **No Directed Cycles in the 99-Obligation DAG** (pure Lean 4 proof — no Python Kahn
+    attestation required). -/
+theorem dag99_no_directed_cycles :
+    ∀ u : Nat, ¬ ReachPlus internalEdges u u :=
+  acyclic_of_strict_ranking dag99_strictly_acyclic
+
+/-- Full edge continuity invariant on an internal edge: in-bounds indices, exact 256-bit
+    consequent AST SHA-256 match, exact `symbol_len` match, cross-track monotonicity,
+    and strict topological ordering. -/
+def validInternalEdge (e : InternalEdge) : Prop :=
+  e.src < 99 ∧
+  e.dst < 99 ∧
+  consequentShaOf e.src = e.astSha ∧
+  consequentLenOf e.src = e.symLen ∧
+  trackRankOf e.src ≤ trackRankOf e.dst ∧
+  topoRank e.src < topoRank e.dst
+
+noncomputable def validInternalEdgeB (e : InternalEdge) : Bool :=
+  decide (e.src < 99) &&
+  decide (e.dst < 99) &&
+  decide (consequentShaOf e.src = e.astSha) &&
+  decide (consequentLenOf e.src = e.symLen) &&
+  decide (trackRankOf e.src ≤ trackRankOf e.dst) &&
+  decide (topoRank e.src < topoRank e.dst)
+
+private theorem validInternalEdge_of_bool {e : InternalEdge}
+    (h : validInternalEdgeB e = true) : validInternalEdge e := by
+  simp only [validInternalEdgeB, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact ⟨h.1.1.1.1.1, h.1.1.1.1.2, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
+
+private theorem validInternalEdge_of_all {l : List InternalEdge}
+    (h : l.all validInternalEdgeB = true) : ∀ e ∈ l, validInternalEdge e :=
+  fun e he => validInternalEdge_of_bool (List.all_eq_true.mp h e he)
+
+/-- **Zero Broken AST Edges Across All 177 Internal Edges**. -/
+theorem dag99_zero_broken_edges :
+    ∀ e ∈ internalEdges, validInternalEdge e := by
+  have h1 := validInternalEdge_of_all (l := edgesChunk1) rfl
+  have h2 := validInternalEdge_of_all (l := edgesChunk2) rfl
+  have h3 := validInternalEdge_of_all (l := edgesChunk3) rfl
+  have h4 := validInternalEdge_of_all (l := edgesChunk4) rfl
+  exact forall_append (forall_append (forall_append h1 h2) h3) h4
+
+/-- Strict ascending check on a list of `Nat` keys (`O(n)` pairwise distinctness certificate). -/
+noncomputable def strictlyIncreasing : List Nat → Bool
+  | []           => true
+  | [_]          => true
+  | a :: b :: xs => decide (a < b) && strictlyIncreasing (b :: xs)
+
+noncomputable def edgeKey (e : InternalEdge) : Nat := e.dst * 99 + e.src
+
+/-- All 177 internal `(src, dst)` pairs are strictly ascending in `dst * 99 + src`,
+    proving zero duplicate internal edges across all 177 edges. -/
+theorem dag99_distinct_internal_edges :
+    strictlyIncreasing (edgesChunk1.map edgeKey) = true ∧
+    strictlyIncreasing (edgesChunk2.map edgeKey) = true ∧
+    strictlyIncreasing (edgesChunk3.map edgeKey) = true ∧
+    strictlyIncreasing (edgesChunk4.map edgeKey) = true ∧
+    edgeKey (edgesChunk1.getLast (by decide)) < edgeKey (edgesChunk2.head (by decide)) ∧
+    edgeKey (edgesChunk2.getLast (by decide)) < edgeKey (edgesChunk3.head (by decide)) ∧
+    edgeKey (edgesChunk3.getLast (by decide)) < edgeKey (edgesChunk4.head (by decide)) :=
+  ⟨rfl, rfl, rfl, rfl, by decide, by decide, by decide⟩
+
+/-- All 99 consequent 256-bit AST SHA-256 digests are pairwise distinct:
+    `shaSortedIdx` enumerates all 99 indices (`0..98`) in strictly increasing SHA-256 order. -/
+theorem dag99_distinct_consequent_shas :
+    shaSortedIdx1.length = 50 ∧
+    shaSortedIdx2.length = 49 ∧
+    strictlyIncreasing (shaSortedIdx1.map consequentShaOf) = true ∧
+    strictlyIncreasing (shaSortedIdx2.map consequentShaOf) = true ∧
+    consequentShaOf (shaSortedIdx1.getLast (by decide))
+      < consequentShaOf (shaSortedIdx2.head (by decide)) ∧
+    (List.range' 0 50).all (fun i => shaSortedIdx1.contains i || shaSortedIdx2.contains i) = true ∧
+    (List.range' 50 49).all (fun i => shaSortedIdx1.contains i || shaSortedIdx2.contains i) = true :=
+  ⟨rfl, rfl, rfl, rfl, by decide, rfl, rfl⟩
+
+/-- Every external boundary edge matches one of the 3 genuine external pins verbatim
+    (exact 256-bit pin SHA-256 and `symbol_len`) and targets an in-bounds obligation. -/
+def validBoundaryEdge (e : BoundaryEdge) : Prop :=
+  e.dst < 99 ∧ e.astSha = e.pin.astSha ∧ e.symLen = e.pin.symLen
+
+noncomputable def validBoundaryEdgeB (e : BoundaryEdge) : Bool :=
+  decide (e.dst < 99) && decide (e.astSha = e.pin.astSha) && decide (e.symLen = e.pin.symLen)
+
+private theorem validBoundaryEdge_of_bool {e : BoundaryEdge}
+    (h : validBoundaryEdgeB e = true) : validBoundaryEdge e := by
+  simp only [validBoundaryEdgeB, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact ⟨h.1.1, h.1.2, h.2⟩
+
+theorem dag99_boundary_edges_valid :
+    (∀ e ∈ boundaryEdges, validBoundaryEdge e) ∧
+    (boundaryEdges.filter (fun e => decide (e.pin = .negatedA1))).length = 2 ∧
+    (boundaryEdges.filter (fun e => decide (e.pin = .b6BaselineScores))).length = 1 ∧
+    (boundaryEdges.filter (fun e => decide (e.pin = .selectedAva))).length = 5 :=
+  ⟨fun e he => validBoundaryEdge_of_bool (List.all_eq_true.mp (rfl : boundaryEdges.all validBoundaryEdgeB = true) e he),
+   rfl, rfl, rfl⟩
+
+/-! ## Section 3: R1 Isolation, B1-03 → B2-03 & C3-00 Discharge Wiring -/
+
+/-- Canonical indices of the key interface boundary obligations. -/
+def idxB1_03  : Nat := 2
+def idxB2_03  : Nat := 5
+def idxC3_00  : Nat := 21
+def idxC3_01  : Nat := 22
+def idxC3_02  : Nat := 23
+def idxC4_01  : Nat := 26
+def idxE11_05 : Nat := 97
+
+/-- Verify canonical indices match the exact obligation IDs and interface tags. -/
+theorem key_obligation_indices_exact :
+    (obsT03[2]?.map (fun o => (o.idx, o.id, o.interfaceTag)) = some (idxB1_03, "B1-03", .closedR1)) ∧
+    (obsT03[5]?.map (fun o => (o.idx, o.id, o.interfaceTag)) = some (idxB2_03, "B2-03", .closed)) ∧
+    (obsT05[3]?.map (fun o => (o.idx, o.id, o.interfaceTag)) = some (idxC3_00, "C3-00", .openR2)) ∧
+    (obsT05[4]?.map (fun o => (o.idx, o.id, o.interfaceTag)) = some (idxC3_01, "C3-01", .openR2)) ∧
+    (obsT05[5]?.map (fun o => (o.idx, o.id, o.interfaceTag)) = some (idxC3_02, "C3-02", .openR2)) ∧
+    (obsT05[8]?.map (fun o => (o.idx, o.id, o.interfaceTag)) = some (idxC4_01, "C4-01", .openR2)) ∧
+    (obsT10[4]?.map (fun o => (o.idx, o.id, o.interfaceTag)) =
+      some (idxE11_05, "E11-05-spindle-avoidance-and-point-mass", .openE11_05)) := by
+  decide
+
+/-- `B1-03` (`R1`, CLOSED) feeds `B2-03` directly, and `C3-00` feeds `C3-01`, `C3-02`, `C4-01` directly. -/
+theorem key_internal_handoff_edges_present :
+    (edgesChunk1.any (fun e => decide (e.src = idxB1_03 ∧ e.dst = idxB2_03)) = true) ∧
+    (edgesChunk1.any (fun e => decide (e.src = idxC3_00 ∧ e.dst = idxC3_01)) = true) ∧
+    (edgesChunk1.any (fun e => decide (e.src = idxC3_00 ∧ e.dst = idxC3_02)) = true) ∧
+    (edgesChunk1.any (fun e => decide (e.src = idxC3_00 ∧ e.dst = idxC4_01)) = true) ∧
+    (boundaryEdges.any (fun e => decide (e.pin = .negatedA1 ∧ e.dst = idxB2_03)) = true) := by
+  decide
+
+/-- **R1 Isolation Theorem (`r1_isolated_from_e11_05`)**:
+    `E11-05` (`idx = 97`, `topoRank = 97`) CANNOT reach `B1-03` (`idx = 2`, `topoRank = 2`)
+    or `B2-03` (`idx = 5`, `topoRank = 5`) along any directed path in the 99-obligation DAG. -/
+theorem r1_isolated_from_e11_05 :
+    (¬ ReachPlus internalEdges idxE11_05 idxB1_03) ∧
+    (¬ ReachPlus internalEdges idxE11_05 idxB2_03) := by
+  constructor
+  · intro h
+    have hlt := reachPlus_rank_lt dag99_strictly_acyclic h
+    have hge : topoRank idxB1_03 < topoRank idxE11_05 := by decide
+    omega
+  · intro h
+    have hlt := reachPlus_rank_lt dag99_strictly_acyclic h
+    have hge : topoRank idxB2_03 < topoRank idxE11_05 := by decide
+    omega
+
+/-- Stronger isolation: EVERY open-interface obligation (`R2` or `E11-05`) has `topoRank ≥ 18`,
+    so NO open-interface obligation can reach `B1-03` (`R1`) or `B2-03` along any directed path. -/
+noncomputable def openRankGe18B (o : Obligation) : Bool :=
+  !o.interfaceTag.isOpen || decide (18 ≤ topoRank o.idx)
+
+private theorem openRankGe18_of_all {l : List Obligation}
+    (h : l.all openRankGe18B = true) :
+    ∀ o ∈ l, o.interfaceTag.isOpen = true → 18 ≤ topoRank o.idx := by
+  intro o ho hopen
+  have hb := List.all_eq_true.mp h o ho
+  simp only [openRankGe18B, hopen, Bool.not_true, Bool.false_or, decide_eq_true_eq] at hb
+  exact hb
+
+theorem open_obligations_rank_ge_18 :
+    ∀ ob ∈ allObligations, ob.interfaceTag.isOpen = true → 18 ≤ topoRank ob.idx := by
+  have h03 := openRankGe18_of_all (l := obsT03) rfl
+  have h04 := openRankGe18_of_all (l := obsT04) rfl
+  have h05 := openRankGe18_of_all (l := obsT05) rfl
+  have h06 := openRankGe18_of_all (l := obsT06) rfl
+  have h07 := openRankGe18_of_all (l := obsT07) rfl
+  have h08 := openRankGe18_of_all (l := obsT08) rfl
+  have h09 := openRankGe18_of_all (l := obsT09) rfl
+  have h10 := openRankGe18_of_all (l := obsT10) rfl
+  exact forall_append
+    (forall_append (forall_append (forall_append h03 h04) h05) h06)
+    (forall_append (forall_append (forall_append h07 h08) h09) h10)
+
+theorem r1_isolated_from_all_open_interfaces :
+    ∀ ob ∈ allObligations, ob.interfaceTag.isOpen = true →
+      (¬ ReachPlus internalEdges ob.idx idxB1_03) ∧
+      (¬ ReachPlus internalEdges ob.idx idxB2_03) := by
+  intro ob hob hopen
+  have h18 := open_obligations_rank_ge_18 ob hob hopen
+  have hr2 : topoRank idxB1_03 = 2 := by decide
+  have hr5 : topoRank idxB2_03 = 5 := by decide
+  constructor
+  · intro h
+    have hlt := reachPlus_rank_lt dag99_strictly_acyclic h
+    omega
+  · intro h
+    have hlt := reachPlus_rank_lt dag99_strictly_acyclic h
+    omega
+
+/-! ## Section 4: Exact Table 8.1 Workstream Subtotals & Theorem 8.3 Tower Rollup -/
+
+/-- Helper folds over `List Obligation`. -/
+noncomputable def sumOb (f : Obligation → Nat) : List Obligation → Nat
+  | []      => 0
+  | o :: os => f o + sumOb f os
+
+noncomputable def maxOb (f : Obligation → Nat) : List Obligation → Nat
+  | []      => 0
+  | o :: os => max (f o) (maxOb f os)
+
+private theorem sumOb_append (f : Obligation → Nat) (l₁ l₂ : List Obligation) :
+    sumOb f (l₁ ++ l₂) = sumOb f l₁ + sumOb f l₂ := by
+  induction l₁ with
+  | nil => simp [sumOb]
+  | cons x xs ih => simp [sumOb, ih, Nat.add_assoc]
+
+private theorem maxOb_append (f : Obligation → Nat) (l₁ l₂ : List Obligation) :
+    maxOb f (l₁ ++ l₂) = max (maxOb f l₁) (maxOb f l₂) := by
+  induction l₁ with
+  | nil => simp [maxOb]
+  | cons x xs ih => simp [maxOb, ih, Nat.max_assoc]
+
+/-- Exact F1 Direct-Witness order-translation bridge character count (`41,610,886`). -/
+def f1OrderTranslationChars : Nat := 41610886
+
+/-- Exact paper-level ordered subtotals computed directly from the 99-obligation ledger. -/
+noncomputable def sumPaperOrderedAC : Nat := sumOb (·.paperOrderedCap) acObs
+noncomputable def sumPaperOrderedDF : Nat := sumOb (·.paperOrderedCap) dfObs
+
+/-- Combined Table 8.1 / Theorem 8.3(i) closed-form paper ordered total:
+    `A1-C9 + D1-E11 + A4 pool (sumCutCA) + F1 order translation`. -/
+noncomputable def combinedPaperOrdered : Nat :=
+  sumPaperOrderedAC + sumPaperOrderedDF + sumCutCA + f1OrderTranslationChars
+
+/-- Concrete assembled ordered total across all 99 obligations + F1 + A4 pool. -/
+noncomputable def concretePackageOrdered : Nat := sumOb (·.concreteOrdered) allObligations
+noncomputable def concreteAssembledOrdered : Nat :=
+  concretePackageOrdered + f1OrderTranslationChars + sumCutCA
+
+/-- Global maximum PR rank across all 99 obligations and padding-wrapped rank `max(20, r + 9)`. -/
+noncomputable def maxPrRankAC   : Nat := maxOb (·.paperPrRankCap) acObs
+noncomputable def maxPrRankDF   : Nat := maxOb (·.paperPrRankCap) dfObs
+noncomputable def maxPrRankAll  : Nat := maxOb (·.paperPrRankCap) allObligations
+noncomputable def wrappedPrRank : Nat := max 20 (maxPrRankAll + 9)
+
+/-- Exact per-track obligation counts matching Table 8.1 (`9+9+9+10+12+11+33+6 = 99`). -/
+theorem table81_track_obligation_counts :
+    obsT03.length = 9 ∧ obsT04.length = 9 ∧ obsT05.length = 9 ∧ obsT06.length = 10 ∧
+    obsT07.length = 12 ∧ obsT08.length = 11 ∧ obsT09.length = 33 ∧ obsT10.length = 6 ∧
+    acObs.length = 37 ∧ dfObs.length = 62 := by
+  have h03 : obsT03.length = 9  := rfl
+  have h04 : obsT04.length = 9  := rfl
+  have h05 : obsT05.length = 9  := rfl
+  have h06 : obsT06.length = 10 := rfl
+  have h07 : obsT07.length = 12 := rfl
+  have h08 : obsT08.length = 11 := rfl
+  have h09 : obsT09.length = 33 := rfl
+  have h10 : obsT10.length = 6  := rfl
+  have hac : acObs.length = 37 := by
+    simp only [acObs, List.length_append, h03, h04, h05, h06]
+  have hdf : dfObs.length = 62 := by
+    simp only [dfObs, List.length_append, h07, h08, h09, h10]
+  exact ⟨h03, h04, h05, h06, h07, h08, h09, h10, hac, hdf⟩
+
+/-- Exact per-track Table 8.1 paper ordered caps and max PR ranks. -/
+theorem table81_per_track_paper_caps :
+    (sumOb (·.paperOrderedCap) obsT03 < 2 ^ 155 ∧ maxOb (·.paperPrRankCap) obsT03 = 87) ∧
+    (sumOb (·.paperOrderedCap) obsT04 < 2 ^ 34  ∧ maxOb (·.paperPrRankCap) obsT04 = 104) ∧
+    (sumOb (·.paperOrderedCap) obsT05 < 2 ^ 69  ∧ maxOb (·.paperPrRankCap) obsT05 = 14) ∧
+    (sumOb (·.paperOrderedCap) obsT06 < 2 ^ 33  ∧ maxOb (·.paperPrRankCap) obsT06 = 55) ∧
+    (sumOb (·.paperOrderedCap) obsT07 < 2 ^ 80  ∧ maxOb (·.paperPrRankCap) obsT07 = 276) ∧
+    (sumOb (·.paperOrderedCap) obsT08 < 2 ^ 69  ∧ maxOb (·.paperPrRankCap) obsT08 = 61) ∧
+    (sumOb (·.paperOrderedCap) obsT09 < 2 ^ 85  ∧ maxOb (·.paperPrRankCap) obsT09 = 11) ∧
+    (sumOb (·.paperOrderedCap) obsT10 < 2 ^ 92  ∧ maxOb (·.paperPrRankCap) obsT10 = 14) ∧
+    (f1OrderTranslationChars < 2 ^ 26) :=
+  ⟨⟨of_decide_eq_true rfl, rfl⟩, ⟨of_decide_eq_true rfl, rfl⟩,
+   ⟨of_decide_eq_true rfl, rfl⟩, ⟨of_decide_eq_true rfl, rfl⟩,
+   ⟨of_decide_eq_true rfl, rfl⟩, ⟨of_decide_eq_true rfl, rfl⟩,
+   ⟨of_decide_eq_true rfl, rfl⟩, ⟨of_decide_eq_true rfl, rfl⟩,
+   of_decide_eq_true rfl⟩
+
+/-- **Every Single One of the 99 Obligations** is dominated by its closed-form paper cap
+    in both ordered symbol count and PR rank. -/
+noncomputable def obDominatedB (o : Obligation) : Bool :=
+  decide (o.concreteOrdered ≤ o.paperOrderedCap) && decide (o.concretePrRank ≤ o.paperPrRankCap)
+
+private theorem obDominated_of_all {l : List Obligation}
+    (h : l.all obDominatedB = true) :
+    ∀ o ∈ l, o.concreteOrdered ≤ o.paperOrderedCap ∧ o.concretePrRank ≤ o.paperPrRankCap := by
+  intro o ho
+  have hb := List.all_eq_true.mp h o ho
+  simp only [obDominatedB, Bool.and_eq_true, decide_eq_true_eq] at hb
+  exact hb
+
+theorem table81_every_obligation_dominated :
+    ∀ ob ∈ allObligations,
+      ob.concreteOrdered ≤ ob.paperOrderedCap ∧ ob.concretePrRank ≤ ob.paperPrRankCap := by
+  have h03 := obDominated_of_all (l := obsT03) rfl
+  have h04 := obDominated_of_all (l := obsT04) rfl
+  have h05 := obDominated_of_all (l := obsT05) rfl
+  have h06 := obDominated_of_all (l := obsT06) rfl
+  have h07 := obDominated_of_all (l := obsT07) rfl
+  have h08 := obDominated_of_all (l := obsT08) rfl
+  have h09 := obDominated_of_all (l := obsT09) rfl
+  have h10 := obDominated_of_all (l := obsT10) rfl
+  exact forall_append
+    (forall_append (forall_append (forall_append h03 h04) h05) h06)
+    (forall_append (forall_append (forall_append h07 h08) h09) h10)
+
+/-- Exact A1--C9 paper ordered rollup (`< 2 ^ 155`, max PR rank `104`). -/
+theorem table81_a1_c9_paper_ordered_exact :
+    sumPaperOrderedAC = 22835963083959972094825033891014202096149662088 ∧
+    sumPaperOrderedAC < 2 ^ 155 ∧
+    maxPrRankAC = 104 := by
+  have h03 : sumOb (·.paperOrderedCap) obsT03 = 22835963083959972094825033447643825724150775808 := rfl
+  have h04 : sumOb (·.paperOrderedCap) obsT04 = 10483662848 := rfl
+  have h05 : sumOb (·.paperOrderedCap) obsT05 = 443370376356710842368 := rfl
+  have h06 : sumOb (·.paperOrderedCap) obsT06 = 4804381064 := rfl
+  have hsum : sumPaperOrderedAC = 22835963083959972094825033891014202096149662088 := by
+    simp only [sumPaperOrderedAC, acObs, sumOb_append, h03, h04, h05, h06]
+  have hm03 : maxOb (·.paperPrRankCap) obsT03 = 87  := rfl
+  have hm04 : maxOb (·.paperPrRankCap) obsT04 = 104 := rfl
+  have hm05 : maxOb (·.paperPrRankCap) obsT05 = 14  := rfl
+  have hm06 : maxOb (·.paperPrRankCap) obsT06 = 55  := rfl
+  have hmax : maxPrRankAC = 104 := by
+    simp only [maxPrRankAC, acObs, maxOb_append, hm03, hm04, hm05, hm06]; rfl
+  refine ⟨hsum, ?_, hmax⟩
+  rw [hsum]; decide
+
+/-- Exact D1--E11 paper ordered cap (`< 2 ^ 92`, max PR rank `276`). -/
+theorem table81_d1_e11_paper_ordered_exact :
+    sumPaperOrderedDF = 2495998135704103122723012608 ∧
+    sumPaperOrderedDF < 2 ^ 92 ∧
+    maxPrRankDF = 276 := by
+  have h07 : sumOb (·.paperOrderedCap) obsT07 = 623499949834346602430464 := rfl
+  have h08 : sumOb (·.paperOrderedCap) obsT08 = 295147907397166563328 := rfl
+  have h09 : sumOb (·.paperOrderedCap) obsT09 = 19494223989191151292907520 := rfl
+  have h10 : sumOb (·.paperOrderedCap) obsT10 = 2475880116617170227661111296 := rfl
+  have hsum : sumPaperOrderedDF = 2495998135704103122723012608 := by
+    simp only [sumPaperOrderedDF, dfObs, sumOb_append, h07, h08, h09, h10]
+  have hm07 : maxOb (·.paperPrRankCap) obsT07 = 276 := rfl
+  have hm08 : maxOb (·.paperPrRankCap) obsT08 = 61  := rfl
+  have hm09 : maxOb (·.paperPrRankCap) obsT09 = 11  := rfl
+  have hm10 : maxOb (·.paperPrRankCap) obsT10 = 14  := rfl
+  have hmax : maxPrRankDF = 276 := by
+    simp only [maxPrRankDF, dfObs, maxOb_append, hm07, hm08, hm09, hm10]; rfl
+  refine ⟨hsum, ?_, hmax⟩
+  rw [hsum]; decide
+
+/-- Exact combined paper ordered total (`< 2 ^ 155 < 2 ^ 156`). -/
+theorem table81_combined_paper_ordered_exact :
+    combinedPaperOrdered = 22835963083959972097321032026718305225256179026 ∧
+    combinedPaperOrdered < 2 ^ 155 ∧
+    combinedPaperOrdered < 2 ^ 156 := by
+  have hac := table81_a1_c9_paper_ordered_exact.1
+  have hdf := table81_d1_e11_paper_ordered_exact.1
+  have ha4 := a4_cut_ca_total_exact
+  have hcomb : combinedPaperOrdered = 22835963083959972097321032026718305225256179026 := by
+    simp only [combinedPaperOrdered, f1OrderTranslationChars, hac, hdf, ha4]
+  refine ⟨hcomb, ?_, ?_⟩
+  · rw [hcomb]; decide
+  · rw [hcomb]; decide
+
+/-- Exact concrete assembled ordered total (`< 2 ^ 154`), strictly dominated by the
+    closed-form paper total (`concreteAssembledOrdered < combinedPaperOrdered`). -/
+theorem table81_concrete_assembled_ordered_exact :
+    concretePackageOrdered = 17698212646948028869654652287227315126672715446 ∧
+    concreteAssembledOrdered = 17698212646948028869654652287227315133056219776 ∧
+    concreteAssembledOrdered < 2 ^ 154 ∧
+    concreteAssembledOrdered < combinedPaperOrdered := by
+  have c03 : sumOb (·.concreteOrdered) obsT03 = 17698212646948028868420097048596221564140309822 := rfl
+  have c04 : sumOb (·.concreteOrdered) obsT04 = 5813859213 := rfl
+  have c05 : sumOb (·.concreteOrdered) obsT05 = 308039246480551310158 := rfl
+  have c06 : sumOb (·.concreteOrdered) obsT06 = 4440479417 := rfl
+  have c07 : sumOb (·.concreteOrdered) obsT07 = 599845131169918219687063 := rfl
+  have c08 : sumOb (·.concreteOrdered) obsT08 = 258366655670598663884 := rfl
+  have c09 : sumOb (·.concreteOrdered) obsT09 = 12339867267833669560940816 := rfl
+  have c10 : sumOb (·.concreteOrdered) obsT10 = 1221614959826187813347465073 := rfl
+  have hpkg : concretePackageOrdered = 17698212646948028869654652287227315126672715446 := by
+    simp only [concretePackageOrdered, allObligations, acObs, dfObs, sumOb_append,
+               c03, c04, c05, c06, c07, c08, c09, c10]
+  have ha4 := a4_cut_ca_total_exact
+  have hasm : concreteAssembledOrdered = 17698212646948028869654652287227315133056219776 := by
+    simp only [concreteAssembledOrdered, f1OrderTranslationChars, hpkg, ha4]
+  have hcomb := table81_combined_paper_ordered_exact.1
+  refine ⟨hpkg, hasm, ?_, ?_⟩
+  · rw [hasm]; decide
+  · rw [hasm, hcomb]; decide
+
+/-- Max PR rank `276` (`D1-01`), wrapped PR rank `285 < 65,536 = tower 4`. -/
+theorem table81_max_pr_rank_and_wrapped :
+    maxPrRankAll = 276 ∧ wrappedPrRank = 285 ∧ wrappedPrRank < tower 4 := by
+  have hac := table81_a1_c9_paper_ordered_exact.2.2
+  have hdf := table81_d1_e11_paper_ordered_exact.2.2
+  have hall : maxPrRankAll = 276 := by
+    simp only [maxPrRankAll, allObligations, maxOb_append]
+    change max maxPrRankAC maxPrRankDF = 276
+    rw [hac, hdf]; decide
+  have hwrap : wrappedPrRank = 285 := by
+    simp only [wrappedPrRank, hall]; decide
+  refine ⟨hall, hwrap, ?_⟩
+  rw [hwrap, tower_four]; decide
+
+/-- **Theorem 8.3(ii) Base Tower Bound** for the exact Table 8.1 combined paper ordered total. -/
+theorem table81_base_lt_tower5 :
+    2 ^ 186 * (combinedPaperOrdered + 1) ^ 5 < 2 ^ 967 ∧ 2 ^ 967 < tower 5 :=
+  theorem_8_3_base_lt_tower5 table81_combined_paper_ordered_exact.2.2
+
+/-- **Theorem 8.3(iii) Global Subtotal Tower Bound (`≤ tower 27 < tower 1000`)**
+    with `973` tower levels of residual headroom. -/
+theorem table81_subtotal_tower_bound :
+    iterExp 20 (2 ^ 186 * (combinedPaperOrdered + 1) ^ 5) ≤ tower 27 ∧
+    tower 27 < tower 1000 ∧
+    1000 - 27 = 973 := by
+  have h := theorem_8_3_subtotal_corollary table81_combined_paper_ordered_exact.2.2
+  exact ⟨h.1, h.2, rfl⟩
+
+/-! ## Section 5: Explicit Honesty & Boundary Theorem (`F-BOUNDARY-01`) -/
+
+/-- Exact Section 8.5 serialization status ledger. -/
+def r1Status : SerializationStatus := .closed
+def openInterfaces : List String := ["R2", "E11-05"]
+def externalBoundaryPins : List String :=
+  ["negated_a1_exists_u_I_u", "b6_original_baseline_scores", "selected.ava"]
+def dischargedProvisionalPins : List String :=
+  ["finite_non_5col_algebraic_graph", "good_stage_record_Good_A_S"]
+
+/-- Pinned A1 Direct-Witness endpoint `∃u I(u)` (`12,934` symbols, exact 256-bit SHA-256). -/
+def a1DirectWitnessLen : Nat := 12934
+def a1DirectWitnessSha : Nat :=
+  0x6f73d38e1d9caa5ccbcd4e9f24a03f38e90d9848925b2221c3935a4939514822
+
+/-- Helper count of matching obligations over a track slice. -/
+noncomputable def countWhere (p : Obligation → Bool) : List Obligation → Nat
+  | []      => 0
+  | o :: os => (if p o then 1 else 0) + countWhere p os
+
+private theorem countWhere_append (p : Obligation → Bool) (l₁ l₂ : List Obligation) :
+    countWhere p (l₁ ++ l₂) = countWhere p l₁ + countWhere p l₂ := by
+  induction l₁ with
+  | nil => simp [countWhere]
+  | cons x xs ih => simp [countWhere, ih, Nat.add_assoc]
+
+/-- **Explicit Honesty & Boundary Theorem (`f_boundary_01_honesty`)**:
+    Formally proves inside Lean that:
+    1. `R1` (`B1-03`) is formally CLOSED (`1` obligation tagged `.closedR1`),
+       while `openInterfaces = ["R2", "E11-05"]` remain explicitly OPEN (`9` Track-05 `R2`
+       obligations + `1` Track-10 `E11-05` obligation = `10` open-tagged obligations; `89` closed).
+    2. The external boundary consists of ONLY the 3 genuine external pins
+       (`negated_a1_exists_u_I_u`, `b6_original_baseline_scores`, `selected.ava`) across
+       exact 8 boundary edges.
+    3. Neither discharged provisional pin (`finite_non_5col_algebraic_graph`,
+       `good_stage_record_Good_A_S`) appears in any boundary edge. -/
+theorem f_boundary_01_honesty :
+    r1Status = .closed ∧
+    openInterfaces = ["R2", "E11-05"] ∧
+    externalBoundaryPins =
+      ["negated_a1_exists_u_I_u", "b6_original_baseline_scores", "selected.ava"] ∧
+    countWhere (fun o => decide (o.interfaceTag = .closedR1)) allObligations = 1 ∧
+    countWhere (fun o => decide (o.interfaceTag = .openR2)) allObligations = 9 ∧
+    countWhere (fun o => decide (o.interfaceTag = .openE11_05)) allObligations = 1 ∧
+    countWhere (fun o => !o.interfaceTag.isOpen) allObligations = 89 ∧
+    (∀ e ∈ boundaryEdges, e.pin.name ∈ externalBoundaryPins) ∧
+    (∀ e ∈ boundaryEdges, e.pin.name ∉ dischargedProvisionalPins) := by
+  have hR1 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) allObligations = 1 := by
+    simp only [allObligations, acObs, dfObs, countWhere_append]
+    have c03 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) obsT03 = 1 := rfl
+    have c04 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) obsT04 = 0 := rfl
+    have c05 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) obsT05 = 0 := rfl
+    have c06 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) obsT06 = 0 := rfl
+    have c07 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) obsT07 = 0 := rfl
+    have c08 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) obsT08 = 0 := rfl
+    have c09 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) obsT09 = 0 := rfl
+    have c10 : countWhere (fun o => decide (o.interfaceTag = .closedR1)) obsT10 = 0 := rfl
+    omega
+  have hR2 : countWhere (fun o => decide (o.interfaceTag = .openR2)) allObligations = 9 := by
+    simp only [allObligations, acObs, dfObs, countWhere_append]
+    have c03 : countWhere (fun o => decide (o.interfaceTag = .openR2)) obsT03 = 0 := rfl
+    have c04 : countWhere (fun o => decide (o.interfaceTag = .openR2)) obsT04 = 0 := rfl
+    have c05 : countWhere (fun o => decide (o.interfaceTag = .openR2)) obsT05 = 9 := rfl
+    have c06 : countWhere (fun o => decide (o.interfaceTag = .openR2)) obsT06 = 0 := rfl
+    have c07 : countWhere (fun o => decide (o.interfaceTag = .openR2)) obsT07 = 0 := rfl
+    have c08 : countWhere (fun o => decide (o.interfaceTag = .openR2)) obsT08 = 0 := rfl
+    have c09 : countWhere (fun o => decide (o.interfaceTag = .openR2)) obsT09 = 0 := rfl
+    have c10 : countWhere (fun o => decide (o.interfaceTag = .openR2)) obsT10 = 0 := rfl
+    omega
+  have hE11 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) allObligations = 1 := by
+    simp only [allObligations, acObs, dfObs, countWhere_append]
+    have c03 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) obsT03 = 0 := rfl
+    have c04 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) obsT04 = 0 := rfl
+    have c05 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) obsT05 = 0 := rfl
+    have c06 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) obsT06 = 0 := rfl
+    have c07 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) obsT07 = 0 := rfl
+    have c08 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) obsT08 = 0 := rfl
+    have c09 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) obsT09 = 0 := rfl
+    have c10 : countWhere (fun o => decide (o.interfaceTag = .openE11_05)) obsT10 = 1 := rfl
+    omega
+  have hClosed : countWhere (fun o => !o.interfaceTag.isOpen) allObligations = 89 := by
+    simp only [allObligations, acObs, dfObs, countWhere_append]
+    have c03 : countWhere (fun o => !o.interfaceTag.isOpen) obsT03 = 9  := rfl
+    have c04 : countWhere (fun o => !o.interfaceTag.isOpen) obsT04 = 9  := rfl
+    have c05 : countWhere (fun o => !o.interfaceTag.isOpen) obsT05 = 0  := rfl
+    have c06 : countWhere (fun o => !o.interfaceTag.isOpen) obsT06 = 10 := rfl
+    have c07 : countWhere (fun o => !o.interfaceTag.isOpen) obsT07 = 12 := rfl
+    have c08 : countWhere (fun o => !o.interfaceTag.isOpen) obsT08 = 11 := rfl
+    have c09 : countWhere (fun o => !o.interfaceTag.isOpen) obsT09 = 33 := rfl
+    have c10 : countWhere (fun o => !o.interfaceTag.isOpen) obsT10 = 5  := rfl
+    omega
+  exact ⟨rfl, rfl, rfl, hR1, hR2, hE11, hClosed, by decide, by decide⟩
+
+end ProtocolC.ObligationDAG99

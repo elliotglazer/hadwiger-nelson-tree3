@@ -1,0 +1,29 @@
+{
+  "schema_version": "protocol_b_verdict_provenance_v1",
+  "fable_stage1_verdict.json": {
+    "file": "fable_stage1_verdict.json",
+    "sha256": "98c75f4a5191febd52a287c19f93d4d1957e80d3e5864b14dc31f12f4332baf4",
+    "relay_branch": "fable/review-relay",
+    "relay_commit": "88ab11a8f10c3636cbcbf77b4f4932b581d721d1",
+    "relay_path": "from-fable/20261207T2010Z-FABLE-STAGE1-RETEST3-VERDICT.json",
+    "reviewed_main_commit": "c406de116bdd232c6b564c4e7b8f085ff4a6ae8b",
+    "stage1_closure_sha256": "1ade7b3753b723a789c2ee5ce6cda8c626d97792d8cd697d51f38469643a6e71",
+    "verdict": "ACCEPT",
+    "scope": "conditional Lean 4 + Mathlib bridge (51-module Stage 1 closure), published axioms, release gates, and reporting at c406de11; excludes Gate D, R2/E11 mathematics, Stage 2, and commits/modules outside closure"
+  },
+  "fable_stage2_verdict.json": {
+    "status": "PENDING",
+    "verdict": null,
+    "note": "Stage 2 outside review has not started; Gate D OPEN-OUTSIDE-REVIEW remains strictly OPEN until closed end-to-end proof object and Stage 2 ACCEPT verdict are archived."
+  },
+  "fable_protocol_b_accept_verdict.json": {
+    "sha256": "c9c6f1c1f2675d035ed43a79168f95f7038bc9df95fc1eba92b12988e6d0f727",
+    "relay_branch": "fable/review-relay (archived locally outside public repo before publication)",
+    "relay_commit": "b04974be8a644411b69d6bf719a11bcdcb8e0c68",
+    "relay_path": "from-fable/20261208T0612Z-FABLE-PROTOCOL-B-01-RETEST4-VERDICT.json",
+    "reviewed_main_commit": "fdd525285e4b93075594f9b5861eb16d57ac0442",
+    "reviewed_tag": "protocol-b-accept-2026-12-08",
+    "verdict": "ACCEPT",
+    "scope": "Edition 2 Protocol B paper proof audit (FABLE-015..027 resolved; Stage 1 Lean bridge unchanged; Protocol C Gate D remains OPEN)"
+  }
+}
