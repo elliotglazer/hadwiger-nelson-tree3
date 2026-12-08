@@ -43,18 +43,18 @@
     },
     {
       "path": "manuscript/main.pdf",
-      "bytes": 1513987,
-      "sha256": "9c1b3083090dacad0e22ad66e3d6546b11b3ef074d92e3143af59d0d47935f53"
+      "bytes": 1513278,
+      "sha256": "8d3f5ae5586c74c797b2ba8211802375341b55f488e533a6beed2d63ee1444c4"
     },
     {
       "path": "manuscript/main.tex",
-      "bytes": 7630,
-      "sha256": "8199e9a5ffb9544bc30822b0fb9ffd6b8cb768a4fedf070ab64016fca1c79c75"
+      "bytes": 7623,
+      "sha256": "f749bf92aa089d0a78ea75922270de043cb3b3525e0c794677daa5f648fa550f"
     },
     {
       "path": "manuscript/manuscript.md",
-      "bytes": 333418,
-      "sha256": "37e6c7b8a13509e74c1992882aeb2768f3ddca266a0eba6c979103415d5845bf"
+      "bytes": 333410,
+      "sha256": "71c0e49dcd95bc61ef96bb8e9fd75a6b1119f2406cf62a5668f4350082b8f7c8"
     },
     {
       "path": "manuscript/preamble.tex",

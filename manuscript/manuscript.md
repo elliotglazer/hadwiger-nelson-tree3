@@ -1,4 +1,4 @@
-# A Hadwiger–Nelson subgraph with chromatic number 6 and <TREE(3) vertices
+# A unit distance graph of chromatic number 6 with <TREE(3) vertices
 
 **Hadwiger–Nelson Quantitative Extraction Collaboration**  
 December 8, 2026
